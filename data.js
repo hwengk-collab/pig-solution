@@ -40,7 +40,7 @@ window.PIG_SOLUTION = {
     scheduleLabel: '창간 2026.06.01 · 격주(2주) 호수', // 상단 바 표기 (호수 계산 기준)
     publishSchedule: '매주 월요일 07:00 정기 업데이트 · 긴급 방역·이동제한 이슈 수시 속보', // 상단 바·푸터 공통 발행 안내
     publishedAt: '2026-12-22T07:00:00+09:00',
-    updatedLabel: '2026년 12월 22일 18:00 기준',
+    updatedLabel: '2026년 12월 23일 01:26 기준',
     contactEmail: 'editor@pig-solution.kr', // 실제 운영 시 이메일로 교체하세요
     copyright: '© 2026 피그 솔루션 (Pig Solution)',
     heroId: '2027-donga-outlook',
@@ -57,8 +57,15 @@ window.PIG_SOLUTION = {
        ---------------------------------------------------------------------- */
     breaking: [
       {
-        id: 'brk-20261221-yongin',
+        id: 'brk-20261222-gangjin',
         active: true,
+        badge: '구제역',
+        date: '2026-12-22 23:00',
+        title: '강진 소 농장 구제역 확진(올해 27건) 위기경보 \'심각\' 상향…강진·장흥·영암·해남 24h 이동중지, 전국 집중소독 30일까지 연장'
+      },
+      {
+        id: 'brk-20261221-yongin',
+        active: false,
         badge: '방역 속보',
         date: '2026-12-22 07:00',
         title: '경기 용인 구제역 일시이동중지(24h) 기간 종료…24일까지 전국 일제 집중소독 주간',
