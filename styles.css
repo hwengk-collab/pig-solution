@@ -1106,7 +1106,7 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
 .r-title {
   margin-top: 14px;
   font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  font-size: clamp(1.52rem, 3.23vw, 2.185rem);
   font-weight: 800; line-height: 1.34; letter-spacing: -0.04em;
   color: var(--ink);
   text-wrap: balance;
