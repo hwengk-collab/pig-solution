@@ -53,6 +53,7 @@
 [data-cat="processing"] { --cat: #6D28D9; --cat-bg: #F5F3FF; --cat-line: #DDD6FE; }
 [data-cat="disease"]    { --cat: #C83E2B; --cat-bg: #FEF2F2; --cat-line: #FECACA; }
 [data-cat="field"]      { --cat: #B45309; --cat-bg: #FFFBEB; --cat-line: #FDE68A; }
+[data-cat="global"]     { --cat: #3730A3; --cat-bg: #EEF2FF; --cat-line: #C7D2FE; }
 
 /* 주제별 공용 뱃지(점 + 라벨) */
 .cat-tag {
@@ -707,6 +708,11 @@ a.breaking-main:focus-visible { outline-offset: -3px; }
   font-size: .89rem; line-height: 1.7; color: var(--ink-2);
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
+.card-origin {
+  margin-top: 8px;
+  font-size: .72rem; font-weight: 700; line-height: 1.5; letter-spacing: 0;
+  color: var(--cat, var(--ink-3));
+}
 .card-facts {
   display: flex; flex-wrap: wrap; gap: 6px;
   margin-top: 16px;
@@ -1118,6 +1124,21 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   font-size: 1.03rem; line-height: 1.7; color: var(--ink-2);
   font-weight: 500;
 }
+.r-origin {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px;
+  margin-top: 14px;
+  font-size: .82rem; line-height: 1.5; color: var(--ink-2);
+}
+.r-origin-label {
+  display: inline-flex; align-items: center;
+  padding: 2px 9px; border-radius: 999px;
+  background: var(--cat-bg, var(--surface-2)); color: var(--cat, var(--ink));
+  font-size: .7rem; font-weight: 800; letter-spacing: 0.01em;
+}
+.r-origin-link { color: var(--cat, var(--brand)); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+.r-origin-link:hover { opacity: .78; }
+.r-origin-link:focus-visible { outline: 2px solid var(--cat, var(--accent)); outline-offset: 2px; border-radius: 2px; }
+.r-origin-note { color: var(--ink-3); font-size: .76rem; }
 .r-meta-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap;
   margin-top: 20px; padding: 10px 0 10px;

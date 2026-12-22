@@ -76,7 +76,8 @@ window.PIG_SOLUTION = {
     { id: 'imports', label: '수입·재고' },
     { id: 'processing', label: '육가공·유통' },
     { id: 'disease', label: '질병·방역' },
-    { id: 'field', label: '현장 가이드' }
+    { id: 'field', label: '현장 가이드' },
+    { id: 'global', label: '해외 소식' }
   ],
 
   /* ------------------------------------------------------------------------
@@ -2250,7 +2251,713 @@ window.PIG_SOLUTION = {
             "url": "https://kr.konkurseridag.com/pasan/sodayukgagong/seoul-2025hahap1060"
           }
         ]
-      }
+      },
+
+    /* ─────────────────────────── ⑦ 해외 소식 (global) ─────────────────────────── */
+    {
+      "id": "eu-pigmeat-emergency-support",
+      "category": "global",
+      "kicker": "EU 돼지고기 위기",
+      "image": "images/article-stock.jpg",
+      "imageAlt": "포장육 상자가 팔레트에 높이 쌓인 저온 물류창고 내부",
+      "imageCaption": "자료 이미지 (AI 생성) — 축산물 저온 물류창고 (같은 주제 대표 사진)",
+      "title": "EU 12개국 \"돼지고기 시장 예외 지원\" 요청… 도체가 -16.6%, 자돈가 -28.1%",
+      "dek": "슬로바키아 등 12개국이 12월 14일 EU 농업이사회에서 유럽집행위원회에 예외 지원 검토를 요청했다. 47주차 EU 도체가격은 전년 대비 16.6%, 자돈가격은 28.1% 내렸고, 1~8월 생산은 1.2% 늘어난 반면 1~7월 수출은 1% 줄었다.",
+      "byline": "피그 솔루션 편집국",
+      "desk": "해외 데스크",
+      "publishedAt": "2026-12-22T17:00:00+09:00",
+      "tags": [
+        "EU",
+        "돼지고기 가격",
+        "예외 지원",
+        "도체가격",
+        "자돈가",
+        "지역화",
+        "pig333"
+      ],
+      "keyFacts": [
+        {
+          "label": "EU 도체가 (47주차)",
+          "value": "-16.6%"
+        },
+        {
+          "label": "EU 자돈가 (47주차)",
+          "value": "-28.1%"
+        },
+        {
+          "label": "EU 생산 (1~8월)",
+          "value": "+1.2%"
+        }
+      ],
+      "related": [],
+      "origin": {
+        "outlet": "pig333",
+        "date": "2026-12-17",
+        "url": "https://www.3tres3.com/en/latest_swine_news/exceptional-support-measures-for-the-eu-pig-meat-sector_23109/",
+        "title": "Twelve EU countries request exceptional support measures for the pig meat sector"
+      },
+      "body": [
+        {
+          "type": "p",
+          "text": "유럽연합(EU) 12개 회원국이 가격 하락과 생산비 상승, 무역 제약이 겹친 돼지고기 시장을 지원하기 위해 유럽집행위원회에 예외 조치 검토를 요청했다. 슬로바키아가 주도한 요청은 12월 14일 EU 농업수산이사회(AgriFish Council) 회의에 상정됐으며, 오스트리아·벨기에·불가리아·체코·크로아티아·에스토니아·헝가리·라트비아·폴란드·루마니아·슬로베니아가 함께 서명했다."
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "-16.6%",
+              "label": "EU 도체(S·E등급) 가중평균가",
+              "sub": "2026년 47주차, 전년 같은 주 대비"
+            },
+            {
+              "value": "-28.1%",
+              "label": "EU 자돈 평균가격",
+              "sub": "같은 기간 전년 대비"
+            },
+            {
+              "value": "+1.2%",
+              "label": "EU 돼지고기 생산",
+              "sub": "2026년 1~8월, 전년 동기 대비"
+            },
+            {
+              "value": "-1.0%",
+              "label": "EU 돼지고기 수출 물량",
+              "sub": "2026년 1~7월, 전년 동기 대비"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "“생산비 아래 판매가 장기화… 이미 문 닫은 농장도”"
+        },
+        {
+          "type": "p",
+          "text": "12개국은 이사회에 제출한 문서에서 “우리 나라 양돈농가들이 오랜 기간 생산비 아래에 출하해 상당한 재무 손실을 냈다”며 “경제적으로 지속 불가능한 상황이고 이미 여러 양돈장이 문을 닫았다”고 밝혔다. 일부 회원국에서는 도체가 하락 폭이 20%를 넘었다. 가격 하락과 함께 생산비는 크게 올랐고, 제3국 시장의 무역 제한과 동물질병 관련 제한이 수출 기회를 좁혔다."
+        },
+        {
+          "type": "p",
+          "text": "시장의 기본 구조는 공급 과잉이다. 12개국 문서는 2026년 1~8월 EU 돼지고기 생산이 전년 동기보다 1.2% 늘어난 반면, 1~7월 수출 물량은 1% 줄었다고 적었다. 소비자 수요도 불확실한 상태다. 블룸버그는 유럽 최대 돼지고기 생산업체인 덴마크 크라운(Danish Crown)이 가격 하락에 대응한 대규모 구조조정을 시작한 지 한 달 만에 최고경영자를 해임한 일과, 폴란드가 브라질·캐나다와의 가격 경쟁을 이유로 올해 초 EU에 긴급 지원을 요청한 일을 배경으로 전했다."
+        },
+        {
+          "type": "callout",
+          "tone": "accent",
+          "label": "요청 내용",
+          "title": "예외 지원 + 위생적 지역화",
+          "text": "12개국은 ▲ EU 규정 1308/2013 제219조에 따른 심각한 시장 교란 대응 예외 지원 조치 검토와 ▲ 동물질병 발생 시 수입 제한을 EU 동물위생 규정에 따라 설정된 구역으로 한정하는 <strong>위생적 지역화(sanitary regionalisation)</strong>의 제3국 명시적 인정을 위해 EU 차원의 노력을 요청했다. 집행위원회는 시장 교란이 지속·악화할 가능성이 있고 다른 수단이 불충분하다고 판단할 때 수입 관세 조정, 기존 조치 변경, 자발적 감산 등 예외 조치를 취할 수 있다."
+        },
+        {
+          "type": "h2",
+          "text": "지원은 아직 결정되지 않았다… 12월 첫 주 도체 141.80유로"
+        },
+        {
+          "type": "p",
+          "text": "12월 14일 이사회 회의 요약에는 요청이 기록됐을 뿐 지원 승인 여부와 규모, 지급 일정은 나오지 않았다. 유럽집행위원회가 12월 10일 공개한 주간 가격 자료를 보면 11월 30일~12월 6일 주간 S·E등급 도체 가중평균가는 100kg당 141.80유로로 전년 같은 주 대비 13.1% 낮았고, 자돈 평균가격은 38.50유로로 20.2% 낮았다. 집행위는 이 주간 가격에 그리스·스페인·이탈리아·룩셈부르크·몰타·슬로베니아의 보고가 빠졌다고 밝혔다."
+        },
+        {
+          "type": "callout",
+          "label": "선정 기준",
+          "title": "pig333 'The most read' 1위 기사",
+          "text": "이 기사는 12월 22일 pig333 영어 뉴스 페이지 오른쪽 ‘The most... read’ 목록에서 1위에 오른 「Twelve EU countries request exceptional support measures for the pig meat sector」(2026-12-17)를 핵심 사실과 수치 중심으로 번역·요약한 것이다. 원문 전문을 전재하지 않았다."
+        },
+        {
+          "type": "callout",
+          "label": "본지 분석",
+          "title": "EU 공급 과잉은 한국 수입육 시장으로 이어진다",
+          "text": "EU는 한국 돼지고기 수입의 큰 축이다. EU 양돈산업이 공급 과잉과 가격 하락을 수출 확대로 풀려 할수록 한국을 비롯한 제3국 시장에서 스페인산·EU산 물량의 가격 경쟁은 더 거세질 수 있다. 라보뱅크도 2027년 전망에서 EU 수출업체들이 중국 수요 약세와 관세 장벽을 피해 필리핀·베트남·한국 등 대체 시장에 눈을 돌리고 있다고 짚었다. 반대로 EU의 감산·생산 조정이 실제로 진행되면 2027년 글로벌 공급은 다소 조여든다."
+        }
+      ],
+      "sources": [
+        {
+          "name": "pig333 (3tres3) — Twelve EU countries request exceptional support measures for the pig meat sector (2026-12-17)",
+          "url": "https://www.3tres3.com/en/latest_swine_news/exceptional-support-measures-for-the-eu-pig-meat-sector_23109/"
+        },
+        {
+          "name": "Council of the European Union — Difficulties in the EU pigmeat sector and the need for exceptional support (ST 16753/26, 2026-12-08)",
+          "url": "https://data.consilium.europa.eu/doc/document/ST-16753-2026-INIT/en/pdf"
+        },
+        {
+          "name": "National Hog Farmer (Bloomberg) — EU countries seek emergency support for slumping pork sector (2026-12-10)",
+          "url": "https://www.nationalhogfarmer.com/market-news/eu-countries-seek-emergency-support-for-slumping-pork-sector"
+        },
+        {
+          "name": "informat.ro (2eu.brussels) — 12 EU countries ask the European Commission to consider exceptional support for pig farmers (2026-12-15)",
+          "url": "https://informat.ro/en/eu/european-commission-urged-to-support-pig-farmers-152422"
+        },
+        {
+          "name": "pig333 — Swine news, ‘The most... read’ 목록 (2026-12-22 확인)",
+          "url": "https://www.3tres3.com/en/latest_swine_news/"
+        }
+      ]
+    },
+
+    {
+      "id": "china-pork-imports-producers-export",
+      "category": "global",
+      "kicker": "중국 수입·수출",
+      "image": "images/article-imports.jpg",
+      "imageAlt": "컨테이너 크레인이 늘어선 항만에 산적된 냉동·냉장 돼지고기 수출입 컨테이너",
+      "imageCaption": "자료 이미지 (AI 생성) — 항만 컨테이너 터미널 (같은 주제 대표 사진)",
+      "title": "중국 돼지고기 수입 10개월 새 26.6% 급감… 스페인 1위, 러시아만 증가",
+      "dek": "중국 해관총서 자료에서 1~10월 중국의 신선·냉장·냉동 돼지고기(HS 0203) 수입은 620,901톤으로 전년 동기 대비 26.6% 줄었다. 스페인이 29.3%로 1위를 지켰고 러시아만 31% 늘어 8위로 올라섰다. 내수 부진에 중국 대형 육가공사들은 동남아·유럽 수출을 모색하고 있다.",
+      "byline": "피그 솔루션 편집국",
+      "desk": "해외 데스크",
+      "publishedAt": "2026-12-22T17:20:00+09:00",
+      "tags": [
+        "중국",
+        "돼지고기 수입",
+        "해관총서",
+        "스페인",
+        "브라질",
+        "러시아",
+        "네덜란드",
+        "수출"
+      ],
+      "keyFacts": [
+        {
+          "label": "중국 수입 (1~10월)",
+          "value": "620,901톤"
+        },
+        {
+          "label": "전년 대비",
+          "value": "-26.6%"
+        },
+        {
+          "label": "스페인 점유율",
+          "value": "29.3%"
+        }
+      ],
+      "related": [],
+      "origin": {
+        "outlet": "pig333",
+        "date": "2026-12-11",
+        "url": "https://www.3tres3.com/en/latest_swine_news/who-are-chinas-main-pork-suppliers_23096/",
+        "title": "Who are China's main pork suppliers?"
+      },
+      "body": [
+        {
+          "type": "p",
+          "text": "세계 최대 돼지고기 생산국이자 수입국인 중국의 수입 규모가 빠르게 줄고 있다. 중국 해관총서(GACC) 자료에 따르면 2026년 1~10월 중국의 신선·냉장·냉동 돼지고기(HS 코드 0203) 수입량은 62만 901톤으로 전년 같은 기간보다 26.6% 감소했다. 같은 기간 중국의 주요 공급국 순위에서는 러시아만 유일하게 물량을 늘렸고, 네덜란드는 낙폭이 가장 컸다."
+        },
+        {
+          "type": "h2",
+          "text": "스페인·브라질 두 자릿수 감소… 영국은 3위로"
+        },
+        {
+          "type": "p",
+          "text": "스페인은 18만 1,802톤(-27.5%)으로 1위를 지켰다. 점유율은 29.6%에서 29.3%로 거의 그대로였다. 브라질은 8만 7,356톤으로 36.0% 줄어 2위를 유지했지만 점유율은 16.1%에서 14.1%로 내려앉았다. 영국은 4위에서 3위로 올라서며 5만 2,526톤(-13.1%)을 보냈고, 점유율은 7.2%에서 8.5%로 높아졌다. 칠레와 미국이 그 뒤를 이어 물량은 줄었지만 점유율은 오히려 늘었다. 캐나다(3만 9,639톤)와 덴마크(3만 7,266톤)는 모두 30% 넘게 감소했다."
+        },
+        {
+          "type": "table",
+          "caption": "중국 돼지고기(HS 0203) 주요 공급국, 2026년 1~10월",
+          "head": [
+            "국가",
+            "물량(톤)",
+            "전년 대비",
+            "점유율 (2025→2026)"
+          ],
+          "align": [
+            "left",
+            "num",
+            "num",
+            "num"
+          ],
+          "rows": [
+            [
+              "스페인 (1위)",
+              "181,802",
+              "-27.5%",
+              "29.6% → 29.3%"
+            ],
+            [
+              "브라질 (2위)",
+              "87,356",
+              "-36.0%",
+              "16.1% → 14.1%"
+            ],
+            [
+              "영국 (3위)",
+              "52,526",
+              "-13.1%",
+              "7.2% → 8.5%"
+            ],
+            [
+              "캐나다",
+              "39,639",
+              "-30%대",
+              "-"
+            ],
+            [
+              "덴마크",
+              "37,266",
+              "-30%대",
+              "-"
+            ],
+            [
+              "러시아 (8위)",
+              "36,826",
+              "+31.0%",
+              "3.3% → 5.9%"
+            ],
+            [
+              "네덜란드 (10위)",
+              "25,800",
+              "-59.2%",
+              "7.5% → 4.2%"
+            ],
+            [
+              "포르투갈",
+              "3,852",
+              "+30.6%",
+              "-"
+            ]
+          ],
+          "note": "자료: 중국 해관총서(GACC), pig333 정리. 신선·냉장·냉동 돼지고기(HS 0203) 기준. 칠레·미국은 4~5위권이나 원문에 개별 물량은 제시되지 않았다. 캐나다·덴마크는 ‘30% 넘게 감소’로만 표기됐다."
+        },
+        {
+          "type": "h2",
+          "text": "러시아 +31.0%, 네덜란드 -59.2%"
+        },
+        {
+          "type": "p",
+          "text": "상위 10개 공급국 중 물량이 늘어난 나라는 러시아뿐이다. 러시아산은 3만 6,826톤으로 31.0% 늘어 10위에서 8위로 두 계단 올랐고, 점유율은 3.3%에서 5.9%로 약 두 배가 됐다. 반대로 네덜란드는 2만 5,800톤으로 59.2% 줄며 3위에서 10위로 밀렸다. 점유율은 7.5%에서 4.2%다. 하위권에서는 포르투갈이 3,852톤으로 30.6% 증가했다."
+        },
+        {
+          "type": "h2",
+          "text": "내수 침체에 중국 대기업은 수출로… 유통기한 25일 냉장육 특허도"
+        },
+        {
+          "type": "p",
+          "text": "중국 내수 부진과 돼지고기 가격 하락으로 중국 대형 육가공사들이 해외 시장에서 수익 기회를 찾고 있다고 중국일보(China Daily)가 12월 8일 보도했다. 산둥 더리시 푸드(Shandong Delisi Food)는 2026년 4월 8년 만에 싱가포르로의 냉동 돼지고기 수출을 재개했고, 베트남과 캄보디아 수출도 타진 중이다. 영국·독일·프랑스·이탈리아에 대해서도 사전 검토를 진행했는데, 전통적인 유럽 육가공품과 경쟁하기 어렵다는 판단 아래 중국식 가공품과 조리식품에서 가능성을 보고 있다."
+        },
+        {
+          "type": "p",
+          "text": "베이징 얼상육식그룹(Beijing Ershang Meat Food Group)은 동남아 시장에 진출했고, 13개 도축장 중 4곳이 수출 허가를 받았다. 냉동육 중심의 기존 전략과 달리 유통기한을 25일로 늘린 특허 기술을 적용한 냉장육 수출에 집중한다. 중국육류협회는 중국의 돼지고기 수출이 생산량에 비해 아직 작지만, 내수 가격 약세에 힘입어 늘고 있다고 전했다."
+        },
+        {
+          "type": "callout",
+          "label": "선정 기준",
+          "title": "pig333 'The most read' 2·3위 기사",
+          "text": "이 기사는 12월 22일 pig333 영어 뉴스 페이지 ‘The most... read’ 목록 2위 「Chinese pork producers seek new markets」(2026-12-11)와 3위 「Who are China's main pork suppliers?」(2026-12-11)를 번역·요약해 한 편으로 정리했다. 순위는 매체 페이지에 표시된 실제 목록 기준이며, 매체는 조회수 수치를 공개하지 않는다."
+        },
+        {
+          "type": "callout",
+          "tone": "accent",
+          "label": "본지 분석",
+          "title": "중국 수입 감소 + 중국산 수출 확대",
+          "text": "중국 수입이 26.6% 줄면 브라질·EU·미국 등 수출국들은 판로를 한국을 포함한 아시아 다른 시장으로 돌릴 수밖에 없다. 여기에 중국 대기업까지 가공품·냉장육으로 수출을 늘리면 2027년 아시아 수입육 시장의 경쟁은 한층 치열해질 전망이다."
+        }
+      ],
+      "sources": [
+        {
+          "name": "pig333 (3tres3) — Who are China's main pork suppliers? (2026-12-11)",
+          "url": "https://www.3tres3.com/en/latest_swine_news/who-are-chinas-main-pork-suppliers_23096/"
+        },
+        {
+          "name": "pig333 (3tres3) — Chinese pork producers seek new markets (2026-12-11)",
+          "url": "https://www.3tres3.com/en/latest_swine_news/chinese-pork-producers-seek-new-markets_23094/"
+        },
+        {
+          "name": "pig333 — Swine news, ‘The most... read’ 목록 (2026-12-22 확인)",
+          "url": "https://www.3tres3.com/en/latest_swine_news/"
+        },
+        {
+          "name": "China Daily — 2026-12-08 보도 (pig333 기사가 인용)",
+          "url": "https://www.chinadaily.com.cn"
+        }
+      ]
+    },
+
+    {
+      "id": "spain-asf-one-year",
+      "category": "global",
+      "kicker": "스페인 ASF 1년",
+      "image": "images/article-disease.jpg",
+      "imageAlt": "농장 입구 방역 소독조를 지나는 차량과 방역 시설",
+      "imageCaption": "자료 이미지 (AI 생성) — 농장 차량 소독 시설 (같은 주제 대표 사진)",
+      "title": "스페인 ASF 1년: 야생멧돼지 516마리 양성, 상업농장 0건… 수출액은 19.6% 줄었다",
+      "dek": "2025년 11월 25일 첫 감지 뒤 1년. 12월 17일까지 스페인 카탈루냐에서 ASF 양성 야생멧돼지는 516마리지만 상업 양돈장 감염은 0건이다. 그런데 1~9월 돼지고기 수출액은 19.6% 줄었고, 마리당 손익은 22유로 흑자에서 18유로 적자로 돌아섰다.",
+      "byline": "피그 솔루션 편집국",
+      "desk": "해외 데스크",
+      "publishedAt": "2026-12-22T17:40:00+09:00",
+      "tags": [
+        "스페인",
+        "ASF",
+        "아프리카돼지열병",
+        "카탈루냐",
+        "수출",
+        "Interporc",
+        "지역화",
+        "pig333"
+      ],
+      "keyFacts": [
+        {
+          "label": "양성 야생멧돼지 (12/17)",
+          "value": "516마리"
+        },
+        {
+          "label": "수출액 (1~9월)",
+          "value": "-19.6%"
+        },
+        {
+          "label": "마리당 손익",
+          "value": "+22 → -18유로"
+        }
+      ],
+      "related": [],
+      "origin": {
+        "outlet": "pig333",
+        "date": "2026-12-03",
+        "url": "https://www.3tres3.com/articulos/la-ppa-en-cataluna-tras-un-ano-de-vigilancia-del-jabali_54107/",
+        "title": "La peste porcina africana en Cataluña tras un año de vigilancia del jabalí"
+      },
+      "body": [
+        {
+          "type": "p",
+          "text": "스페인 카탈루냐에서 아프리카돼지열병(ASF)이 야생멧돼지에서 확인된 지 1년이 지났다. 2025년 11월 25일 첫 감지(스페인 농림부 기준) 뒤 11월 28일 세르다뇰라델바예스에서 죽은 야생멧돼지 2마리의 감염이 확진됐다. 1년 뒤인 2026년 12월 17일 기준 양성 야생멧돼지는 516마리지만, 상업 양돈장에서의 감염은 단 한 건도 나오지 않았다."
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "516마리",
+              "label": "ASF 양성 야생멧돼지",
+              "sub": "스페인 농림부, 2026-12-17 기준"
+            },
+            {
+              "value": "0건",
+              "label": "상업 양돈장 감염",
+              "sub": "2026-12-17까지"
+            },
+            {
+              "value": "1,936,500톤",
+              "label": "스페인 돼지고기 수출량 (1~9월)",
+              "sub": "전년 동기 대비 -5.3%"
+            },
+            {
+              "value": "51억 7,640만 유로",
+              "label": "수출액 (1~9월)",
+              "sub": "전년 동기 대비 -19.6%"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "바이러스는 콜세롤라 일대에 갇혔다… 대도시권 492만 명이 제한구역 안"
+        },
+        {
+          "type": "p",
+          "text": "발생은 바르셀로나주 콜세롤라 자연공원 주변에 집중됐다. 11월 26일 기준 양성 야생멧돼지는 458마리, 발생지점은 13개 지자체의 86곳이었다. 12월 3일 스페인 농림부 업데이트에서는 471마리·87개 발생지점으로 늘었고, 12월 17일까지 516마리다. 발생 뒤 1년간 바이러스는 최초 감염 지역 밖으로 확산하지 않았다. 제한구역 I·II에는 약 492만 명(카탈루냐 인구의 60.6%)이 사는 대도시권이 들어 있다. 당국은 울타리와 덫·집단 포획틀, 수렵 허가 사냥, 드론·탐지견, 사체 수거를 동원해 야생멧돼지 밀도를 ㎢당 1마리 아래로 낮추는 것을 목표로 삼고 있다. 11월에 확인된 양성 사례 대부분은 추정 연령 5개월이 넘는 오래된 사체 잔해였다."
+        },
+        {
+          "type": "p",
+          "text": "바이러스는 유전자형 II, 유전적 그룹 29로 최근 유럽 발생에서 보기 드문 변이였다. 유입 경로는 아직 밝혀지지 않았다. 스페인은 초기 발생지 인근 생물안전 3등급(BSL-3) 연구시설과의 연관 가능성을 포함해 EU 동물건강법에 따른 추가 역학조사를 벌였고, 2025년 12월 11~12일 카탈루냐를 방문한 EU 전문가팀(EUVET)은 실험실 분석의 과학적 품질과 방역 조치가 양호하며 바이러스가 유출됐을 만한 뚜렷한 경로는 없다고 결론지었다."
+        },
+        {
+          "type": "h2",
+          "text": "상업농장은 무사했지만… 1~9월 수출액 -19.6%"
+        },
+        {
+          "type": "p",
+          "text": "농장 방역은 성공했어도 무역 피해는 컸다. 스페인 육류산업 대표기구 인터포르크(Interporc)가 스페인 관세청(Datacomex) 자료를 정리해 발표한 2026년 1~9월 실적을 보면 돼지고기 수출량은 193만 6,500톤으로 전년 동기보다 5.3% 줄었고, 수출액은 51억 7,640만 유로로 19.6% 감소했다. 수출량보다 금액이 훨씬 더 줄어든 것은 평균 수출 단가가 kg당 2.67유로로 15.8% 내렸기 때문이다. 신선육은 물량의 92.1%를 차지했지만 금액은 22.6% 줄었고, 가공품은 8.2% 감소했으며, 뼈 있는 건조 햄·어깨살은 비교적 안정적이었다."
+        },
+        {
+          "type": "table",
+          "caption": "스페인 돼지고기 수출 주요 시장, 2026년 1~9월 전년 동기 대비",
+          "head": [
+            "목적지",
+            "물량",
+            "금액",
+            "비고"
+          ],
+          "align": [
+            "left",
+            "num",
+            "num",
+            "left"
+          ],
+          "rows": [
+            [
+              "중국",
+              "-21.3%",
+              "-33.5%",
+              "물량 점유율 15.7%, 1위"
+            ],
+            [
+              "일본",
+              "-79.8%",
+              "-",
+              "수입 중단"
+            ],
+            [
+              "필리핀",
+              "-69.0%",
+              "-",
+              ""
+            ],
+            [
+              "베트남",
+              "+156.4%",
+              "+168.2%",
+              ""
+            ],
+            [
+              "한국",
+              "+44.0%",
+              "+13.9%",
+              ""
+            ],
+            [
+              "EU 역내",
+              "-",
+              "-",
+              "수출액의 61.7% (프랑스 13.3%)"
+            ]
+          ],
+          "note": "자료: Interporc, Datacomex 기준(Interempresas 2026-12-04 보도). EU는 수출액 점유율이며 프랑스 13.3%, 중국 10.2%, 이탈리아 9.3% 순이다. 일본·필리핀의 금액 증감은 원문에 제시되지 않았다."
+        },
+        {
+          "type": "p",
+          "text": "살아 있는 돼지 수입도 308만 두로 36.2% 줄었다(금액 2억 2,500만 유로, -43%). EU 역내가 수출액의 61.7%를 차지했고, 프랑스(13.3%)가 중국(10.2%)과 이탈리아(9.3%)를 앞섰다. 일본·필리핀·중국이 줄인 자리는 베트남과 한국, EU 역내가 메웠다."
+        },
+        {
+          "type": "h2",
+          "text": "수출 -15~35%, 마리당 손익 22유로 흑자 → 18유로 적자"
+        },
+        {
+          "type": "p",
+          "text": "네덜란드 농업정보원(Agroberichten Buitenland)이 12월 21일 정리한 1년 결산에 따르면 일본·멕시코·말레이시아·대만·태국 등이 스페인산 돼지고기 수입 문을 닫았다. 스페인 육류가공연맹은 발생 이후 바르셀로나의 수출이 30~35%, 스페인 나머지 지역은 15%가량 줄었다고 했다. 양돈생산자협회 안프로가포르(Anprogapor)는 양돈농가의 마리당 손익이 22유로 흑자에서 18유로 적자로 바뀌었다고 추산했다. 노동조합은 12개 기업에서 약 2,473명이 일시 휴업 등의 영향을 받았고 총 경제적 피해가 8억 2,600만~12억 유로로 추정된다고 밝혔다. 메르코예이다 산지 돼지 가격은 12월 3일 kg당 1.05유로로, 발생 전 약 1.30유로보다 낮았다."
+        },
+        {
+          "type": "p",
+          "text": "스페인은 중국과의 지역화 협정 등으로 질병 발생 시 해당 지역에만 제한을 적용하는 ‘위생적 지역화’를 확산시켰지만, 일본·멕시코 등 여러 나라는 여전히 스페인산 수입에 제한을 두고 있다. 필리핀은 일부 제한을 풀었고, 말레이시아는 카탈루냐 외 지역산에 대해 일부 수입을 허용하는 등 국가별로 조건이 갈린다."
+        },
+        {
+          "type": "callout",
+          "tone": "accent",
+          "label": "한국 연결고리",
+          "title": "스페인산, 한국 수출 44% 늘었다",
+          "text": "1~9월 스페인산 돼지고기의 한국 수출 물량은 전년 동기보다 44.0%, 금액은 13.9% 늘었다. 일본(-79.8%)·필리핀(-69%)·중국(-21.3%)이 줄인 물량이 베트남(+156.4%)과 한국, EU 역내로 흘러들어간 결과다. 스페인이 가격을 낮춰 물량을 소화하는 흐름은 수입육과 경쟁하는 한돈 시장에도 참고 지표다."
+        },
+        {
+          "type": "callout",
+          "label": "확인 기준",
+          "title": "원문과 기준일",
+          "text": "pig333가 12월 3일 공개한 1년 결산 기사와 스페인 농림부(MAPA)의 12월 3·17일 업데이트, Interporc 수출 통계(Interempresas 12월 4일 보도), 네덜란드 농업정보원의 12월 21일 결산, MeatBorsa·Caza Libre 보도를 대조해 정리했다. 수치는 발표 기관의 잠정치일 수 있다."
+        }
+      ],
+      "sources": [
+        {
+          "name": "pig333 (3tres3) — La peste porcina africana en Cataluña tras un año de vigilancia del jabalí (2026-12-03)",
+          "url": "https://www.3tres3.com/articulos/la-ppa-en-cataluna-tras-un-ano-de-vigilancia-del-jabali_54107/"
+        },
+        {
+          "name": "MAPA (스페인 농림부) — Actualización de la situación de PPA en jabalíes silvestres en Cataluña (2026-12-17, PDF)",
+          "url": "https://www.mapa.gob.es/dam/mapa/contenido/ganaderia/temas/sanidad-animal-e-higiene-ganadera/sanidad-animal/noticias-sanidad-animal/documentos-de-noticias/nota--actualizacion-situacion-ppa--17-12-26-.pdf"
+        },
+        {
+          "name": "Agroberichten Buitenland — One year on: Spain's ongoing battle against African swine fever (2026-12-21)",
+          "url": "https://www.agroberichtenbuitenland.nl/actueel/nieuws/2026/12/21/one-year-on-spains-ongoing-battle-against-african-swine-fever"
+        },
+        {
+          "name": "Interempresas — El porcino español exporta un 5,3% menos con una reducción del 19,6% en la facturación (2026-12-04)",
+          "url": "https://www.interempresas.net/porcino/671640-El-porcino-espanol-exporta-un-5-3-por-ciento-menos-con-una-reduccion-del-19-6-por-ciento.html"
+        },
+        {
+          "name": "MeatBorsa — Spanish Pork Exports: ASF Year Cut Prices, Not Volumes (2026-12-04)",
+          "url": "https://meatborsa.com/en/blog/spanish-pork-exports-asf-year-cut-prices-not-volumes"
+        },
+        {
+          "name": "Caza Libre — La peste porcina sigue lastrando las exportaciones españolas y condiciona el comercio de trofeos de jabalí (2026-12-22)",
+          "url": "https://cazalibre.com/noticias/paises-bajos-balance-ppa-espana-exportaciones-20261221"
+        }
+      ]
+    },
+
+    {
+      "id": "rabobank-2027-pork-outlook",
+      "category": "global",
+      "kicker": "2027 글로벌 전망",
+      "image": "images/article-market.jpg",
+      "imageAlt": "겨울 아침 햇살이 비치는 현대식 양돈농장의 돈사 외부 전경",
+      "imageCaption": "자료 이미지 (AI 생성) — 양돈농장 외부 전경 (같은 주제 대표 사진)",
+      "title": "라보뱅크 2027 전망: 글로벌 돼지고기 생산 감소 전환… 중국 모돈 3,605만두, -10%",
+      "dek": "라보뱅크가 11월 26일 발표한 「글로벌 동물성 단백질 전망 2027」에서 돼지고기 생산은 2027년 감소로 돌아선다. 중국 모돈은 9월 3,605만두로 전년보다 10% 줄었고 EU·영국 생산은 약 1% 감소가 예상된다. 사료·에너지·금융비용 상승과 엘니뇨가 변수다.",
+      "byline": "피그 솔루션 편집국",
+      "desk": "해외 데스크",
+      "publishedAt": "2026-12-22T18:00:00+09:00",
+      "tags": [
+        "라보뱅크",
+        "2027 전망",
+        "글로벌",
+        "중국",
+        "모돈",
+        "EU",
+        "사료비",
+        "ASF"
+      ],
+      "keyFacts": [
+        {
+          "label": "중국 모돈 (9월)",
+          "value": "3,605만두"
+        },
+        {
+          "label": "EU·영국 생산 (2027)",
+          "value": "약 -1%"
+        },
+        {
+          "label": "세계 동물성 단백질",
+          "value": "+0.3%"
+        }
+      ],
+      "related": [],
+      "origin": {
+        "outlet": "Rabobank",
+        "date": "2026-11-26",
+        "url": "https://www.rabobank.com/knowledge/q011409742-global-animal-protein-outlook-2027",
+        "title": "Global animal protein outlook 2027"
+      },
+      "body": [
+        {
+          "type": "p",
+          "text": "라보리서치(RaboResearch)가 11월 26일 공개한 「글로벌 동물성 단백질 전망 2027」은 2027년 세계 동물성 단백질 생산 증가율이 둔화하고, 돼지고기 공급은 오히려 조여든다고 내다봤다. 가금육과 양식수산물이 성장을 이끄는 가운데 돼지고기 생산은 감소로 돌아선다. 전 세계 동물성 단백질 생산은 0.3% 증가에 그칠 전망이고, 주요 육상 단백질 생산국의 소·돼지·가금 생산을 합친 증가율은 0.8%로 2021년 이후 가장 낮다. 가금육 생산은 3.1%, 양식수산물은 1.2% 늘 것으로 봤다."
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "3,605만두",
+              "label": "중국 모돈 사육두수 (2026년 9월)",
+              "sub": "전년 동기 대비 -10%"
+            },
+            {
+              "value": "-1~-2%",
+              "label": "중국 돼지고기 생산 (2027년)",
+              "sub": "생산성 향상이 감소 폭을 일부 상쇄"
+            },
+            {
+              "value": "약 -1%",
+              "label": "EU·영국 돼지고기 생산 (2027년)",
+              "sub": "2026년 약 +1% 뒤 감소 전환"
+            },
+            {
+              "value": "+0.3%",
+              "label": "세계 동물성 단백질 생산 (2027년)",
+              "sub": "가금 +3.1%, 양식 +1.2%"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "중국: 모돈 10% 급감… 생산은 1~2% 감소"
+        },
+        {
+          "type": "p",
+          "text": "중국은 2026년 내내 모돈을 줄였다. 9월 모돈 사육두수는 3,605만두로 전년 같은 달보다 10% 적다. 라보뱅크는 이 감소가 2027년 돼지고기 생산 감소로 이어지지만, 대형 농장의 기술·농장관리 투자로 생산성이 향상되며 감소 폭은 1~2%에 그칠 것으로 봤다. 수익성은 2026년보다 나아질 전망이지만 소비 수요는 여전히 부진하고, 그동안 크게 줄었던 수입은 국내 공급 감소와 함께 안정화될 것으로 예상했다."
+        },
+        {
+          "type": "h2",
+          "text": "EU·영국 -1%, 미국 +0.4%, 브라질은 기록적 생산"
+        },
+        {
+          "type": "p",
+          "text": "EU와 영국의 돼지고기 생산은 2026년 약 1% 늘었지만 2027년에는 약 1% 감소할 전망이다. 모돈 감소로 도축 가능 물량이 줄고, 사료비 상승이 도체중을 눌러 전체 생산량을 끌어내린다는 설명이다. 유럽 수출업체들은 중국 수요 약세, ASF 관련 제한, 중국의 반덤핑 관세로 어려움을 겪으며 필리핀·베트남·한국 등 대체 시장으로 판로를 넓히고 있다. 북미는 2026년 부진한 수익성 뒤 2027년 증산 속도를 늦출 전망이다. 라보뱅크의 분기 보고서(Global Pork Quarterly Q4 2026)는 미국 생산이 생산성 향상에 힘입어 2027년 0.4% 늘어날 것으로 봤다. 브라질은 닭고기와 돼지고기 생산이 사상 최대를 기록할 전망이다."
+        },
+        {
+          "type": "table",
+          "caption": "라보뱅크 2027년 주요 지역 돼지고기 생산 전망",
+          "head": [
+            "지역",
+            "2027년 전망",
+            "근거"
+          ],
+          "align": [
+            "left",
+            "num",
+            "left"
+          ],
+          "rows": [
+            [
+              "중국",
+              "-1~-2%",
+              "9월 모돈 3,605만두 (-10%)"
+            ],
+            [
+              "EU·영국",
+              "약 -1%",
+              "모돈 감소, 사료비 상승"
+            ],
+            [
+              "미국",
+              "+0.4%",
+              "생산성 향상 (Global Pork Quarterly Q4 2026)"
+            ],
+            [
+              "동남아",
+              "회복 지속",
+              "베트남 강세, 필리핀 ASF 이후 재건"
+            ],
+            [
+              "브라질",
+              "기록적 생산",
+              "가금·돼지 모두 사상 최대 전망"
+            ]
+          ],
+          "note": "자료: Rabobank 「Global animal protein outlook 2027」(2026-11-26), porciNews(11-27), Food & Agribusiness(12-19), National Hog Farmer(11-03). 수치는 발표 시점 전망치다."
+        },
+        {
+          "type": "h2",
+          "text": "동남아는 회복, 유럽은 수출 난항"
+        },
+        {
+          "type": "p",
+          "text": "동남아시아는 ASF에서 회복세이나 국가별 격차가 크다. 베트남은 대형 생산업체의 증설과 생물안전 강화로 2027년에도 생산이 늘 전망이며, 경쟁 심화로 대형 업체 중심의 통합이 빨라지고 있다. 필리핀도 ASF 통제로 사육 재건이 이어지지만 완전한 회복까지는 시간이 걸리고, 정부의 국내 시장 보호 조치로 수입은 제한될 수 있다. 라보뱅크는 ASF가 여전히 세계 돼지고기 생산과 무역을 좌우하는 변수라고 짚었다. 스페인의 ASF는 유럽 최대 수출국의 시장 접근성을 계속 제약하고, 북미에서는 신세계 구더기파리(New World screwworm)가 생물안전 우려로 남아 있다. 수입국들은 질병 위험에 조심스럽지만 위생적 지역화 수용이 넓어지며 질병이 없는 지역의 무역은 유지되고 있다."
+        },
+        {
+          "type": "h2",
+          "text": "사료·에너지·금융비용 상승, 엘니뇨와 보호무역"
+        },
+        {
+          "type": "p",
+          "text": "라보뱅크는 2027년에도 사료·에너지·금융 비용이 높은 수준을 유지할 것으로 봤다. 에너지 비용은 오르고, 수자원이 사료 생산과 축산 리스크 관리의 중심으로 부상하며, 강화되는 엘니뇨가 2027년 위험을 키울 수 있다. 지정학적 리스크가 구조화하고 질병 압력과 보호무역에 따라 무역 정책이 움직이면서 무역 취약성도 커진다고 진단했다. 돼지고기·소고기·연어 공급이 조여들어 가격과 마진을 뒷받침하지만, 가격 민감도가 수요를 제한한다."
+        },
+        {
+          "type": "callout",
+          "tone": "accent",
+          "label": "본지 분석",
+          "title": "2027년 한돈에 주는 세 가지",
+          "text": "① 세계 돼지고기 공급이 2027년 감소로 돌아서는 만큼 국제 돼지고기 가격에는 상방 요인이 생긴다. ② 다만 사료비·에너지비·금융비용 상승과 엘니뇨로 인한 곡물 수급 불안은 국내 사료 단가의 위험 요인이다. ③ EU 수출업체들이 한국을 대체 판로로 지목하고 있어 2027년에도 수입육과의 가격 경쟁은 이어질 전망이다."
+        },
+        {
+          "type": "callout",
+          "label": "확인 기준",
+          "title": "원문과 기준일",
+          "text": "라보뱅크 원문 보고서(2026-11-26)와 이를 보도한 porciNews(11-27)·Food & Agribusiness(12-19)·National Hog Farmer(11-03)·Meat+Poultry(12-01)를 대조해 정리했다. 라보뱅크는 11월 26일 발표 시점의 전망치이며 이후 수정될 수 있다."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Rabobank (RaboResearch) — Global animal protein outlook 2027 (2026-11-26)",
+          "url": "https://www.rabobank.com/knowledge/q011409742-global-animal-protein-outlook-2027"
+        },
+        {
+          "name": "porciNews — Pork supply tightens globally as Asia's recovery remains uneven (2026-11-27)",
+          "url": "https://porcinews.com/en/pork-supply-tightens-globally-as-asias-recovery-remains-uneven/"
+        },
+        {
+          "name": "Food & Agribusiness — Rabobank: Poultry set to lead global protein growth in 2027 (2026-12-19)",
+          "url": "https://www.foodagribusiness.world/poultry/rabobank-poultry-set-to-lead-global-protein-growth-in-2027"
+        },
+        {
+          "name": "National Hog Farmer — Soft demand, export volatility cloud 2027 global pork outlook (2026-11-03)",
+          "url": "https://www.nationalhogfarmer.com/market-news/soft-demand-export-volatility-cloud-2027-global-pork-outlook"
+        },
+        {
+          "name": "MEAT+POULTRY — Global animal protein production enters slower growth phase (2026-12-01)",
+          "url": "https://www.meatpoultry.com/articles/34389-global-animal-protein-production-enters-slower-growth-phase"
+        }
+      ]
+    }
+
   ],
 
   /* ------------------------------------------------------------------------

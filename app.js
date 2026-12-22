@@ -146,7 +146,7 @@
     }
   }
   function plainText(a) {
-    return [a.title, a.dek, a.kicker, (a.tags || []).join(' '), catLabel(a.category), (a.body || []).map(blockText).join(' ')].join(' ');
+    return [a.title, a.dek, a.kicker, (a.tags || []).join(' '), catLabel(a.category), (a.origin ? a.origin.outlet + ' ' + a.origin.date : ''), (a.body || []).map(blockText).join(' ')].join(' ');
   }
   function readMinutes(a) {
     var len = (a.dek || '').length + (a.body || []).map(blockText).join(' ').length;
@@ -442,6 +442,7 @@
       '</span>' +
       '<h3 class="card-title">' + esc(a.title) + '</h3>' +
       '<p class="card-dek">' + esc(a.dek) + '</p>' +
+      (a.origin ? '<p class="card-origin" data-cat="' + esc(a.category) + '">원문: ' + esc(a.origin.outlet) + ' (' + esc(a.origin.date) + ') · 번역·요약</p>' : '') +
       (facts ? '<span class="card-facts">' + facts + '</span>' : '') +
       '<span class="card-foot"><span>' + fmtDate(a.publishedAt) + ' · ' + readMinutes(a) + '분 읽기</span>' +
         '<span class="card-arrow">' + icon('arrow-right') + '</span></span>' +
@@ -829,6 +830,10 @@
       tagRow = '<p class="r-tags">' + a.tags.map(function (t) { return '<span class="r-tag">#' + esc(t) + '</span>'; }).join('') + '</p>';
     }
 
+    var originLine = a.origin
+      ? '<p class="r-origin"><span class="r-origin-label">원문</span><a class="r-origin-link" href="' + esc(a.origin.url) + '" target="_blank" rel="noopener noreferrer">' + esc(a.origin.outlet) + ' (' + esc(a.origin.date) + ')</a><span class="r-origin-note">번역·요약: 피그 솔루션 해외 데스크</span></p>'
+      : '';
+
     var metaBar =
       '<div class="r-meta-bar">' +
         '<div class="r-meta-info">' +
@@ -858,6 +863,7 @@
       '<div class="r-cat-row"><span class="r-cat cat-tag" data-cat="' + esc(a.category) + '">' + esc(catLabel(a.category)) + '</span><span class="r-kicker">' + esc(a.kicker) + '</span></div>' +
       '<h1 class="r-title" id="reader-title">' + esc(a.title) + '</h1>' +
       '<p class="r-dek">' + esc(a.dek) + '</p>' +
+      originLine +
       metaBar +
       cover +
       tagRow +
