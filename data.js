@@ -52,7 +52,7 @@ window.PIG_SOLUTION = {
     futureDomain: 'dongalab.kr',
     // GA4 측정 ID (예: 'G-XXXXXXXXXX'). 값을 넣고 build.py 를 실행하면 모든 HTML <head> 에
     // gtag.js 스니펫이 자동 주입됩니다. 비어 있으면 스니펫을 넣지 않습니다(외부 요청 0건).
-    gaMeasurementId: '',
+    gaMeasurementId: 'G-2C9X0PL07Y',
     copyright: '© 2026 돈가랩 (DongaLab)',
     heroId: '2027-donga-outlook',
 
