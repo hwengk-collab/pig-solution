@@ -12,7 +12,7 @@
       1) data.js  → site.name / site.nameEn / site.tagline / site.description
       2) 이 파일  → <title>, meta description, og:title, masthead 의 .brand-name /
                     .brand-en / .brand-tagline, footer (data.js footer.*)
-      3) favicon(images/favicon-32.png · images/apple-touch-icon.png · favicon.ico)과 마스트헤드 로고(images/logo-dongalab.png)
+      3) favicon(images/favicon-32.png · images/apple-touch-icon.png · favicon.ico)과 마스트헤드 풀배너(images/banner-dongalab.png)
     ▶ 제휴 링크(쿠팡 파트너스 등) 넣기
       data.js → products 배열의 url 에 실제 제휴 링크를 넣고 placeholder:false 로 변경.
       공정위 대가성 문구는 data.js → disclosure.text (그대로 두거나 실제 문구로 교체).
@@ -97,13 +97,13 @@
     </div>
   </div>
 
-  <!-- 제호 -->
+  <!-- 제호: 풀배너 v3(가로형 로고)를 여백 없이 꽉 채우고, 검색은 배너 아래 줄에 둔다 -->
   <header class="masthead">
-    <div class="wrap masthead-inner">
-      <a class="brand" href="#top" aria-label="돈가랩 홈">
-        <img class="brand-logo" src="images/logo-dongalab.png" alt="돈가랩 DongaLab" width="706" height="394" decoding="async">
-      </a>
+    <a class="brand mast-banner" href="#top" aria-label="돈가랩 홈">
+      <img class="brand-logo" src="images/banner-dongalab.png" alt="돈가랩 DongaLab" width="1383" height="459" decoding="async" fetchpriority="high">
+    </a>
 
+    <div class="wrap masthead-inner">
       <div class="mast-tools">
         <form class="search" id="search-form" role="search" autocomplete="off">
           <label class="sr-only" for="search-input">기사 검색</label>

@@ -665,7 +665,11 @@
     var bar = $('#result-bar');
     if (!feed || !bar) { return; }
 
-    var active = state.cat !== 'all' || !!state.q || state.issue !== 'all';
+    /* 2026-12-23: 기본값인 최신 호수에서는 히어로·스냅샷을 그대로 보여 주고 최신 호 기사만 목록에 담는다.
+       다른 호수·섹션·검색어가 걸리면 기존처럼 필터 결과 보기(active)로 처리한다. */
+    var latestNo = latestIssue();
+    var issueNo = state.issue !== 'all' ? Number(state.issue) : null;
+    var active = state.cat !== 'all' || !!state.q || (issueNo !== null && issueNo !== latestNo);
     var heroSection = $('#hero-section');
     if (heroSection) { heroSection.hidden = active; }
 
@@ -673,7 +677,10 @@
     if (active) {
       list = filteredArticles();
     } else {
-      list = DATA.articles.filter(function (a) { return a.id !== DATA.site.heroId; });
+      list = DATA.articles.filter(function (a) {
+        if (issueNo !== null && getIssueNumber(a.publishedAt) !== issueNo) { return false; }
+        return a.id !== DATA.site.heroId;
+      });
       featuredId = list.length ? list[0].id : null;
     }
 
@@ -704,7 +711,14 @@
     /* 개수 표시 */
     var count = $('#feed-count');
     if (count) {
-      count.textContent = active ? ('결과 ' + list.length + '편') : ('전체 ' + DATA.articles.length + '편 · ' + fmtDate(DATA.site.publishedAt) + ' 발행');
+      if (active) {
+        count.textContent = '결과 ' + list.length + '편';
+      } else if (issueNo === latestNo) {
+        var latestCount = DATA.articles.filter(function (a) { return getIssueNumber(a.publishedAt) === latestNo; }).length;
+        count.textContent = issueLabel(latestNo) + ' ' + latestCount + '편';
+      } else {
+        count.textContent = '전체 ' + DATA.articles.length + '편 · ' + fmtDate(DATA.site.publishedAt) + ' 발행';
+      }
     }
     var sub = $('#feed-sub');
     if (sub) { sub.textContent = active ? '' : (fmtMonthDay(DATA.site.publishedAt) + ' · ' + issueLabel(latestIssue())); }
@@ -1102,8 +1116,9 @@
   function feedHash() {
     var parts = [];
     if (state.cat !== 'all') { parts.push('cat=' + encodeURIComponent(state.cat)); }
-    if (state.issue !== 'all') { parts.push('issue=' + encodeURIComponent(state.issue)); }
-    return '#feed' + (parts.length ? '?' + parts.join('&') : '');
+    /* 호수는 '전체 호수'(issue=all)와 '기본 최신 호수'(issue=N)를 주소에서도 구분한다 */
+    parts.push('issue=' + encodeURIComponent(state.issue));
+    return '#feed?' + parts.join('&');
   }
   function connectHash() {
     var h = feedHash();
@@ -1150,15 +1165,21 @@
     if (!$('#reader').hidden) { closeReaderUI(); }
 
     var fm = /^#feed(?:\?([^#]*))?$/.exec(hash);
+    /* 2026-12-23: 호수별 보기 기본값 = 최신 호수(하드코딩 없이 latestIssue() 로 자동 계산) */
+    var defaultIssue = String(latestIssue());
     var cat = 'all';
-    var issue = 'all';
+    var issue = defaultIssue;
     if (fm) {
-      var m = /(?:^|&)cat=([^&]+)/.exec(fm[1] || '');
+      var qs = fm[1] || '';
+      var m = /(?:^|&)cat=([^&]+)/.exec(qs);
       cat = m ? decodeURIComponent(m[1]) : 'all';
       if (!DATA.categories.some(function (c) { return c.id === cat; })) { cat = 'all'; }
-      var im = /(?:^|&)issue=(\d+)/.exec(fm[1] || '');
-      issue = im ? im[1] : 'all';
-      if (issue !== 'all' && (Number(issue) < 1 || Number(issue) > latestIssue())) { issue = 'all'; }
+      var im = /(?:^|&)issue=([^&]+)/.exec(qs);
+      if (im) {
+        var iv = decodeURIComponent(im[1]);
+        if (iv === 'all') { issue = 'all'; }
+        else if (/^\d+$/.test(iv) && Number(iv) >= 1 && Number(iv) <= latestIssue()) { issue = String(Number(iv)); }
+      }
     }
     if (cat !== state.cat || issue !== state.issue) {
       state.cat = cat;
@@ -1443,6 +1464,8 @@
     var topUpdated = $('#topbar-updated');
     var navNote = $('#catnav-note');
     var latest = latestIssue();
+    /* 호수별 보기 초기 기본 선택값 = 최신 호수 (새 호수가 나오면 자동으로 그 호수) */
+    state.issue = String(latest);
     if (topDate) { topDate.textContent = fmtLongDate(s.publishedAt); }
     if (topEdition) { topEdition.textContent = issueLabel(latest); }
     if (topLaunch) { topLaunch.textContent = s.scheduleLabel || ('창간 ' + (s.launchDate || '2026-06-01').replace(/-/g, '.') + ' · 격주(2주) 호수'); }
