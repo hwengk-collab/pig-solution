@@ -861,19 +861,27 @@
 
   /* ------------------------------------------------------------------ reader */
   function tableHTML(b) {
+    /* 2026-12-23: 표 정렬·구분선 옵션 지원 — align 'center', bold(열 배열), dividerBefore(구분선 넣을 열), pair(좌우 2쌍 표) */
+    var boldCols = b.bold && b.bold.length ? b.bold : [0];
+    var div = typeof b.dividerBefore === 'number' ? b.dividerBefore : -1;
+    function cellCls(i, isHead) {
+      var cls = [];
+      if (b.align && b.align[i] === 'num') { cls.push('is-num'); }
+      else if (b.align && b.align[i] === 'center') { cls.push('is-ctr'); }
+      if (!isHead && boldCols.indexOf(i) !== -1) { cls.push('is-strong'); }
+      if (div > 0 && i === div - 1) { cls.push('is-divider-prev'); }
+      if (div > 0 && i === div) { cls.push('is-divider'); }
+      return cls.length ? ' class="' + cls.join(' ') + '"' : '';
+    }
     var head = '<tr>' + b.head.map(function (h, i) {
-      var al = b.align && b.align[i] === 'num' ? ' class="is-num"' : '';
-      return '<th scope="col"' + al + '>' + esc(h) + '</th>';
+      return '<th scope="col"' + cellCls(i, true) + '>' + esc(h) + '</th>';
     }).join('') + '</tr>';
     var rows = b.rows.map(function (r) {
       return '<tr>' + r.map(function (c, i) {
-        var cls = [];
-        if (b.align && b.align[i] === 'num') { cls.push('is-num'); }
-        if (i === 0) { cls.push('is-strong'); }
-        return '<td' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + '>' + esc(c) + '</td>';
+        return '<td' + cellCls(i, false) + '>' + esc(c) + '</td>';
       }).join('') + '</tr>';
     }).join('');
-    return '<figure class="r-table-wrap"><table class="r-table">' +
+    return '<figure class="r-table-wrap"><table class="r-table' + (b.pair ? ' is-pair' : '') + '">' +
       (b.caption ? '<caption>' + esc(b.caption) + '</caption>' : '') +
       '<thead>' + head + '</thead><tbody>' + rows + '</tbody></table>' +
       (b.note ? '<figcaption class="r-table-note">' + esc(b.note) + '</figcaption>' : '') +

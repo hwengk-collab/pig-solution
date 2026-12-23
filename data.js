@@ -261,7 +261,10 @@ window.PIG_SOLUTION = {
           type: 'table',
           caption: '2027년 월별 돼지 도매가격 전망 (원/kg, 탕박·제주·등외 제외)',
           head: ['월', '전망', '월', '전망'],
-          align: ['left', 'num', 'left', 'num'],
+          align: ['center', 'center', 'center', 'center'],
+          bold: [0, 2],
+          dividerBefore: 2,
+          pair: true,
           rows: [
             ['1월', '5,200~5,400', '7월', '6,150~6,350'],
             ['2월 (저점)', '4,950~5,150', '8월', '6,250~6,450'],
@@ -2534,6 +2537,7 @@ window.PIG_SOLUTION = {
             "num",
             "num"
           ],
+          "dividerBefore": 3,
           "rows": [
             [
               "스페인 (1위)",
@@ -2750,6 +2754,7 @@ window.PIG_SOLUTION = {
             "num",
             "left"
           ],
+          "dividerBefore": 3,
           "rows": [
             [
               "중국",
@@ -2949,9 +2954,10 @@ window.PIG_SOLUTION = {
           ],
           "align": [
             "left",
-            "num",
+            "center",
             "left"
           ],
+          "dividerBefore": 2,
           "rows": [
             [
               "중국",

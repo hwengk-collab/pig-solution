@@ -1386,6 +1386,11 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
 .r-table th:first-child, .r-table td:first-child { overflow-wrap: break-word; }
 .r-table td.is-num, .r-table th.is-num { text-align: right; }
 .r-table td.is-strong { font-weight: 700; color: var(--ink); }
+/* 2026-12-23 표 헤더·값 정렬 및 좌우 구분선 정리: 가운데 정렬 열(is-ctr), 나눔 열 앞뒤 여백과 세로선(is-divider) */
+.r-table td.is-ctr, .r-table th.is-ctr { text-align: center; }
+.r-table td.is-divider-prev, .r-table th.is-divider-prev { padding-right: 18px; }
+.r-table td.is-divider, .r-table th.is-divider { border-left: 1px solid var(--line-strong); padding-left: 18px; }
+.r-table th.is-divider { border-left-color: rgba(255, 255, 255, .45); }
 .r-table-note {
   margin-top: 10px;
   font-size: .86em; color: var(--ink-2); line-height: 1.65;
@@ -1682,6 +1687,14 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   .r-table th, .r-table td { padding: 9px 6px; }
   .r-table caption { padding-inline: 0; }
   .r-table td.is-num, .r-table th.is-num { padding-left: 4px; }
+  .r-table td.is-divider-prev, .r-table th.is-divider-prev { padding-right: 10px; }
+  .r-table td.is-divider, .r-table th.is-divider { padding-left: 10px; }
+  /* 오른쪽 정렬 수치 열은 구분선 쪽 여백을 최소로(360px에서도 헤더가 두 줄로 들어가게) */
+  .r-table td.is-num.is-divider, .r-table th.is-num.is-divider { padding-left: 5px; }
+  /* 좌우 2쌍 표(월|전망|월|전망): 360px에서도 한 줄에 들어가도록 좌우 패딩을 줄이고 가운데 구분선만 남긴다 */
+  .r-table.is-pair th, .r-table.is-pair td { padding: 9px 2px; }
+  .r-table.is-pair th.is-divider-prev, .r-table.is-pair td.is-divider-prev { padding-right: 8px; }
+  .r-table.is-pair th.is-divider, .r-table.is-pair td.is-divider { padding-left: 8px; }
   .r-nav { grid-template-columns: minmax(0, 1fr); }
   .r-nav-btn.is-empty { display: none; }
   .toast { bottom: 18px; }
