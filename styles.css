@@ -456,12 +456,13 @@ a.breaking-main:focus-visible { outline-offset: -3px; }
   background: currentColor;
 }
 
+/* 2026-12-23 타이포그래피 조정: 돼지와사람(제목 31px·본문 15px/1.76) · 월간한돈/한돈뉴스(제목 36px·본문 17px/1.8) 기준 */
 .hero-title {
   margin-top: 16px;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(1.85rem, 3.5vw, 2.9rem);
-  line-height: 1.32;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  line-height: 1.3;
   letter-spacing: -0.035em;
   color: var(--ink);
   text-wrap: balance;
@@ -470,9 +471,10 @@ a.breaking-main:focus-visible { outline-offset: -3px; }
 .hero-title a:hover { color: var(--brand); }
 .hero-dek {
   margin-top: 18px;
-  max-width: 40em;
-  font-size: clamp(1rem, 1.3vw, 1.1rem);
-  line-height: 1.78;
+  max-width: 42em;
+  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  line-height: 1.72;
+  letter-spacing: -0.012em;
   color: var(--ink-2);
 }
 .meta-row {
@@ -693,13 +695,13 @@ a.breaking-main:focus-visible { outline-offset: -3px; }
 .card-title {
   margin-top: 12px;
   font-family: var(--font-serif);
-  font-size: 1.24rem; font-weight: 700; line-height: 1.42; letter-spacing: -0.03em;
+  font-size: 1.15rem; font-weight: 700; line-height: 1.42; letter-spacing: -0.025em;
   color: var(--ink);
   text-wrap: pretty;
 }
 .card-dek {
   margin-top: 10px;
-  font-size: .89rem; line-height: 1.7; color: var(--ink-2);
+  font-size: .9rem; line-height: 1.65; letter-spacing: -0.01em; color: var(--ink-2);
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
 .card-origin {
@@ -748,8 +750,8 @@ a.breaking-main:focus-visible { outline-offset: -3px; }
 }
 .card-featured .card-media img { position: absolute; inset: 0; }
 .card-featured .card-inner { padding: 26px 26px 20px; }
-.card-featured .card-title { font-size: clamp(1.3rem, 2.2vw, 1.6rem); }
-.card-featured .card-dek { -webkit-line-clamp: 2; font-size: .93rem; }
+.card-featured .card-title { font-size: clamp(1.25rem, 1.9vw, 1.45rem); }
+.card-featured .card-dek { -webkit-line-clamp: 2; font-size: .95rem; }
 
 .empty-state {
   grid-column: 1 / -1;
@@ -1215,14 +1217,15 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
 .font-group-label { padding: 0 6px; font-size: .68rem; color: var(--ink-3); }
 
 .reader-scroll { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: var(--surface); }
+/* 2026-12-23 읽기 폭 680px·본문 17px/1.8 — 돼지와사람(680px, 15px/1.76)과 한돈뉴스(640px, 17px/1.8) 사이의 전문지 밸런스 */
 .reader-article {
-  --r-fs: 1.06rem;
-  max-width: 720px;
+  --r-fs: 1.0625rem;
+  max-width: 792px;
   margin-inline: auto;
   padding: clamp(24px, 4.5vw, 48px) clamp(18px, 5vw, 56px) 56px;
 }
-.reader-article[data-font="sm"] { --r-fs: .96rem; }
-.reader-article[data-font="md"] { --r-fs: 1.06rem; }
+.reader-article[data-font="sm"] { --r-fs: .97rem; }
+.reader-article[data-font="md"] { --r-fs: 1.0625rem; }
 .reader-article[data-font="lg"] { --r-fs: 1.2rem; }
 
 .r-cat-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -1233,8 +1236,8 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
 .r-title {
   margin-top: 14px;
   font-family: var(--font-serif);
-  font-size: clamp(1.52rem, 3.23vw, 2.185rem);
-  font-weight: 800; line-height: 1.34; letter-spacing: -0.04em;
+  font-size: clamp(1.7rem, 2.5vw, 2.125rem);
+  font-weight: 700; line-height: 1.32; letter-spacing: -0.035em;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -1242,7 +1245,7 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   margin-top: 16px;
   padding-left: 14px;
   border-left: 4px solid var(--cat, var(--accent));
-  font-size: 1.03rem; line-height: 1.7; color: var(--ink-2);
+  font-size: 1.0625rem; line-height: 1.68; letter-spacing: -0.015em; color: var(--ink-2);
   font-weight: 500;
 }
 .r-origin {
@@ -1306,20 +1309,20 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
 }
 .r-meta .who { color: var(--ink-2); font-weight: 600; }
 
-.r-body { margin-top: 26px; font-size: var(--r-fs); line-height: 1.92; color: var(--ink); }
-.r-body > * + * { margin-top: 1.15em; }
-.r-body p { letter-spacing: -0.012em; }
+.r-body { margin-top: 26px; font-size: var(--r-fs); line-height: 1.8; letter-spacing: -0.015em; color: var(--ink); }
+.r-body > * + * { margin-top: 1.1em; }
+.r-body p { letter-spacing: -0.015em; }
 .r-body a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
 .r-body a:hover { color: var(--accent-deep); }
 .r-body strong { font-weight: 700; color: var(--ink); }
 
 .r-h2 {
   position: relative;
-  margin-top: 1.9em !important;
-  padding-top: 0.9em;
+  margin-top: 1.85em !important;
+  padding-top: 0.85em;
   border-top: 1px solid var(--line);
   font-family: var(--font-serif);
-  font-size: 1.28em; font-weight: 700; line-height: 1.45; letter-spacing: -0.03em;
+  font-size: 1.25em; font-weight: 700; line-height: 1.4; letter-spacing: -0.025em;
   color: var(--ink);
 }
 
@@ -1645,12 +1648,16 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   .icon-btn .label { display: none; }
   .icon-btn { padding: 0 10px; }
   .font-group-label { display: none; }
-  .reader-article { padding-inline: 18px; }
+  .reader-article { --r-fs: 1rem; padding-inline: 18px; }
+  .reader-article[data-font="sm"] { --r-fs: .94rem; }
+  .reader-article[data-font="md"] { --r-fs: 1rem; }
+  .reader-article[data-font="lg"] { --r-fs: 1.14rem; }
   .r-meta-info > .r-sep { display: none; }
   .r-meta-group { display: flex; }
-  .r-title { font-size: clamp(1.45rem, 6.4vw, 1.9rem); }
-  .r-dek { font-size: .96rem; }
-  .r-body { line-height: 1.86; }
+  .r-title { font-size: clamp(1.5rem, 6.6vw, 1.85rem); }
+  .r-dek { font-size: 1rem; line-height: 1.62; }
+  .r-body { line-height: 1.78; }
+  .r-h2 { font-size: 1.22em; line-height: 1.42; }
   .r-table { min-width: 420px; }
   .r-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-inline: -18px; padding-inline: 18px; }
   .r-nav { grid-template-columns: minmax(0, 1fr); }
