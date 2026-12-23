@@ -320,39 +320,238 @@
   }
 
   /* ------------------------------------------------------------------ chart */
+  /* KREI 2027년 월별 돼지 도매가격 전망 — X축 월(1~12월) · Y축 원/kg.
+     중간값 꺾은선 + 하한~상한 연한 딥그린 음영 밴드 + 저점(2월)·고점(9월) 레드 강조.
+     SVG 는 컨테이너의 실제 픽셀 폭에 맞춰 그리므로 모바일에서도 글자가 작아지지 않는다. */
+  var forecastRO = null;
+  var forecastRaf = 0;
+
+  function estTextWidth(s, fs) {
+    var w = 0;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (ch >= '0' && ch <= '9') { w += fs * 0.56; }
+      else if (ch === ',' || ch === '.') { w += fs * 0.28; }
+      else if (ch === '~') { w += fs * 0.62; }
+      else if (ch === ' ') { w += fs * 0.3; }
+      else { w += fs * 1.0; }
+    }
+    return w;
+  }
+
+  function forecastSVG(width) {
+    var c = DATA.kreiForecast;
+    var rows = (c && c.rows) || [];
+    var n = rows.length;
+    if (!n) { return ''; }
+
+    var w = Math.max(240, Math.round(width));
+    var tier = w >= 760 ? 'lg' : (w >= 460 ? 'md' : 'sm');
+    var padL = tier === 'lg' ? 48 : (tier === 'md' ? 40 : 34);
+    var padR = tier === 'lg' ? 16 : (tier === 'md' ? 12 : 10);
+    var padT = tier === 'lg' ? 48 : (tier === 'md' ? 44 : 38);
+    var padB = tier === 'lg' ? 46 : (tier === 'md' ? 42 : 40);
+    var H = tier === 'lg' ? 312 : (tier === 'md' ? 288 : 258);
+    var plotW = w - padL - padR;
+    var plotH = H - padT - padB;
+    var slot = plotW / n;
+    var fsAxis = tier === 'lg' ? 10 : (tier === 'md' ? 9.5 : 8.6);
+    var fsX = tier === 'lg' ? 10.5 : (tier === 'md' ? 10 : 8.8);
+    var fsVal = tier === 'lg' ? 10.6 : (tier === 'md' ? 9.6 : 9);
+    var fsFlag = tier === 'lg' ? 9.8 : (tier === 'md' ? 9.2 : 8.6);
+    var dotR = tier === 'lg' ? 3.6 : (tier === 'md' ? 3.2 : 2.8);
+    var dotAcc = tier === 'lg' ? 5.4 : (tier === 'md' ? 4.8 : 4.4);
+    /* 넓으면 모든 달의 전망 범위, 중간 폭이면 중간값, 좁으면 저점·고점만 라벨로 표시 */
+    var mode = slot >= 74 ? 'range' : (slot >= 31 ? 'mid' : 'accent');
+
+    var lo = (c.min != null) ? c.min : 4500;
+    var hi = (c.max != null) ? c.max : 7100;
+    var span = hi - lo;
+    function yOf(v) { return padT + ((hi - v) / span) * plotH; }
+    function xOf(i) { return padL + (i + 0.5) * slot; }
+
+    var xs = rows.map(function (_, i) { return xOf(i); });
+    var lows = rows.map(function (r) { return yOf(r.low); });
+    var highs = rows.map(function (r) { return yOf(r.high); });
+    var mids = rows.map(function (r) { return yOf((r.low + r.high) / 2); });
+    var g = [];
+    var k;
+
+    /* Y축 눈금 + 가로 그리드 */
+    (c.ticks || []).forEach(function (tv) {
+      var y = yOf(tv);
+      g.push('<line class="fc-grid" x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + y.toFixed(1) + '"/>');
+      g.push('<text class="fc-axis" x="' + (padL - 6) + '" y="' + (y + fsAxis * 0.34).toFixed(1) + '" font-size="' + fsAxis + '" text-anchor="end">' + num(tv) + '</text>');
+    });
+    g.push('<line class="fc-base" x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (w - padR) + '" y2="' + (padT + plotH) + '"/>');
+    g.push('<text class="fc-unit" x="' + (padL - 6) + '" y="' + (padT - 14) + '" font-size="' + fsAxis + '" text-anchor="end">원/kg</text>');
+
+    /* 하한~상한 음영 밴드 */
+    var bandPts = [];
+    for (k = 0; k < n; k++) { bandPts.push(xs[k].toFixed(1) + ',' + lows[k].toFixed(1)); }
+    for (k = n - 1; k >= 0; k--) { bandPts.push(xs[k].toFixed(1) + ',' + highs[k].toFixed(1)); }
+    g.push('<path class="fc-band" d="M' + bandPts.join(' L') + ' Z"/>');
+
+    /* 중간값 꺾은선 */
+    var lineD = 'M' + xs.map(function (x, i) { return x.toFixed(1) + ',' + mids[i].toFixed(1); }).join(' L');
+    g.push('<path class="fc-line" d="' + lineD + '"/>');
+
+    /* 점 · 값 라벨 · X축 월
+       라벨은 꺾은선·점·다른 라벨과 겹치지 않는 자리(위 → 아래 → 우상 → 좌상 → 우하 → 좌하)를
+       골라 배치한다 — 내려가는 구간의 점 위에 올리면 선이 글자를 가로지르기 때문. */
+    var xBase = padT + plotH + (tier === 'sm' ? 14 : 17);
+    var xTop = xBase - fsX * 0.85;
+    var linePts = [];
+    for (k = 0; k < n; k++) { linePts.push({ x: xs[k], y: mids[k] }); }
+    var dotPts = rows.map(function (r, i) {
+      var accent = r.tone === 'accent' || !!r.flag;
+      return { x: xs[i], y: mids[i], r: accent ? dotAcc : dotR };
+    });
+    var placed = [];
+
+    function segRectHit(x1, y1, x2, y2, L, T, R, B) {
+      if ((x1 >= L && x1 <= R && y1 >= T && y1 <= B) || (x2 >= L && x2 <= R && y2 >= T && y2 <= B)) { return true; }
+      var t0 = 0, t1 = 1, dx = x2 - x1, dy = y2 - y1;
+      var tests = [[-dx, x1 - L], [dx, R - x1], [-dy, y1 - T], [dy, B - y1]];
+      for (var s = 0; s < 4; s++) {
+        var p = tests[s][0], q = tests[s][1];
+        if (p === 0) { if (q < 0) { return false; } }
+        else {
+          var tt = q / p;
+          if (p < 0) { if (tt > t1) { return false; } if (tt > t0) { t0 = tt; } }
+          else { if (tt < t0) { return false; } if (tt < t1) { t1 = tt; } }
+        }
+      }
+      return t0 <= t1;
+    }
+
+    function boxFree(L, T, R, B) {
+      if (L < padL - 4 || R > w - 3 || T < 2 || B > xTop - 3) { return false; }
+      var s, j;
+      for (s = 0; s < linePts.length - 1; s++) {
+        if (segRectHit(linePts[s].x, linePts[s].y, linePts[s + 1].x, linePts[s + 1].y, L - 1.5, T - 1.5, R + 1.5, B + 1.5)) { return false; }
+      }
+      for (j = 0; j < dotPts.length; j++) {
+        var d = dotPts[j];
+        var nx = Math.min(Math.max(d.x, L), R), ny = Math.min(Math.max(d.y, T), B);
+        if ((nx - d.x) * (nx - d.x) + (ny - d.y) * (ny - d.y) < (d.r + 1.2) * (d.r + 1.2)) { return false; }
+      }
+      for (j = 0; j < placed.length; j++) {
+        var q = placed[j];
+        if (L - 2 < q.R && R + 2 > q.L && T - 2 < q.B && B + 2 > q.T) { return false; }
+      }
+      return true;
+    }
+
+    var dotsOut = [], labelsOut = [];
+    rows.forEach(function (r, i) {
+      var x = xs[i], y = mids[i];
+      var accent = r.tone === 'accent' || !!r.flag;
+      var mid = (r.low + r.high) / 2;
+      var range = num(r.low) + '~' + num(r.high);
+      var tip = r.m + ' 전망 ' + range + '원' + (r.flag ? ' (' + r.flag + ')' : '');
+      dotsOut.push('<circle class="fc-dot' + (accent ? ' is-accent' : '') + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (accent ? dotAcc : dotR) + '"><title>' + esc(tip) + '</title></circle>');
+
+      if (accent) {
+        var tw = Math.max(estTextWidth(range, fsVal) * 1.06, estTextWidth(r.flag || '', fsFlag));
+        var cx = Math.min(Math.max(x, tw / 2 + 4), w - tw / 2 - 4);
+        var below = y > padT + plotH * 0.5;   /* 저점은 점 아래, 고점은 점 위 */
+        var rw2 = estTextWidth(range, fsVal) * 1.06;
+        var fw2 = estTextWidth(r.flag || '', fsFlag);
+        var rangeBase, flagBase, rL, rR, rT, rB, fT, fB;
+        if (below) {
+          rangeBase = y + dotAcc + 4 + fsVal;
+          flagBase = rangeBase + fsFlag + 2;
+        } else {
+          rangeBase = y - dotAcc - 5;
+          flagBase = rangeBase - fsFlag - 2;
+        }
+        rL = cx - rw2 / 2; rR = cx + rw2 / 2; rT = rangeBase - fsVal * 0.82; rB = rangeBase + fsVal * 0.22;
+        fT = flagBase - fsFlag * 0.82; fB = flagBase + fsFlag * 0.22;
+        if (below) { placed.push({ L: Math.min(rL, cx - fw2 / 2), R: Math.max(rR, cx + fw2 / 2), T: rT, B: fB }); }
+        else { placed.push({ L: Math.min(rL, cx - fw2 / 2), R: Math.max(rR, cx + fw2 / 2), T: fT, B: rB }); }
+        labelsOut.push('<text class="fc-label is-accent" x="' + cx.toFixed(1) + '" y="' + rangeBase.toFixed(1) + '" font-size="' + fsVal + '" text-anchor="middle">' + esc(range) + '</text>');
+        if (r.flag) {
+          labelsOut.push('<text class="fc-flag" x="' + cx.toFixed(1) + '" y="' + flagBase.toFixed(1) + '" font-size="' + fsFlag + '" text-anchor="middle">' + esc(r.flag) + '</text>');
+        }
+      } else if (mode !== 'accent') {
+        var txt = mode === 'range' ? range : num(mid);
+        var lw = estTextWidth(txt, fsVal);
+        var cands = [
+          { cx: x, by: y - dotR - 5 },                          /* 위 */
+          { cx: x, by: y + dotR + 5 + fsVal },                  /* 아래 */
+          { cx: x + dotR + 5 + lw / 2, by: y - dotR - 3 },      /* 우상 */
+          { cx: x - dotR - 5 - lw / 2, by: y - dotR - 3 },      /* 좌상 */
+          { cx: x + dotR + 5 + lw / 2, by: y + dotR + 3 + fsVal }, /* 우하 */
+          { cx: x - dotR - 5 - lw / 2, by: y + dotR + 3 + fsVal }  /* 좌하 */
+        ];
+        var chosen = null;
+        for (var ci = 0; ci < cands.length; ci++) {
+          var cL = cands[ci].cx - lw / 2, cR = cands[ci].cx + lw / 2;
+          var cT = cands[ci].by - fsVal * 0.82, cB = cands[ci].by + fsVal * 0.22;
+          if (boxFree(cL, cT, cR, cB)) { chosen = { cx: cands[ci].cx, by: cands[ci].by, L: cL, T: cT, R: cR, B: cB }; break; }
+        }
+        if (!chosen) {
+          var fcx = Math.min(Math.max(x, lw / 2 + 4), w - lw / 2 - 4);
+          var fby = y - dotR - 5;
+          chosen = { cx: fcx, by: fby, L: fcx - lw / 2, T: fby - fsVal * 0.82, R: fcx + lw / 2, B: fby + fsVal * 0.22 };
+        }
+        placed.push(chosen);
+        labelsOut.push('<text class="fc-label" x="' + chosen.cx.toFixed(1) + '" y="' + chosen.by.toFixed(1) + '" font-size="' + fsVal + '" text-anchor="middle">' + esc(txt) + '</text>');
+      }
+
+      var xLabel = slot >= 20 ? r.m : String(i + 1);
+      labelsOut.push('<text class="fc-x" x="' + x.toFixed(1) + '" y="' + xBase + '" font-size="' + fsX + '" text-anchor="middle">' + esc(xLabel) + '</text>');
+    });
+
+    var aria = c.title + '. ' + rows.map(function (r) {
+      return r.m + ' ' + num(r.low) + '~' + num(r.high) + '원' + (r.flag ? ' ' + r.flag : '');
+    }).join(', ') + '. ' + (c.highlightNote || '');
+    return '<svg class="fc-svg" viewBox="0 0 ' + w + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="' + esc(aria) + '" focusable="false">' + g.join('') + dotsOut.join('') + labelsOut.join('') + '</svg>';
+  }
+
+  function paintForecastChart() {
+    var host = document.getElementById('krei-chart');
+    if (!host) { return; }
+    var w = Math.round(host.clientWidth || 0);
+    if (!w) {
+      var card = host.parentNode;
+      w = (card && card.clientWidth) ? Math.round(card.clientWidth - 44) : 560;
+    }
+    w = Math.max(240, w);
+    if (host.getAttribute('data-w') === String(w) && host.firstChild) { return; }
+    host.innerHTML = forecastSVG(w);
+    host.setAttribute('data-w', String(w));
+  }
+
+  function mountForecastChart() {
+    paintForecastChart();
+    if (forecastRO) { forecastRO.disconnect(); forecastRO = null; }
+    var host = document.getElementById('krei-chart');
+    if (!host || typeof ResizeObserver === 'undefined') { return; }
+    forecastRO = new ResizeObserver(function () {
+      if (forecastRaf) { window.cancelAnimationFrame(forecastRaf); }
+      forecastRaf = window.requestAnimationFrame(function () {
+        forecastRaf = 0;
+        paintForecastChart();
+      });
+    });
+    forecastRO.observe(host);
+  }
+
   function chartHTML() {
     var c = DATA.kreiForecast;
-    var span = c.max - c.min;
-    var rows = c.rows.map(function (r) {
-      var left = ((r.low - c.min) / span) * 100;
-      var width = ((r.high - c.low) / span) * 100;
-      var cls = 'bar-row' + (r.tone === 'accent' ? ' is-accent' : '');
-      var range = num(r.low) + '~' + num(r.high);
-      return '<div class="' + cls + '">' +
-        '<span class="bar-label">' + esc(r.m) + '</span>' +
-        '<span class="bar-track" role="img" aria-label="' + esc(r.m + ' 전망 ' + range + '원') + '">' +
-          '<span class="bar-band" style="left:' + left.toFixed(2) + '%;width:' + Math.max(width, 1.4).toFixed(2) + '%"></span>' +
-        '</span>' +
-        '<span class="bar-range">' + range + (r.flag ? ' <em>' + esc(r.flag) + '</em>' : '') + '</span>' +
-      '</div>';
-    }).join('');
-
-    var ticks = c.ticks.map(function (tv) {
-      var pos = ((tv - c.min) / span) * 100;
-      return '<span class="chart-axis-tick" style="left:' + pos.toFixed(2) + '%">' + num(tv) + '</span>';
-    }).join('');
-
     return '<figure class="chart-card" aria-labelledby="chart-title">' +
       '<div class="chart-head"><div>' +
         '<figcaption class="chart-title" id="chart-title">' + esc(c.title) + '</figcaption>' +
         '<p class="chart-sub">' + esc(c.subtitle) + '</p>' +
       '</div></div>' +
       '<div class="chart-legend">' +
-        '<span class="legend-item"><span class="legend-swatch"></span>월별 전망 범위</span>' +
-        '<span class="legend-item"><span class="legend-swatch accent"></span>저점·고점</span>' +
+        '<span class="legend-item"><span class="legend-swatch is-line"></span>월별 중간값</span>' +
+        '<span class="legend-item"><span class="legend-swatch is-band"></span>하한~상한 전망 범위</span>' +
+        '<span class="legend-item"><span class="legend-swatch is-dot"></span>저점·고점</span>' +
       '</div>' +
-      '<div class="bars" aria-hidden="false">' + rows + '</div>' +
-      '<div class="chart-axis"><span></span><span class="chart-axis-track">' + ticks + '</span><span></span></div>' +
+      '<div class="fc-wrap" id="krei-chart" data-fc-chart></div>' +
       '<p class="chart-foot">자료: <a href="' + esc(c.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(c.sourceName) + '</a><br>' + esc(c.highlightNote) + '</p>' +
     '</figure>';
   }
@@ -390,6 +589,7 @@
       '</div>' +
       heroPhotoHTML(a) +
       '<div class="hero-figure reveal">' + chartHTML() + '</div>';
+    mountForecastChart();
   }
 
   /* ------------------------------------------------------------------ snapshot */

@@ -514,48 +514,34 @@ a.breaking-main:focus-visible { outline-offset: -3px; }
 .legend-swatch { width: 14px; height: 8px; border-radius: 3px; background: var(--brand); }
 .legend-swatch.accent { background: var(--accent); }
 .legend-swatch.muted { background: #94A3B8; }
+.legend-swatch.is-line { background: none; position: relative; }
+.legend-swatch.is-line::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 2.5px; height: 3px;
+  border-radius: 2px; background: var(--brand);
+}
+.legend-swatch.is-band { background: rgba(11, 93, 59, .16); box-shadow: inset 0 0 0 1px rgba(11, 93, 59, .22); }
+.legend-swatch.is-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
 
-.bars { margin-top: 12px; display: grid; gap: 3px; }
-.bar-row {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 92px;
-  align-items: center;
-  gap: 8px;
-  min-height: 21px;
+/* 2027년 월별 도매가격 전망 — X축 월 · Y축 원/kg 꺾은선 + 하한~상한 음영 밴드 SVG */
+.fc-wrap { position: relative; margin-top: 12px; }
+.fc-wrap svg { display: block; width: 100%; height: auto; }
+.fc-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+.fc-base { stroke: var(--line-strong); stroke-width: 1; }
+.fc-band { fill: var(--brand); fill-opacity: .15; }
+.fc-line { fill: none; stroke: var(--brand); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.fc-dot { fill: #FFFFFF; stroke: var(--brand); stroke-width: 2; }
+.fc-dot.is-accent { fill: var(--accent); stroke: #FFFFFF; stroke-width: 2; }
+.fc-axis, .fc-x, .fc-unit {
+  font-family: var(--font-sans); fill: var(--ink-3); font-variant-numeric: tabular-nums;
 }
-.bar-label { font-size: .73rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.bar-track {
-  position: relative;
-  height: 10px;
-  background: #E5E7EB;
-  border-radius: 3px;
-  overflow: hidden;
+.fc-label {
+  font-family: var(--font-sans); fill: var(--ink-2); font-variant-numeric: tabular-nums;
+  paint-order: stroke; stroke: #FFFFFF; stroke-width: 3px; stroke-linejoin: round;
 }
-.bar-band {
-  position: absolute; top: 1px; bottom: 1px;
-  border-radius: 5px;
-  background: var(--brand);
-  min-width: 8px;
-  opacity: .92;
-}
-.bar-row.is-accent .bar-band { background: var(--accent); }
-.bar-row.is-muted .bar-band { background: #94A3B8; }
-.bar-row.is-accent .bar-label { color: var(--accent-deep); font-weight: 700; }
-.bar-range {
-  font-size: .7rem; color: var(--ink-2); text-align: right;
-  font-variant-numeric: tabular-nums; white-space: nowrap;
-}
-.bar-range em { font-style: normal; font-weight: 700; color: var(--accent); font-size: .92em; }
-.bar-row.is-accent .bar-range { color: var(--accent-deep); font-weight: 700; }
-
-.chart-axis {
-  display: grid; grid-template-columns: 32px minmax(0, 1fr) 92px; gap: 8px;
-  margin-top: 6px; font-size: .64rem; color: var(--ink-3);
-}
-.chart-axis-track { position: relative; display: block; height: 15px; }
-.chart-axis-tick {
-  position: absolute; top: 0; transform: translateX(-50%);
-  white-space: nowrap; font-variant-numeric: tabular-nums;
+.fc-label.is-accent { fill: var(--accent-deep); font-weight: 700; }
+.fc-flag {
+  font-family: var(--font-sans); fill: var(--accent); font-weight: 800; letter-spacing: .02em;
+  paint-order: stroke; stroke: #FFFFFF; stroke-width: 3px; stroke-linejoin: round;
 }
 .chart-foot {
   margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line);
@@ -1671,6 +1657,7 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   .brand-mark { width: 40px; height: 40px; }
   .brand-logo { height: 54px; }
   .hero-actions .btn { flex: 1 1 auto; }
+  .chart-card { padding: 18px 14px 14px; }
 }
 
 /* ---------- 19. Reduced motion / print ---------- */
