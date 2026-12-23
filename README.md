@@ -1,10 +1,12 @@
-# 피그 솔루션 (Pig Solution) — 양돈 전문 뉴스룸 MVP
+# 돈가랩 (DongaLab) — 양돈 전문 뉴스룸
 
 > 숫자와 현장으로 읽는 한돈 시황 · 수급 · 방역
 
 외부에 공개할 수 있는 **정적 뉴스룸/매거진 웹사이트**(HTML · CSS · JavaScript)입니다.
 서버가 필요 없고, 폴더를 그대로 무료 호스팅에 올리면 바로 주소가 생깁니다.
 기사·시장 지표·제휴 상품·광고 슬롯은 모두 `data.js` 한 파일에 분리돼 있어, 매일/매주 원고만 갈아끼우면 사이트가 자동으로 바뀝니다.
+
+정식 사이트 필수 페이지(`about.html` · `privacy.html` · `contact.html`)와 검색 노출 파일(`robots.txt` · `sitemap.xml`), GA4 · canonical 자동 주입이 포함돼 있습니다. `python3 tmp/pigsolution-color-build/build.py` 를 실행하면 `data.js` 의 `site.*` 설정에 따라 이 파일들이 자동으로 갱신됩니다. (아래 4-4 참고)
 
 - 발행 일정: **매주 월요일 07:00 정기 업데이트 · 긴급 방역·이동제한 이슈 수시 속보**
 - 호수 기준: 창간 2026-06-01(제1호) · 격주(14일) 단위 자동 계산 · **제 15 호(2026.12.14 — 12.27)** · 2026년 12월 22일
@@ -17,13 +19,20 @@
 
 ```
 pig-solution/
-├── index.html   화면 뼈대(헤더·속보 바·본문 컨테이너·기사 읽기 뷰·푸터). 상단 주석에 커스터마이징 안내
-├── styles.css   고대비 모던 뉴스 테마 · 속보 바 · PC/태블릿/모바일 반응형 · 인쇄 스타일
-├── data.js      ★ 모든 콘텐츠와 설정 (브랜드명, 속보 site.breaking, 발행 안내, 시장 지표, 기사, 제휴 상품, 광고, 뉴스레터)
-├── app.js       렌더링 · 속보 바/속보 이력 · 카테고리/호수 필터 · 검색 · 기사 읽기 뷰(공유·인쇄·메일·글자 크기) · 자동 호수 계산
-├── images/      기사 대표 사진 6장 (article-market / stock / imports / processing / disease / guide.jpg)
-└── README.md    이 문서
+├── index.html    화면 뼈대(헤더·속보 바·본문 컨테이너·기사 읽기 뷰·푸터). 상단 주석에 커스터마이징 안내
+├── about.html    사이트 소개 (창간일·발행 일정·법정전염병 속보 운영 원칙·출처 검증 기준·편집자/운영자 안내)
+├── privacy.html  개인정보처리방침 (쿠키·GA4·Google AdSense 맞춤형 광고·외부 링크 책임 고지·시행일 2026-12-23)
+├── contact.html  문의·제보 (기사 제보·오타/정정 요청·B2B 협찬·광고·제휴 안내, 공개 이메일 준비 상태)
+├── styles.css    고대비 모던 뉴스 테마 · 속보 바 · 정적 페이지 레이아웃 · PC/태블릿/모바일 반응형 · 인쇄 스타일
+├── data.js       ★ 모든 콘텐츠와 설정 (브랜드명, 속보 site.breaking, 발행 안내, 시장 지표, 기사, 제휴 상품, 광고, 뉴스레터, GA4·도메인·연락 이메일)
+├── app.js        렌더링 · 속보 바/속보 이력 · 카테고리/호수 필터 · 검색 · 기사 읽기 뷰(공유·인쇄·메일·글자 크기) · 자동 호수 계산
+├── robots.txt    검색 로봇 안내 (build.py 자동 생성 · Sitemap 줄 포함)
+├── sitemap.xml   사이트맵 (build.py 자동 생성 · 홈 + 정적 3페이지 + 전 기사 URL)
+├── images/       기사 대표 사진 6장 (article-market / stock / imports / processing / disease / guide.jpg)
+└── README.md     이 문서
 ```
+
+- HTML `<head>` 의 `<!-- canonical (build.py auto) start ~ end -->` · `<!-- GA4 (build.py auto) start ~ end -->` 블록과 본문의 `<!--EMAIL_BOX:START-->`, `<!--EMAIL:INLINE-->`, `<!--EMAIL:LINK-->` 자리는 `build.py` 가 관리합니다. 직접 고치지 말고 `data.js → site.*` 값을 바꾼 뒤 `build.py` 를 다시 실행하세요.
 
 함께 제공되는 파일
 
@@ -42,7 +51,7 @@ pig-solution/
 ### 방법 A — GitHub Pages (추천)
 
 1. GitHub에 새 저장소(Public)를 만듭니다. 예: `pig-solution`
-2. 저장소 화면에서 **Add file → Upload files** 를 누르고, 이 폴더 안의 파일 5개(`index.html`, `styles.css`, `data.js`, `app.js`, `README.md`)를 한꺼번에 올린 뒤 **Commit changes**
+2. 저장소 화면에서 **Add file → Upload files** 를 누르고, 이 폴더 안의 배포 파일 전체(`index.html`, `about.html`, `privacy.html`, `contact.html`, `styles.css`, `data.js`, `app.js`, `robots.txt`, `sitemap.xml`, `README.md`, `images/`)를 한꺼번에 올린 뒤 **Commit changes**
 3. 저장소 **Settings → Pages** 에서 Source를 `Deploy from a branch`, Branch를 `main` / `/ (root)` 로 선택하고 **Save**
 4. 1~2분 뒤 `https://<아이디>.github.io/pig-solution/` 주소로 열립니다. (저장소 이름을 `<아이디>.github.io`로 하면 주소가 `https://<아이디>.github.io/` 바로 됩니다)
 
@@ -57,12 +66,14 @@ pig-solution/
 - **Vercel**: New Project → 저장소(GitHub) 연결 또는 폴더 업로드 → Framework Preset `Other`, Build command·Output directory 비워 두고 Deploy
 - **Cloudflare Pages**: Workers & Pages → Create → Pages → Direct Upload(폴더 업로드) 또는 Git 연결. Build command 없음, 출력 디렉터리 `.`
 
-> 도메인을 쓰려면: 구입한 도메인(예: `pigsolution.kr`)의 DNS에서 CNAME을 호스팅 주소로 연결하면 됩니다. host마다 절차가 조금씩 다르며, HTTPS 인증서는 무료로 자동 발급됩니다.
+> 도메인을 쓰려면: 구입한 도메인(예: `dongalab.kr`)의 DNS에서 CNAME을 호스팅 주소로 연결하고 저장소 루트에 `CNAME` 파일을 둔 뒤, `data.js → site.canonicalBase` 를 `https://dongalab.kr` 로 바꿔 `build.py` 를 다시 실행합니다. HTTPS 인증서는 무료로 자동 발급됩니다.
 
 ### 배포 후 할 일 체크리스트
 
-- [ ] `data.js → site.contactEmail` 을 실제 이메일로 교체
-- [ ] `data.js → site.name / nameEn / tagline` 최종 확인, `index.html` 의 `<title>`·`og:title`·`meta description` 도 같은 이름으로 유지
+- [ ] `data.js → site.canonicalBase` 에 정식 도메인(`https://dongalab.kr`) 입력 후 `build.py` 실행 → `sitemap.xml`·`robots.txt`·`canonical` 자동 전환 + 저장소 루트에 `CNAME` 파일 추가
+- [ ] `data.js → site.gaMeasurementId` 에 GA4 측정 ID(`G-…`) 입력 후 `build.py` 실행 → 모든 페이지 `<head>` 에 `gtag.js` 자동 주입
+- [ ] `data.js → site.contactEmail` 에 공개 이메일 입력 후 `build.py` 실행 → 문의·개인정보처리방침 페이지·푸터의 "준비 중" 안내가 실제 주소로 교체됨
+- [ ] `data.js → site.name / nameEn / tagline` 최종 확인, `index.html`·`about.html`·`privacy.html`·`contact.html` 의 `<title>`·`og:title`·`meta description` 도 같은 이름으로 유지
 - [ ] 제휴 링크 연결 후 `products[].url`, `products[].placeholder` 수정
 - [ ] 애드센스 승인 후 광고 코드 삽입
 - [ ] 뉴스레터 서비스(스티비 등) 연결
@@ -75,8 +86,8 @@ pig-solution/
 
 ```js
 site: {
-  name: '피그 솔루션',
-  nameEn: 'Pig Solution',
+  name: '돈가랩',
+  nameEn: 'DongaLab',
   tagline: '숫자와 현장으로 읽는 한돈 시황 · 수급 · 방역',
   edition: '제 15 호',            // 표시용 기본값 — 화면의 호수는 launchDate·issueIntervalDays 로 자동 계산
   launchDate: '2026-06-01',       // 창간일 (제1호 발행일)
@@ -85,7 +96,10 @@ site: {
   publishSchedule: '매주 월요일 07:00 정기 업데이트 · 긴급 방역·이동제한 이슈 수시 속보',  // 상단 바·푸터 공통 문구
   publishedAt: '2026-12-22T07:00:00+09:00',
   updatedLabel: '2026년 12월 22일 18:00 기준',
-  contactEmail: 'editor@pig-solution.kr',
+  contactEmail: '',               // 공개 이메일. 빈 값 = 미확정 → 문의·방침 페이지에 "준비 중" 안내
+  canonicalBase: '',              // 정식 도메인 연결 후 'https://dongalab.kr' 입력 → sitemap·robots·canonical 자동 전환
+  futureDomain: 'dongalab.kr',    // 정식 도메인 메모 (robots.txt 주석 예시에 사용)
+  gaMeasurementId: '',            // GA4 측정 ID (예: 'G-XXXXXXXXXX'). 비어 있으면 gtag.js 미주입
   heroId: '2027-donga-outlook',   // 이번 호 헤드라인 기사 id
   breaking: [                     // 속보 (아래 3-5 참고)
     {
@@ -102,6 +116,7 @@ site: {
 
 - 마스트헤드의 큰 제호, 푸터, 브라우저 탭 제목 등은 `data.js`를 따라갑니다.
 - `index.html` 의 `<title>`, `og:title`, `meta description`, 파비콘(`link rel="icon"`), 마스트헤드의 로고 SVG 글자는 직접 수정합니다. 로고는 원+돼지 얼굴 형태의 단순 SVG라 색상 코드만 바꿔도 분위기가 달라집니다.
+- 정적 페이지(`about.html`·`privacy.html`·`contact.html`)의 머리글·푸터 문구는 HTML 에 직접 적혀 있습니다. 브랜드명을 다시 바꾸면 이 세 페이지와 `README.md` 도 함께 바꿔 주세요.
 
 ### 3-2. 상단 시장 지표 바 · 스냅샷 · 타임라인
 
@@ -124,7 +139,7 @@ site: {
   imageCaption: '자료 이미지 (AI 생성) — 설명',
   title: '기사 제목',
   dek: '한두 문장 요약(카드와 기사 상단에 표시)',
-  byline: '피그 솔루션 편집국', desk: '시황 데스크',
+  byline: '돈가랩 편집국', desk: '시황 데스크',
   origin: { outlet: 'pig333', date: '2026-12-17', url: 'https://...', title: '원문 제목' }, // (선택) 해외 기사 번역·요약 — 카드·읽기 뷰에 '원문: 매체 (날짜)' + 링크 표시
   publishedAt: '2026-12-23T07:00:00+09:00',  // 이 날짜로 호수가 자동 계산됨
   tags: ['KREI', '도매가격'],
@@ -163,7 +178,7 @@ site: {
 4. 오래된 기사는 남겨 두면 검색·아카이브가 쌓입니다. (사이트가 무거워지면 30~50편 단위로 정리)
 5. `site.publishedAt`, `site.updatedLabel` 갱신 → 호수는 `launchDate`·`issueIntervalDays` 기준으로 자동 계산 (필요하면 `site.edition` 도 함께 수정)
 6. 지난 속보 중 끝난 이슈는 `site.breaking[].active` 를 `false` 로 바꿔 상단 바에서 내림 (이력에는 남음)
-7. `python3 tmp/pigsolution-color-build/build.py` 로 `pig-solution-preview.html`·`pig-solution-mvp.zip` 재생성 → `downloads/pig-solution/` 을 배포(GitHub Pages 등)에 반영
+7. `python3 tmp/pigsolution-color-build/build.py` 실행 → `sitemap.xml`·`robots.txt`·canonical·GA4·연락 이메일 자리 갱신 + `pig-solution-preview.html`·`pig-solution-mvp.zip` 재생성 → `downloads/pig-solution/` 을 배포(GitHub Pages 등)에 반영
 
 ### 3-5. 속보(breaking) 추가 · 끄기
 
@@ -270,6 +285,21 @@ ads: {
 - **스티비(Stibee)**: 구독 폼 코드를 받아 `app.js` 의 `#nl-form` 을 실제 폼 `action` 으로 교체하거나, 스티비 폼을 그대로 삽입
 - **메일리 / Buttondown / Mailchimp** 도 같은 방식으로 폼 `action`만 바꾸면 됩니다
 - `data.js → newsletter.note` 의 "샘플 화면" 안내 문구를 실제 운영 안내(개인정보 수집·이용, 수신거부 방법)로 교체하세요
+
+### 4-4. 정식 도메인 · GA4 · 공개 이메일 (build.py 자동 반영)
+
+`python3 tmp/pigsolution-color-build/build.py` 는 `downloads/pig-solution/` 를 읽어 `sitemap.xml`·`robots.txt`·모든 HTML 의 `<head>` 블록·연락 이메일 자리를 자동으로 갱신합니다. 사람이 직접 고칠 곳은 `data.js → site.*` 값뿐입니다.
+
+| 설정 (`data.js → site.*`) | 값이 비었을 때 | 값을 넣으면 |
+|---|---|---|
+| `canonicalBase` | GitHub Pages 주소(`https://hwengk-collab.github.io/pig-solution`) 기준 | `sitemap.xml`·`robots.txt` 의 Sitemap 줄·모든 페이지의 `<link rel="canonical">`/`og:url` 이 새 주소로 바뀜 |
+| `gaMeasurementId` | gtag.js 미주입 (외부 요청 0건) | 모든 HTML `<head>` 에 표준 GA4 `gtag.js` 스니펫 자동 주입 |
+| `contactEmail` | 문의 페이지 "공개 연락 이메일 — 아직 확정되지 않았습니다" 안내, 개인정보처리방침 `[공개 이메일 설정 예정]`, 푸터 "문의·제보 (이메일 준비 중)" | 문의 페이지·개인정보처리방침·푸터의 `EMAIL_BOX` / `EMAIL_INLINE` / `EMAIL_LINK` 자리가 `mailto:` 링크로 교체됨 |
+
+- **sitemap.xml**: 홈(`/`) · `about.html` · `privacy.html` · `contact.html` · `articles` 전 기사(`/#article/<id>`)를 자동 생성합니다. 기사를 추가하면 다음 `build.py` 실행 때 URL 도 자동으로 늘어납니다.
+- **robots.txt**: 현재 `canonicalBase` 기준 Sitemap 줄을 넣고, `futureDomain`(현재 `dongalab.kr`)을 주석 예시로 남깁니다.
+- **정식 도메인 연결 순서**: ① 가비아에서 `dongalab.kr` 구매 → ② GitHub 저장소 루트에 `CNAME` 파일(`dongalab.kr`) 추가 → ③ 가비아 DNS (루트 A 레코드 `185.199.108.153`·`185.199.109.153`·`185.199.110.153`·`185.199.111.153` / `www` CNAME → `hwengk-collab.github.io`) 설정 → ④ `data.js → site.canonicalBase = 'https://dongalab.kr'` 입력 후 `build.py` 실행 → `tmp/pig-solution-deploy` 에 반영. (도메인이 붙기 전에는 `CNAME` 파일을 넣지 마세요. 지금 라이브 주소가 깨집니다.)
+- **애드센스 승인 후**: `index.html` 의 `</head>` 직전 주석을 풀고 `ca-pub-…` 를 채운 뒤 `data.js → ads.enabled: true`. 승인 심사에는 `about.html`·`privacy.html`·`contact.html` 도 쓰이므로, 필요하면 같은 애드센스 스크립트를 세 페이지 `<head>` 에도 넣으세요.
 
 ---
 

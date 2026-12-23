@@ -1,5 +1,5 @@
 /* ==========================================================================
-   피그 솔루션 (Pig Solution) — app.js
+   돈가랩 (DongaLab) — app.js
    data.js 의 내용을 받아 목록·기사 읽기 뷰·검색·필터를 그립니다.
    콘텐츠를 바꿀 때는 data.js 만 수정하면 됩니다.
    ========================================================================== */
@@ -631,7 +631,9 @@
           f.colGuide.map(function (l) { return '<li><a href="' + esc(l.href) + '">' + esc(l.label) + '</a></li>'; }).join('') +
         '</ul></div>' +
         '<div class="footer-col"><p class="footer-title">편집국</p><ul>' +
-          '<li><a href="mailto:' + esc(s.contactEmail) + '">' + esc(s.contactEmail) + '</a></li>' +
+          (s.contactEmail
+            ? '<li><a href="mailto:' + esc(s.contactEmail) + '">' + esc(s.contactEmail) + '</a></li>'
+            : '<li><a href="contact.html">문의·제보</a> <span class="muted">(이메일 준비 중)</span></li>') +
           '<li class="muted">' + esc(s.tagline) + '</li>' +
           '<li class="muted">' + esc(s.updatedLabel) + '</li>' +
         '</ul></div>' +
@@ -815,10 +817,14 @@
 
     var site = DATA.site;
     var issueNo = getIssueNumber(a.publishedAt);
-    var contact = site.contactEmail || '';
-    var mailHref = 'mailto:' + contact +
-      '?subject=' + encodeURIComponent('[피그 솔루션 문의] ' + a.title) +
-      '&body=' + encodeURIComponent('기사 제목: ' + a.title + '\n기사 링크: ' + baseUrl() + '#article/' + a.id + '\n\n문의 내용을 적어 주세요.\n');
+    var contact = (site.contactEmail || '').trim();
+    var contactHref = contact ? ('mailto:' + contact) : 'contact.html';
+    var contactLabel = contact || '문의·제보';
+    var mailHref = contact
+      ? 'mailto:' + contact +
+          '?subject=' + encodeURIComponent('[돈가랩 문의] ' + a.title) +
+          '&body=' + encodeURIComponent('기사 제목: ' + a.title + '\n기사 링크: ' + baseUrl() + '#article/' + a.id + '\n\n문의 내용을 적어 주세요.\n')
+      : 'contact.html';
 
     var cover = a.image
       ? '<figure class="r-cover"><img src="' + esc(a.image) + '" alt="' + esc(a.imageAlt || a.title) + '" width="1344" height="756" decoding="async">' +
@@ -831,7 +837,7 @@
     }
 
     var originLine = a.origin
-      ? '<p class="r-origin"><span class="r-origin-label">원문</span><a class="r-origin-link" href="' + esc(a.origin.url) + '" target="_blank" rel="noopener noreferrer">' + esc(a.origin.outlet) + ' (' + esc(a.origin.date) + ')</a><span class="r-origin-note">번역·요약: 피그 솔루션 해외 데스크</span></p>'
+      ? '<p class="r-origin"><span class="r-origin-label">원문</span><a class="r-origin-link" href="' + esc(a.origin.url) + '" target="_blank" rel="noopener noreferrer">' + esc(a.origin.outlet) + ' (' + esc(a.origin.date) + ')</a><span class="r-origin-note">번역·요약: 돈가랩 해외 데스크</span></p>'
       : '';
 
     var metaBar =
@@ -839,7 +845,7 @@
         '<div class="r-meta-info">' +
           '<span class="r-meta-group">' +
             '<span class="r-author">편집국</span>' +
-            '<a class="r-email" href="mailto:' + esc(contact) + '">' + esc(contact) + '</a>' +
+            '<a class="r-email" href="' + esc(contactHref) + '">' + esc(contactLabel) + '</a>' +
           '</span>' +
           '<span class="r-sep" aria-hidden="true">|</span>' +
           '<span class="r-meta-group">' +
@@ -851,7 +857,7 @@
         '<div class="r-tools" role="toolbar" aria-label="기사 도구">' +
           '<button type="button" class="r-tool" data-tool="share" aria-label="기사 링크 복사" title="공유 — 링크 복사">' + icon('share') + '</button>' +
           '<button type="button" class="r-tool" data-tool="print" aria-label="기사 인쇄" title="인쇄">' + icon('print') + '</button>' +
-          '<a class="r-tool" data-tool="mail" href="' + esc(mailHref) + '" aria-label="이메일로 기사 문의" title="이메일 문의">' + icon('mail') + '</a>' +
+          '<a class="r-tool" data-tool="mail" href="' + esc(mailHref) + '" aria-label="' + esc(contact ? '이메일로 기사 문의' : '문의·제보 페이지 열기') + '" title="' + esc(contact ? '이메일 문의' : '문의·제보') + '">' + icon('mail') + '</a>' +
           '<span class="r-tool-divider" aria-hidden="true"></span>' +
           '<button type="button" class="r-tool r-tool-font" data-font-step="up" aria-label="글자 크게" title="글자 크게">' + icon('plus') + '</button>' +
           '<button type="button" class="r-tool r-tool-font" data-font-step="down" aria-label="글자 작게" title="글자 작게">' + icon('minus') + '</button>' +
