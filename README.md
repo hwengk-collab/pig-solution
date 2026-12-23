@@ -28,7 +28,7 @@ pig-solution/
 ├── app.js        렌더링 · 속보 바/속보 이력 · 카테고리/호수 필터 · 검색 · 기사 읽기 뷰(공유·인쇄·메일·글자 크기) · 자동 호수 계산
 ├── robots.txt    검색 로봇 안내 (build.py 자동 생성 · Sitemap 줄 포함)
 ├── sitemap.xml   사이트맵 (build.py 자동 생성 · 홈 + 정적 3페이지 + 전 기사 URL)
-├── images/       기사 대표 사진 6장 (article-market / stock / imports / processing / disease / guide.jpg)
+├── images/       기사별 대표 사진 28장 (art-<기사ID>.jpg) · 출처 CREDITS.md · 로고/파비콘
 └── README.md     이 문서
 ```
 
@@ -134,9 +134,11 @@ site: {
   id: 'my-article-id',            // URL 해시에 쓰임 (#article/my-article-id)
   category: 'market',             // categories 의 id 중 하나
   kicker: '2027년 전망',
-  image: 'images/article-market.jpg',        // 카드 썸네일·헤드라인 사진·읽기 뷰 커버 (생략 가능)
+  image: 'images/art-my-article-id.jpg',        // 카드 썸네일·헤드라인 사진·읽기 뷰 커버 (생략 가능)
   imageAlt: '사진 설명',
-  imageCaption: '자료 이미지 (AI 생성) — 설명',
+  imageCaption: '사진: 촬영자 / Pexels — 설명',   // 캡션에 촬영자·출처 표기 (무료 스톡 사진은 images/CREDITS.md 에도 기록)
+  imageCredit: '촬영자 / Pexels',               // (선택) 구조화된 출처 메타
+  imageSource: 'https://www.pexels.com/photo/...', // (선택) 원본 사진 페이지
   title: '기사 제목',
   dek: '한두 문장 요약(카드와 기사 상단에 표시)',
   byline: '돈가랩 편집국', desk: '시황 데스크',
