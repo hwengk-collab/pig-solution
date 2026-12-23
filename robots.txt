@@ -4,9 +4,4 @@ User-agent: *
 Allow: /
 
 # 현재 배포 주소 기준 사이트맵
-Sitemap: https://hwengk-collab.github.io/pig-solution/sitemap.xml
-
-# 정식 도메인 연결 전 예시 (dongalab.kr — 아직 연결 전)
-# data.js 의 site.canonicalBase 에 'https://dongalab.kr' 를 넣고 build.py 를 실행하면
-# 위 Sitemap 줄과 sitemap.xml·canonical 이 한 번에 새 주소로 바뀝니다.
-# Sitemap: https://dongalab.kr/sitemap.xml
+Sitemap: https://dongalab.kr/sitemap.xml

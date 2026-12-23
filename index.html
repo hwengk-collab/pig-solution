@@ -12,7 +12,7 @@
       1) data.js  → site.name / site.nameEn / site.tagline / site.description
       2) 이 파일  → <title>, meta description, og:title, masthead 의 .brand-name /
                     .brand-en / .brand-tagline, footer (data.js footer.*)
-      3) favicon(아래 link)과 .brand-mark SVG 안의 글자·색상
+      3) favicon(images/favicon-32.png · images/apple-touch-icon.png · favicon.ico)과 마스트헤드 로고(images/logo-dongalab.png)
     ▶ 제휴 링크(쿠팡 파트너스 등) 넣기
       data.js → products 배열의 url 에 실제 제휴 링크를 넣고 placeholder:false 로 변경.
       공정위 대가성 문구는 data.js → disclosure.text (그대로 두거나 실제 문구로 교체).
@@ -46,7 +46,9 @@
   <meta property="og:description" content="2027년 돈가 전망, 10월 국내산 재고 43,600톤, 사상 첫 수입 50만 톤 돌파, 육가공 적자, 용인 구제역과 집중소독 주간까지. 숫자와 출처로 읽는 한돈 시황.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230B5D3B'/%3E%3Cpath d='M16.5 27.5 21 15l13.5 8.2z' fill='%23FFFFFF'/%3E%3Cpath d='M47.5 27.5 43 15l-13.5 8.2z' fill='%23FFFFFF'/%3E%3Cellipse cx='32' cy='35' rx='17.5' ry='14.5' fill='%23FFFFFF'/%3E%3Cellipse cx='32' cy='40.5' rx='8.6' ry='6.4' fill='%230B5D3B'/%3E%3Ccircle cx='28.6' cy='40.5' r='2.05' fill='%23FFFFFF'/%3E%3Ccircle cx='35.4' cy='40.5' r='2.05' fill='%23FFFFFF'/%3E%3Ccircle cx='22.6' cy='32.4' r='1.6' fill='%230B5D3B'/%3E%3Ccircle cx='41.4' cy='32.4' r='1.6' fill='%230B5D3B'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 
   <!-- 글꼴: 외부 웹폰트 없음. styles.css 의 --font-sans / --font-serif 가 Helvetica + 맑은 고딕 스택을 지정 -->
 
@@ -56,8 +58,8 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
   -->
   <!-- canonical (build.py auto) start -->
-  <link rel="canonical" href="https://hwengk-collab.github.io/pig-solution/">
-  <meta property="og:url" content="https://hwengk-collab.github.io/pig-solution/">
+  <link rel="canonical" href="https://dongalab.kr/">
+  <meta property="og:url" content="https://dongalab.kr/">
   <!-- canonical (build.py auto) end -->
 </head>
 <body>
@@ -89,24 +91,7 @@
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="brand" href="#top" aria-label="돈가랩 홈">
-        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="돈가랩 로고">
-          <circle cx="32" cy="32" r="32" fill="#0B5D3B"/>
-          <path d="M16.5 27.5 21 15l13.5 8.2z" fill="#FFFFFF"/>
-          <path d="M47.5 27.5 43 15l-13.5 8.2z" fill="#FFFFFF"/>
-          <ellipse cx="32" cy="35" rx="17.5" ry="14.5" fill="#FFFFFF"/>
-          <ellipse cx="32" cy="40.5" rx="8.6" ry="6.4" fill="#0B5D3B"/>
-          <circle cx="28.6" cy="40.5" r="2.05" fill="#FFFFFF"/>
-          <circle cx="35.4" cy="40.5" r="2.05" fill="#FFFFFF"/>
-          <circle cx="22.6" cy="32.4" r="1.6" fill="#0B5D3B"/>
-          <circle cx="41.4" cy="32.4" r="1.6" fill="#0B5D3B"/>
-        </svg>
-        <span class="brand-text">
-          <span class="brand-name-row">
-            <span class="brand-name">돈가랩</span>
-            <span class="brand-en">DongaLab</span>
-          </span>
-          <span class="brand-tagline">숫자와 현장으로 읽는 한돈 시황 · 수급 · 방역</span>
-        </span>
+        <img class="brand-logo" src="images/logo-dongalab.png" alt="돈가랩 DongaLab" width="706" height="394" decoding="async">
       </a>
 
       <div class="mast-tools">

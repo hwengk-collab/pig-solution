@@ -41,14 +41,14 @@ window.PIG_SOLUTION = {
     publishSchedule: '매주 월요일 07:00 정기 업데이트 · 긴급 방역·이동제한 이슈 수시 속보', // 상단 바·푸터 공통 발행 안내
     publishedAt: '2026-12-22T07:00:00+09:00',
     updatedLabel: '2026년 12월 23일 01:26 기준',
-    // 공개 연락 이메일 (빈 값 = 미확정). 실제 주소를 넣고 build.py 를 실행하면
-    // 문의·개인정보처리방침 페이지와 푸터·기사 읽기 뷰에 자동 반영됩니다.
-    contactEmail: '',
+    // 공개 연락 이메일. 이 주소를 넣고 build.py 를 실행하면 문의·개인정보처리방침 페이지와
+    // 푸터·기사 읽기 뷰에 자동 반영됩니다.
+    contactEmail: 'hwengk@gmail.com',
     // 정식 도메인 연결 후 'https://dongalab.kr' 처럼 입력하고 build.py 실행 →
     // sitemap.xml·robots.txt·모든 페이지의 canonical 이 자동으로 새 주소로 바뀝니다.
     // 비어 있으면 GitHub Pages 주소(https://hwengk-collab.github.io/pig-solution)를 사용합니다.
-    canonicalBase: '',
-    // 정식 도메인 (가비아 구매·DNS 연결 후 canonicalBase 에 'https://dongalab.kr' 입력)
+    canonicalBase: 'https://dongalab.kr',
+    // 정식 도메인 (가비아 구매·DNS 연결 완료 → canonicalBase 'https://dongalab.kr')
     futureDomain: 'dongalab.kr',
     // GA4 측정 ID (예: 'G-XXXXXXXXXX'). 값을 넣고 build.py 를 실행하면 모든 HTML <head> 에
     // gtag.js 스니펫이 자동 주입됩니다. 비어 있으면 스니펫을 넣지 않습니다(외부 요청 0건).

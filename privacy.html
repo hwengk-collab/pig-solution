@@ -6,8 +6,7 @@
   <!--
     돈가랩 (DongaLab) — 개인정보처리방침 (privacy.html)
     · 시행일: 2026-12-23
-    · 문의처 이메일은 data.js 의 site.contactEmail 을 채우고 build.py 를 실행하면 자동으로 바뀝니다.
-      (비어 있으면 [공개 이메일 설정 예정] 으로 표시됩니다.)
+    · 문의처 이메일은 data.js 의 site.contactEmail 을 바꾸고 build.py 를 실행하면 자동으로 바뀝니다.
   -->
   <title>개인정보처리방침 | 돈가랩 (DongaLab)</title>
   <meta name="description" content="돈가랩(DongaLab) 개인정보처리방침 — 쿠키, Google Analytics 4(GA4) 방문 통계, Google AdSense 맞춤형 광고, 외부 링크 책임 고지 및 개인정보 문의처 안내. 시행일 2026-12-23.">
@@ -17,11 +16,13 @@
   <meta property="og:description" content="돈가랩이 쿠키와 방문 통계(GA4), Google AdSense 광고를 어떻게 처리하는지 안내합니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230B5D3B'/%3E%3Cpath d='M16.5 27.5 21 15l13.5 8.2z' fill='%23FFFFFF'/%3E%3Cpath d='M47.5 27.5 43 15l-13.5 8.2z' fill='%23FFFFFF'/%3E%3Cellipse cx='32' cy='35' rx='17.5' ry='14.5' fill='%23FFFFFF'/%3E%3Cellipse cx='32' cy='40.5' rx='8.6' ry='6.4' fill='%230B5D3B'/%3E%3Ccircle cx='28.6' cy='40.5' r='2.05' fill='%23FFFFFF'/%3E%3Ccircle cx='35.4' cy='40.5' r='2.05' fill='%23FFFFFF'/%3E%3Ccircle cx='22.6' cy='32.4' r='1.6' fill='%230B5D3B'/%3E%3Ccircle cx='41.4' cy='32.4' r='1.6' fill='%230B5D3B'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <!-- canonical (build.py auto) start -->
-  <link rel="canonical" href="https://hwengk-collab.github.io/pig-solution/privacy.html">
-  <meta property="og:url" content="https://hwengk-collab.github.io/pig-solution/privacy.html">
+  <link rel="canonical" href="https://dongalab.kr/privacy.html">
+  <meta property="og:url" content="https://dongalab.kr/privacy.html">
   <!-- canonical (build.py auto) end -->
 </head>
 <body>
@@ -47,24 +48,7 @@
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="brand" href="index.html" aria-label="돈가랩 홈">
-        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="돈가랩 로고">
-          <circle cx="32" cy="32" r="32" fill="#0B5D3B"/>
-          <path d="M16.5 27.5 21 15l13.5 8.2z" fill="#FFFFFF"/>
-          <path d="M47.5 27.5 43 15l-13.5 8.2z" fill="#FFFFFF"/>
-          <ellipse cx="32" cy="35" rx="17.5" ry="14.5" fill="#FFFFFF"/>
-          <ellipse cx="32" cy="40.5" rx="8.6" ry="6.4" fill="#0B5D3B"/>
-          <circle cx="28.6" cy="40.5" r="2.05" fill="#FFFFFF"/>
-          <circle cx="35.4" cy="40.5" r="2.05" fill="#FFFFFF"/>
-          <circle cx="22.6" cy="32.4" r="1.6" fill="#0B5D3B"/>
-          <circle cx="41.4" cy="32.4" r="1.6" fill="#0B5D3B"/>
-        </svg>
-        <span class="brand-text">
-          <span class="brand-name-row">
-            <span class="brand-name">돈가랩</span>
-            <span class="brand-en">DongaLab</span>
-          </span>
-          <span class="brand-tagline">숫자와 현장으로 읽는 한돈 시황 · 수급 · 방역</span>
-        </span>
+        <img class="brand-logo" src="images/logo-dongalab.png" alt="돈가랩 DongaLab" width="706" height="394" decoding="async">
       </a>
 
       <div class="mast-tools">
@@ -210,7 +194,7 @@
           <div class="page-callout">
             <p class="page-callout-title">개인정보 문의처</p>
             <p><strong>개인정보 보호책임자</strong> — 돈가랩 편집국</p>
-            <p><strong>이메일</strong> — <span class="email-inline"><!--EMAIL_INLINE:START-->[공개 이메일 설정 예정]<!--EMAIL_INLINE:END--></span></p>
+            <p><strong>이메일</strong> — <span class="email-inline"><!--EMAIL_INLINE:START--><a href="mailto:hwengk@gmail.com">hwengk@gmail.com</a><!--EMAIL_INLINE:END--></span></p>
             <p>문의·제보 페이지 — <a href="contact.html">contact.html</a></p>
           </div>
           <p>
@@ -270,7 +254,7 @@
         <div class="footer-col">
           <p class="footer-title">편집국</p>
           <ul>
-            <li><!--EMAIL_LINK:START--><a href="contact.html">문의·제보</a> <span class="muted">(이메일 준비 중)</span><!--EMAIL_LINK:END--></li>
+            <li><!--EMAIL_LINK:START--><a href="mailto:hwengk@gmail.com">hwengk@gmail.com</a><!--EMAIL_LINK:END--></li>
             <li class="muted">숫자와 현장으로 읽는 한돈 시황 · 수급 · 방역</li>
             <li class="muted">제 15 호 · 2026년 12월 23일 01:26 기준</li>
           </ul>

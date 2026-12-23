@@ -163,6 +163,9 @@ strong { font-weight: 700; }
 }
 .brand { display: inline-flex; align-items: center; gap: 14px; min-width: 0; }
 .brand-mark { width: 46px; height: 46px; flex: none; }
+/* 마스트헤드 로고 (돈가랩 공식 가로형 로고, 706×394) — 비율 유지·고해상도 원본 사용 */
+.brand-logo { display: block; height: clamp(58px, 6.2vw, 86px); width: auto; max-width: 100%; flex: none; }
+.brand img.brand-logo { object-fit: contain; }
 .brand-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .brand-name-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .brand-name {
@@ -1621,6 +1624,7 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   #topbar-schedule { flex: 1 0 100%; text-align: center; font-size: .7rem; color: rgba(255, 255, 255, .86); letter-spacing: 0; }
   .breaking { margin-top: 14px; }
   .masthead-inner { flex-direction: column; align-items: stretch; gap: 14px; }
+  .brand-logo { height: 60px; }
   .mast-tools { flex: none; }
   .search { flex: 1 1 auto; max-width: none; }
   .ticker { grid-template-columns: minmax(0, 1fr); }
@@ -1665,6 +1669,7 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
 @media (max-width: 420px) {
   .snapshot { grid-template-columns: minmax(0, 1fr); }
   .brand-mark { width: 40px; height: 40px; }
+  .brand-logo { height: 54px; }
   .hero-actions .btn { flex: 1 1 auto; }
 }
 
