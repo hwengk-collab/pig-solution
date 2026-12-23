@@ -53,6 +53,9 @@ window.PIG_SOLUTION = {
     // GA4 측정 ID (예: 'G-XXXXXXXXXX'). 값을 넣고 build.py 를 실행하면 모든 HTML <head> 에
     // gtag.js 스니펫이 자동 주입됩니다. 비어 있으면 스니펫을 넣지 않습니다(외부 요청 0건).
     gaMeasurementId: 'G-2C9X0PL07Y',
+    // 뉴스레터 구독 접수: Google Apps Script 웹 앱(구독자 구글 시트에 자동 적재).
+    // 비어 있으면 구독 폼이 접수할 수 없다는 안내만 표시합니다.
+    newsletterEndpoint: 'https://script.google.com/macros/s/AKfycby8DRkwL4q9vRp7g17Unqm3s38F5HjibK6bIzkTnc59ze-vQdz_3dbfslMqKtUQgDwgPw/exec',
     copyright: '© 2026 돈가랩 (DongaLab)',
     heroId: '2027-donga-outlook',
 
@@ -3139,19 +3142,23 @@ window.PIG_SOLUTION = {
   },
 
   /* ------------------------------------------------------------------------
-     11. 뉴스레터 구독 UI (모의)
-         실제 뉴스레터 서비스(스티비, 메일리 등)를 붙이기 전까지는
-         외부로 아무것도 전송하지 않습니다.
+     11. 뉴스레터 구독 UI — 구글 시트(Apps Script 웹 앱) 실연결
+         site.newsletterEndpoint 로 이메일을 POST 전송합니다.
+         응답 JSON: { ok, duplicate, message, error } (docs/newsletter-apps-script.js)
      ------------------------------------------------------------------------ */
   newsletter: {
     title: '아침 시황 메일',
-    badge: '준비 중',
-    desc: '평일 아침, 전날 경락단가와 수입·재고·방역 이슈를 한 통으로 정리해 보냅니다.',
+    badge: '평일 07:30',
+    desc: '평일 아침 07:30, 전날 경락단가와 수입·재고·방역 이슈를 한 통으로 정리해 보냅니다.',
     placeholder: '이메일 주소',
     button: '구독 신청',
-    successMessage: '구독 신청이 접수되었습니다. (추후 스티비/뉴스레터 서비스 연동 예정)',
+    sendingMessage: '등록 중...',
+    source: 'dongalab.kr 구독 폼',
+    successMessage: '구독 신청이 완료되었습니다. 평일 아침 07:30에 아침 시황 카드뉴스를 보내드립니다.',
+    duplicateMessage: '이미 구독 신청이 완료된 이메일입니다. 평일 아침 07:30에 아침 시황 카드뉴스를 보내드립니다.',
     errorMessage: '이메일 주소를 확인해 주세요.',
-    note: '현재는 샘플 화면이며, 입력한 주소는 어디에도 전송·저장되지 않습니다.'
+    failureMessage: '일시적인 오류로 구독 신청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.',
+    note: '신청하신 이메일은 아침 시황 카드뉴스 발송에만 사용합니다. 수신을 원하지 않으시면 hwengk@gmail.com으로 \'구독해지\'라고 회신해 주세요.'
   },
 
   /* ------------------------------------------------------------------------

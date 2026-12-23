@@ -1198,17 +1198,71 @@
   }
 
   /* ------------------------------------------------------------------ newsletter */
+  var newsletterSending = false;
   function handleNewsletterSubmit(form) {
-    var input = $('#nl-email');
-    var msg = $('#nl-msg');
-    if (!input || !msg) { return; }
+    var nl = DATA.newsletter || {};
+    var input = form.querySelector('input[type="email"]') || $('#nl-email');
+    var msg = (form.parentNode && form.parentNode.querySelector('.nl-msg')) || $('#nl-msg');
+    var btn = form.querySelector('button[type="submit"]');
+    if (!input || !msg || newsletterSending) { return; }
     var v = (input.value || '').trim();
-    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    var valid = v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
     msg.hidden = false;
-    msg.classList.toggle('is-error', !ok);
-    msg.textContent = ok ? DATA.newsletter.successMessage : DATA.newsletter.errorMessage;
-    if (ok) { form.reset(); }
-    input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    msg.classList.toggle('is-error', !valid);
+    if (!valid) {
+      msg.textContent = nl.errorMessage || '이메일 주소를 확인해 주세요.';
+      input.setAttribute('aria-invalid', 'true');
+      return;
+    }
+    input.setAttribute('aria-invalid', 'false');
+    var endpoint = (DATA.site.newsletterEndpoint || '').trim();
+    if (!endpoint) {
+      msg.classList.add('is-error');
+      msg.textContent = nl.failureMessage || '지금은 구독 신청을 받을 수 없습니다.';
+      return;
+    }
+    newsletterSending = true;
+    var originalLabel = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = nl.sendingMessage || '등록 중...'; }
+    msg.hidden = true;
+    msg.textContent = '';
+    form.setAttribute('aria-busy', 'true');
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({ email: v, source: nl.source || 'dongalab.kr 구독 폼' })
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = JSON.parse(text); } catch (e) { /* JSON 응답이 아니면 오류로 처리 */ }
+        if (!res.ok || !data || typeof data.ok !== 'boolean') { throw new Error('bad_response'); }
+        return data;
+      });
+    }).then(function (data) {
+      msg.hidden = false;
+      msg.classList.toggle('is-error', data.ok !== true);
+      if (data.ok === true) {
+        msg.textContent = data.duplicate
+          ? (nl.duplicateMessage || nl.successMessage || data.message)
+          : (nl.successMessage || data.message);
+        form.reset();
+      } else {
+        msg.textContent = (data.error === 'invalid_email' ? nl.errorMessage : '') || data.message || nl.failureMessage || nl.errorMessage;
+        if (data.error === 'invalid_email') { input.setAttribute('aria-invalid', 'true'); }
+      }
+    }).catch(function () {
+      msg.hidden = false;
+      msg.classList.add('is-error');
+      msg.textContent = nl.failureMessage || '일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.';
+    }).then(function () {
+      newsletterSending = false;
+      form.removeAttribute('aria-busy');
+      if (btn) {
+        btn.disabled = false;
+        btn.removeAttribute('aria-busy');
+        btn.textContent = originalLabel || nl.button || '구독 신청';
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ reveal */
@@ -1362,10 +1416,10 @@
       });
     }
 
-    /* 뉴스레터 (모의 구독) */
+    /* 뉴스레터 (구글 시트 웹 앱으로 실제 구독 접수) */
     document.addEventListener('submit', function (e) {
       var f = e.target;
-      if (f && f.id === 'nl-form') {
+      if (f && f.matches && f.matches('form.nl-form, #nl-form, [data-newsletter-form]')) {
         e.preventDefault();
         handleNewsletterSubmit(f);
       }
