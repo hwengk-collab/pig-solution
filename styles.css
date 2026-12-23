@@ -157,13 +157,14 @@ strong { font-weight: 700; }
 .topbar-links a:hover { color: #fff; }
 
 /* ---------- 4. Masthead ---------- */
-/* 2026-12-23: 풀배너 v3(1383×459 투명 PNG)를 상단 헤더에 여백 없이 가로 꽉 채우고,
-   검색창·안내 링크는 배너 아래 줄에 둔다. (배너가 작아지지 않도록 도구 줄을 분리) */
+/* 2026-12-23: 풀배너 v3(1383×459 투명 PNG)를 첫 화면에 기사·시장지표가 함께 보이도록
+   슬림 헤더 높이(데스크톱 185px·모바일 110px)로 줄이고 가로 중앙 정렬한다.
+   검색창·안내 링크는 배너 아래 줄에 둔다. */
 .masthead { padding: 0; background: #fff; }
 .brand { display: block; width: 100%; min-width: 0; }
-.mast-banner { background: #fff; line-height: 0; overflow: hidden; }
-/* 마스트헤드 풀배너 (돈가랩 공식 가로형 로고, 1383×459) — 비율 유지, 1360px에서 가로 꽉(≈450px 높이) */
-.brand-logo { display: block; width: 100%; max-width: 100%; height: auto; max-height: 460px; margin-inline: auto; }
+.mast-banner { background: #fff; line-height: 0; overflow: hidden; padding-block: 10px 4px; }
+/* 마스트헤드 배너 (돈가랩 공식 가로형 로고, 1383×459) — 비율 유지, max-height 185px(≈557×185) 중앙 정렬 */
+.brand-logo { display: block; width: auto; max-width: min(100%, 1180px); height: auto; max-height: 185px; margin: 0 auto; }
 .brand img.brand-logo { object-fit: contain; }
 .brand-mark { width: 46px; height: 46px; flex: none; }
 .masthead-inner {
@@ -1615,7 +1616,7 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   .breaking { margin-top: 14px; }
   .masthead-inner { flex-direction: column; align-items: stretch; gap: 0; padding-block: 12px; }
   .brand { text-align: center; }
-  .brand-logo { width: 100%; height: auto; max-height: none; }
+  .brand-logo { width: auto; max-width: 100%; height: auto; max-height: 110px; margin: 0 auto; }
   .mast-tools { flex: none; }
   .search { flex: 1 1 auto; max-width: none; }
   .ticker { grid-template-columns: minmax(0, 1fr); }
