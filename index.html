@@ -39,7 +39,7 @@
   ============================================================================
   -->
   <title>돈가랩 | 숫자와 현장으로 읽는 한돈 시황 · 수급 · 방역</title>
-  <meta name="description" content="돈가랩은 돼지 경락단가, 수입·재고, 육가공·유통, 질병·방역, 현장 점검, 해외 양돈 소식을 숫자와 출처 중심으로 정리하는 양돈 전문 웹 매거진입니다.">
+  <meta name="description" content="돈가랩은 돼지 경락단가, 수입·재고, 육가공·유통, 질병·방역, 현장 점검, 해외 양돈 소식을 숫자와 출처 중심으로 정리하는 양돈 전문 웹 매거진입니다. 전국 양돈장·돈사 법원 매각(경매) 공고와 시설 변동 동향을 시·군 단위로 정리한 ‘시설·자산 동향’ 코너도 함께 제공합니다.">
   <meta name="theme-color" content="#0B5D3B">
   <meta property="og:type" content="website">
   <meta property="og:title" content="돈가랩 | 숫자와 현장으로 읽는 한돈 시황 · 수급 · 방역">
@@ -124,11 +124,13 @@
   <nav class="catnav" id="catnav" aria-label="섹션">
     <div class="wrap catnav-inner">
       <div class="cat-list" id="cat-list"></div>
+      <a class="cat-btn cat-btn-auc" id="cat-auc-btn" href="#auctions" hidden>시설·자산 동향</a>
       <span class="catnav-note" id="catnav-note">제15호 · 2026.12.14 — 12.27</span>
     </div>
   </nav>
 
   <main id="main">
+    <div id="home-view">
     <!-- 속보 바 + 시장 지표 바 -->
     <div class="wrap">
       <!-- 속보 바: data.js → site.breaking 의 active:true 항목이 있을 때만 표시 (없으면 hidden) -->
@@ -140,6 +142,8 @@
     <section class="wrap" id="hero-section" aria-label="이번 호 헤드라인">
       <div class="hero" id="hero"></div>
       <div class="snapshot" id="snapshot"></div>
+      <!-- 시설·자산 동향 홈 진입 배너 (app.js renderAuctionEntry 가 그림) -->
+      <div id="auc-entry"></div>
     </section>
 
     <!-- 기사 피드 + 사이드바 -->
@@ -168,6 +172,12 @@
 
     <!-- 현장 추천 장비·용품 (제휴) -->
     <section class="tools" id="tools" aria-label="현장 추천 장비·용품"></section>
+    </div><!-- /#home-view -->
+
+    <!-- 시설·자산 동향 (auctions) 뷰 — 해시 #auctions 로 열림 (app.js renderAuctions 가 그림) -->
+    <section class="auctions-view" id="auctions-view" aria-labelledby="auctions-title" hidden>
+      <div class="wrap" id="auctions-root"></div>
+    </section>
   </main>
 
   <!-- 푸터 -->

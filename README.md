@@ -180,7 +180,8 @@ site: {
 4. 오래된 기사는 남겨 두면 검색·아카이브가 쌓입니다. (사이트가 무거워지면 30~50편 단위로 정리)
 5. `site.publishedAt`, `site.updatedLabel` 갱신 → 호수는 `launchDate`·`issueIntervalDays` 기준으로 자동 계산 (필요하면 `site.edition` 도 함께 수정)
 6. 지난 속보 중 끝난 이슈는 `site.breaking[].active` 를 `false` 로 바꿔 상단 바에서 내림 (이력에는 남음)
-7. `python3 tmp/pigsolution-color-build/build.py` 실행 → `sitemap.xml`·`robots.txt`·canonical·GA4·연락 이메일 자리 갱신 + `pig-solution-preview.html`·`pig-solution-mvp.zip` 재생성 → `downloads/pig-solution/` 을 배포(GitHub Pages 등)에 반영
+7. `auctions` 배열(시설·자산 동향 코너) 갱신 — 진행 중인 공개 공고만 게재(매각 완료·취하 제외), 상호·소유자/채무자 실명·상세 지번 금지, 지도 좌표(lat/lng)는 시·군 중심 기준. `site.auctions.updatedAt`·`updatedLabel` 도 함께 갱신
+8. `python3 tmp/pigsolution-color-build/build.py` 실행 → `sitemap.xml`·`robots.txt`·canonical·GA4·연락 이메일 자리 갱신 + `pig-solution-preview.html`·`pig-solution-mvp.zip` 재생성 → `downloads/pig-solution/` 을 배포(GitHub Pages 등)에 반영
 
 ### 3-5. 속보(breaking) 추가 · 끄기
 
