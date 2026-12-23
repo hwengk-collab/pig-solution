@@ -1744,7 +1744,15 @@
     }
     if (changed) {
       renderNav();
-      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+      /* #tools·#newsletter 같은 일반 앵커로 돌아온 경우에는 그 위치로, 그 밖에는 맨 위로 */
+      var h = location.hash || '';
+      var anchorId = (h && !/^#(?:feed|auctions)(?:[?]|$)/.test(h) && !/^#article\//.test(h)) ? h.replace(/^#/, '') : '';
+      var target = anchorId ? document.getElementById(anchorId) : null;
+      if (target) {
+        try { target.scrollIntoView(); } catch (e) { target.scrollIntoView(true); }
+      } else if (!anchorId) {
+        try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+      }
     }
   }
 
