@@ -226,8 +226,9 @@ strong { font-weight: 700; }
 .search-clear:hover { background: var(--sand); color: var(--ink); }
 .search-clear svg { width: 14px; height: 14px; }
 
-/* ---------- 4b. 마스트헤드 좌우 윙 배너 (2026-12-24, PC 1024px 이상 전용) ----------
-   PC: [전국 돼지 자랑]  돈가랩 v12 로고  [월간 리포트] 3열 — 신문사 상단 윙 광고처럼 로고 좌우 빈 공간을 채운다.
+/* ---------- 4b. 마스트헤드 좌우 윙 배너 (2026-12-24 리디자인, PC 1024px 이상 전용) ----------
+   PC: [전국 돼지 자랑]  돈가랩 v12 로고  [월간 리포트] 3열 — 신문사 상단 윙 프로모션 배너
+   (썸네일 + 2줄 카피 + 컴팩트 CTA). 로고 좌우 빈 공간을 채운다.
    모바일(1023px 이하)은 윙을 숨기고 기존처럼 로고 → 검색 → 카테고리 바 3탭을 유지한다. */
 .mast-wings { display: block; }
 .wing { display: none; }
@@ -247,32 +248,100 @@ strong { font-weight: 700; }
   .masthead-inner { padding-block: 6px 10px; }
 
   .wing {
-    display: flex; align-items: center; gap: 10px;
-    width: 100%; max-width: 280px; height: 68px;
-    padding: 0 14px 0 15px;
-    border-radius: 5px;
-    transition: background .15s, border-color .15s;
+    position: relative;
+    display: flex; align-items: center; gap: 11px;
+    width: 100%; max-width: 300px; height: 78px;
+    padding: 0 12px 0 11px;
+    border-radius: 8px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: background .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
   }
-  .wing-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
-  .wing-label { font-size: .69rem; font-weight: 600; letter-spacing: .03em; line-height: 1.2; white-space: nowrap; }
-  .wing-title { font-family: var(--font-sans); font-size: 1.08rem; font-weight: 600; letter-spacing: -.025em; line-height: 1.25; white-space: nowrap; }
-  .wing-arrow { flex: none; font-size: 1.08rem; font-weight: 600; line-height: 1; transition: transform .15s var(--ease); }
+  .wing:focus-visible { outline: 2px solid #C2552D; outline-offset: 3px; }
+  .wing-monthly:focus-visible { outline-color: #4A80BD; }
 
-  /* 좌측 윙 — 전국 돼지 자랑 (따뜻한 테라코타·앰버, 그린의 보색) */
-  .wing-brag { justify-self: start; border: 1px solid #D97742; border-left: 3px solid #C2552D; background: #FFF7F2; color: #9A3D12; }
-  .wing-brag .wing-label { color: #B4532A; }
-  .wing-brag .wing-title { color: #9A3D12; }
-  .wing-brag .wing-arrow { color: #C2552D; }
-  .wing-brag:hover { background: #FFEDE1; border-color: #C2552D; border-left-color: #C2552D; }
-  .wing-brag:hover .wing-arrow { transform: translateX(3px); }
+  /* 썸네일 */
+  .wing-thumb { flex: none; display: block; overflow: hidden; }
+  .wing-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s var(--ease); }
 
-  /* 우측 윙 — 월간 리포트 (신뢰감 있는 딥 네이비, 월간 리포트 페이지와 통일) */
-  .wing-monthly { justify-self: end; border: 1px solid #1E3A5F; border-left: 3px solid #3A6EA8; background: #1E3A5F; color: #FFFFFF; }
-  .wing-monthly .wing-label { color: #B9D2EC; }
+  .wing-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 auto; }
+  .wing-label { font-size: 11px; font-weight: 600; letter-spacing: -.005em; line-height: 1.25; white-space: nowrap; }
+  .wing-title { font-family: var(--font-sans); font-size: 15px; font-weight: 700; letter-spacing: -.03em; line-height: 1.25; white-space: nowrap; }
+
+  /* 컴팩트 CTA */
+  .wing-cta { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 2px; white-space: nowrap; line-height: 1; }
+  .wing-cta-arrow { display: inline-block; transition: transform .18s var(--ease); }
+
+  /* 좌측 윙 — 전국 돼지 자랑 (웜 크림 그라데이션 + 테라코타) */
+  .wing-brag {
+    justify-self: start;
+    border: 1px solid #E8B89A;
+    background:
+      radial-gradient(120% 140% at 0% 0%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 55%),
+      linear-gradient(135deg, #FFF8F3 0%, #FDEEE3 100%);
+    box-shadow: 0 1px 2px rgba(124,45,18,.06), 0 8px 18px -10px rgba(194,85,45,.35);
+  }
+  .wing-brag .wing-thumb {
+    width: 56px; height: 56px; border-radius: 6px;
+    box-shadow: 0 0 0 1px rgba(124,45,18,.10), 0 3px 8px -2px rgba(124,45,18,.28);
+  }
+  .wing-brag .wing-thumb img { object-position: 55% 55%; }
+  .wing-brag .wing-label { color: #B45309; }
+  .wing-brag .wing-title { color: #7C2D12; }
+  .wing-brag .wing-cta {
+    padding: 7px 10px; border-radius: 999px;
+    background: #C2552D; color: #FFFFFF;
+    font-size: 12px; font-weight: 700; letter-spacing: -.01em;
+    box-shadow: 0 2px 5px -1px rgba(124,45,18,.35);
+    transition: background .18s var(--ease);
+  }
+  .wing-brag:hover {
+    border-color: #C2552D;
+    background:
+      radial-gradient(120% 140% at 0% 0%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 55%),
+      linear-gradient(135deg, #FFF4EB 0%, #FCE4D4 100%);
+    box-shadow: 0 1px 2px rgba(124,45,18,.08), 0 10px 22px -10px rgba(194,85,45,.5);
+  }
+  .wing-brag:hover .wing-thumb img { transform: scale(1.04); }
+  .wing-brag:hover .wing-cta { background: #A9451F; }
+  .wing-brag:hover .wing-cta-arrow { transform: translateX(2px); }
+
+  /* 우측 윙 — 월간 리포트 (딥 네이비 그라데이션 + 스카이) */
+  .wing-monthly {
+    justify-self: end;
+    border: 1px solid #2D4F7C;
+    background:
+      radial-gradient(130% 150% at 100% 0%, rgba(74,128,189,.32) 0%, rgba(74,128,189,0) 58%),
+      linear-gradient(135deg, #1E3A5F 0%, #132844 100%);
+    box-shadow: 0 1px 2px rgba(19,40,68,.18), 0 8px 18px -10px rgba(19,40,68,.55);
+  }
+  .wing-monthly .wing-thumb-report {
+    width: 66px; height: auto; aspect-ratio: 16 / 9;
+    padding: 2px; border-radius: 4px;
+    background: #FFFFFF;
+    transform: rotate(-2deg);
+    box-shadow: 0 3px 9px -2px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.28);
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .wing-monthly .wing-thumb-report img { border-radius: 2px; }
+  .wing-monthly .wing-label { color: #93C5FD; }
   .wing-monthly .wing-title { color: #FFFFFF; }
-  .wing-monthly .wing-arrow { color: #FFFFFF; }
-  .wing-monthly:hover { background: #16304F; border-color: #16304F; border-left-color: #4A80BD; }
-  .wing-monthly:hover .wing-arrow { transform: translateX(3px); }
+  .wing-monthly .wing-cta {
+    padding: 6px 8px; border-radius: 5px;
+    background: #E0F2FE; color: #132844;
+    font-size: 11px; font-weight: 700; letter-spacing: .01em;
+    box-shadow: 0 1px 3px rgba(0,0,0,.25);
+    transition: background .18s var(--ease);
+  }
+  .wing-monthly:hover {
+    border-color: #4A80BD;
+    background:
+      radial-gradient(130% 150% at 100% 0%, rgba(74,128,189,.42) 0%, rgba(74,128,189,0) 60%),
+      linear-gradient(135deg, #21406A 0%, #142B49 100%);
+    box-shadow: 0 1px 2px rgba(19,40,68,.2), 0 10px 22px -10px rgba(19,40,68,.7);
+  }
+  .wing-monthly:hover .wing-thumb-report { transform: rotate(-1deg) scale(1.04); }
+  .wing-monthly:hover .wing-cta { background: #FFFFFF; }
 }
 
 /* ---------- 5. Category nav ---------- */
