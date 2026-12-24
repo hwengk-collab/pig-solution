@@ -2206,6 +2206,66 @@
     }
   }
 
+  /* ------------------------------------------------------------------ 좌측 윙 1·2위 썸네일 */
+  /* 「전국 돼지 자랑」 공개 REST에서 좋아요 순 상위 2건의 사진을 가볍게 가져와
+     좌측(1위)·우측(2위) 썸네일을 교체한다. 요청 실패·0건·1건·로딩 중에는
+     HTML에 박힌 기본 고정 사진이 그대로 보인다. (콘솔 오류 없음) */
+  function syncBragWingThumbs() {
+    var img1 = $('#wing-brag-img-1');
+    var img2 = $('#wing-brag-img-2');
+    if (!img1 || !img2 || typeof window.fetch !== 'function') { return; }
+    var cfg = window.BRAG_CONFIG || {};
+    var base = String(cfg.supabaseUrl || '').trim().replace(/\/+$/, '');
+    var key = String(cfg.supabaseAnonKey || '').trim();
+    if (!base || !key) { return; }
+    function safeSrc(u) {
+      var s = String(u == null ? '' : u).trim();
+      if (/^https:\/\//i.test(s) || /^images\//.test(s)) { return s; }
+      return '';
+    }
+    var endpoint = base + '/rest/v1/brag_posts?select=image_url,likes_count,created_at' +
+      '&is_approved=eq.true&order=likes_count.desc,created_at.desc&limit=6';
+    var ctrl = null, timer = null;
+    try {
+      if (typeof AbortController === 'function') {
+        ctrl = new AbortController();
+        timer = setTimeout(function () { try { ctrl.abort(); } catch (e) { /* ignore */ } }, 5000);
+      }
+    } catch (e) { ctrl = null; }
+    window.fetch(endpoint, {
+      method: 'GET',
+      headers: { apikey: key, Authorization: 'Bearer ' + key, Accept: 'application/json' },
+      signal: ctrl ? ctrl.signal : undefined,
+      cache: 'no-store',
+      credentials: 'omit'
+    }).then(function (res) {
+      if (timer) { clearTimeout(timer); }
+      if (!res || !res.ok) { return null; }
+      return res.json();
+    }).then(function (rows) {
+      if (!Array.isArray(rows)) { return; }
+      var picks = [];
+      for (var i = 0; i < rows.length && picks.length < 2; i++) {
+        var src = safeSrc(rows[i] && rows[i].image_url);
+        if (src) { picks.push(src); }
+      }
+      var targets = [img1, img2];
+      picks.forEach(function (src, idx) {
+        var el = targets[idx];
+        var probe = new Image();
+        probe.onload = function () {
+          el.src = src;
+          el.setAttribute('data-brag-rank', String(idx + 1));
+        };
+        probe.onerror = function () { /* 로드 실패 시 기본 고정 사진 유지 */ };
+        probe.src = src;
+      });
+    }).catch(function () {
+      if (timer) { clearTimeout(timer); }
+      /* 오프라인·차단·시간 초과 시 기본 고정 사진 유지 */
+    });
+  }
+
   /* ------------------------------------------------------------------ init */
   function init() {
     var s = DATA.site;
@@ -2244,6 +2304,7 @@
     bindEvents();
     observeReveal();
     syncFromHash();
+    syncBragWingThumbs();
   }
 
   if (document.readyState === 'loading') {

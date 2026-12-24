@@ -271,9 +271,13 @@ strong { font-weight: 700; }
   /* 컴팩트 CTA */
   .wing-cta { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 2px; white-space: nowrap; line-height: 1; }
 
-  /* 좌측 윙 — 전국 돼지 자랑 (플랫 크림 + 1px 실선 + 직각 2px, 신문 광고 스타일) */
+  /* 좌측 윙 — 전국 돼지 자랑 (플랫 크림 + 1px 실선 + 직각 2px, 신문 광고 스타일)
+     [1위 썸네일 56×56] — [중앙 카피] — [2위 썸네일 56×56] 좌우 대칭 3열 */
   .wing-brag {
     justify-self: start;
+    justify-content: space-between;
+    padding: 0 11px;
+    gap: 8px;
     border: 1px solid #D8C2B2;
     border-radius: 2px;
     background: #FCF7F2;
@@ -284,13 +288,15 @@ strong { font-weight: 700; }
     border: 1px solid #D8C2B2;
     border-radius: 2px;
     box-shadow: none;
+    background: #EFE2D6;
   }
   .wing-brag .wing-thumb img { object-position: 55% 55%; border-radius: 2px; }
-  .wing-brag .wing-copy { gap: 2px; }
+  .wing-brag .wing-thumb-second img { object-position: 50% 45%; }
+  .wing-brag .wing-copy { flex: 1 1 auto; align-items: center; text-align: center; gap: 2px; }
   .wing-brag .wing-label { color: #B45309; line-height: 1.3; }
   .wing-brag .wing-title {
     color: #7C2D12;
-    font-size: 21px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15;
+    font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15;
   }
   .wing-brag:hover { border-color: #C2552D; box-shadow: none; }
   .wing-brag:hover .wing-title {
