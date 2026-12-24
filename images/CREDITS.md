@@ -96,3 +96,19 @@
 28. `rabobank-2027-pork-outlook` — 라보뱅크 2027 전망: 글로벌 돼지고기 생산 감소 전환… 중국 모돈 3,605만두, -10%  
    → Kindel Media / Pexels · https://www.pexels.com/photo/drone-shot-of-stacks-of-cargo-containers-9716365/
 
+
+## 겨울 현장 방한 추천템 (affiliatePicks) 이미지 출처
+
+메인 `겨울 현장 방한 추천템` 카드 3종의 상단 사진은 아래 Pexels 사진을 내려받아 16:10 비율(880×550px)로 크롭·리사이즈하고 JPEG로 최적화한 것입니다. 기사 이미지와 동일하게 **Pexels License**(무료 상업적 이용 가능)를 따르며, 외부 핫링크 없이 사이트의 `images/pick-*.jpg`로 직접 호스팅합니다.
+
+- 수집일: 2026-12-24
+- 가공: 원본 비율에서 16:10 크롭 → 880×550 리사이즈 → JPEG(progressive, 품질 86) → 50~123KB
+
+| # | 품목 | 파일 | 사진 내용 | 촬영자 | 원본 페이지 | 라이선스 | 원본 해상도 |
+|---|------|------|-----------|--------|-------------|----------|-------------|
+| A1 | 밴드형 기모 귀마개 (`winter-earmuffs`) | `images/pick-earmuffs.jpg` | 눈 내리는 야외에서 밴드형 기모 귀마개를 낀 여성 | freestocks.org | https://www.pexels.com/photo/woman-blowing-snow-from-hand-293029/ | Pexels License | 5472×3648 |
+| A2 | 기모 넥워머 (`winter-neckwarmer`) | `images/pick-neckwarmer.jpg` | 턱까지 올린 검은색 넥워머와 비니를 착용한 남성 | Nicolò Pais | https://www.pexels.com/photo/man-in-a-winter-hat-and-gloves-15268638/ | Pexels License | 6000×4000 |
+| A3 | 핫팩 (`winter-hotpack`) | `images/pick-hotpack.jpg` | 겨울 외투 속 손에 쥔 휴대용 손난로 | Daniil Kondrashin | https://www.pexels.com/photo/woman-holding-warm-light-device-in-winter-41754911/ | Pexels License | 4000×6000 |
+
+- 참고(A3): Pexels·Unsplash에 일회용 파우치형 핫팩 실사 사진이 없어, 손에 쥔 휴대용 손난로 사진으로 대체했습니다(카드 문구의 "손난로"에 맞는 사진).
+- OG 공유 썸네일 `images/og-dongalab-v11.jpg`(1200×630)는 확정 배너 `downloads/dongalab_banner_v11_tail_only.png`를 순백 배경에 중앙 배치해 제작했습니다.

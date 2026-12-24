@@ -3163,6 +3163,8 @@ window.PIG_SOLUTION = {
         badge: '겨울 현장 필수',
         name: '밴드형 기모 귀마개',
         summary: '모자·안전모 착용 시 걸리지 않는 밴드형 귀마개. 돈사 안팎을 오가는 겨울 점검 동선에서 귀를 보온해 줍니다.',
+        image: 'images/pick-earmuffs.jpg',
+        alt: '눈 내리는 야외에서 밴드형 기모 귀마개를 낀 모습',
         url: 'https://link.coupang.com/a/jJrI52I5h6'
       },
       {
@@ -3171,6 +3173,8 @@ window.PIG_SOLUTION = {
         badge: '겨울 현장 필수',
         name: '기모 넥워머',
         summary: '목과 턱을 감싸 찬 바람을 막아 주는 기모 넥워머. 방한모·귀마개와 함께 쓰면 좋습니다.',
+        image: 'images/pick-neckwarmer.jpg',
+        alt: '겨울 야외에서 턱까지 올린 검은색 기모 넥워머를 착용한 모습',
         url: 'https://link.coupang.com/a/jJrLHCA7Ns'
       },
       {
@@ -3179,6 +3183,8 @@ window.PIG_SOLUTION = {
         badge: '겨울 현장 필수',
         name: '핫팩',
         summary: '주머니에 넣어 쓰는 간편 핫팩. 이른 아침 돈사 점검과 출하 작업 때 체온 유지에 도움이 됩니다.',
+        image: 'images/pick-hotpack.jpg',
+        alt: '겨울 외투 속에서 손에 쥔 휴대용 손난로',
         url: 'https://link.coupang.com/a/jJrO1jdBMj'
       }
     ]
@@ -3210,6 +3216,45 @@ window.PIG_SOLUTION = {
     feed: {
       size: '가로 배너 (반응형)',
       note: '피드 중간 광고 영역 · 애드센스 코드 삽입 자리',
+      html: ''
+    }
+  },
+
+  /* ------------------------------------------------------------------------
+     10b. 광고·협찬 슬롯 (준비용 · 기본 숨김)
+         enabled: false 이면 DOM 자체를 그리지 않아 화면·여백에 아무것도 남지 않습니다.
+         실제 광고·협찬이 정해지면 해당 슬롯만 enabled: true 로 켜고
+         html(애드센스 코드) 또는 title/subtitle/image/href 를 채우면 즉시 노출됩니다.
+         · homeTopStrip  — 메인 상단 시장지표 아래 1줄 띠 배너 (직거래 프리미엄)
+         · articleBottom — 기사 상세 본문 하단 박스 (직거래/애드센스 공용)
+         · dailySponsor  — daily.html 카드뉴스 아래 한 줄 스폰서
+     ------------------------------------------------------------------------ */
+  adSlots: {
+    homeTopStrip: {
+      enabled: false,
+      label: 'AD',
+      title: '',
+      subtitle: '',
+      image: '',
+      href: '',
+      html: ''
+    },
+    articleBottom: {
+      enabled: false,
+      label: 'AD',
+      title: '',
+      subtitle: '',
+      image: '',
+      href: '',
+      html: ''
+    },
+    dailySponsor: {
+      enabled: false,
+      label: 'AD',
+      title: '',
+      subtitle: '',
+      image: '',
+      href: '',
       html: ''
     }
   },

@@ -633,6 +633,33 @@
     '</div>';
   }
 
+  /* 2026-12-24: 광고·협찬 슬롯(data.js → adSlots). enabled !== true 면 아무것도 그리지 않는다. */
+  function adSlotHTML(name, extraClass) {
+    var slots = DATA.adSlots || {};
+    var s = slots[name];
+    if (!s || s.enabled !== true) { return ''; }
+    var body = '';
+    if (s.html) {
+      body = s.html;
+    } else if (s.title || s.subtitle || s.image) {
+      var inner = (s.image
+          ? '<img class="ad-slot-img" src="' + esc(s.image) + '" alt="" loading="lazy" decoding="async">'
+          : '') +
+        '<span class="ad-slot-copy">' +
+          '<span class="ad-slot-title">' + esc(s.title || '') + '</span>' +
+          (s.subtitle ? '<span class="ad-slot-sub">' + esc(s.subtitle) + '</span>' : '') +
+        '</span>';
+      body = s.href
+        ? '<a class="ad-slot-link" href="' + esc(s.href) + '" target="_blank" rel="noopener noreferrer sponsored">' + inner + '</a>'
+        : '<div class="ad-slot-link">' + inner + '</div>';
+    } else {
+      return '';
+    }
+    return '<aside class="ad-slot ' + (extraClass || '') + '" role="complementary" aria-label="광고">' +
+      '<span class="ad-slot-tag">' + esc(s.label || 'AD') + '</span>' + body +
+    '</aside>';
+  }
+
   /* ------------------------------------------------------------------ feed */
   function cardHTML(a, featured) {
     var idx = articleIndex(a.id) + 1;
@@ -823,11 +850,17 @@
   /* 겨울 현장 방한 추천템 (쿠팡 파트너스) — data.js → affiliatePicks */
   function pickCardHTML(p, ctaLabel) {
     var cta = ctaLabel || '쿠팡에서 보기';
+    var media = p.image
+      ? '<div class="wp-media">' +
+          '<img class="wp-photo" src="' + esc(p.image) + '" alt="' + esc(p.alt || p.name) + '" width="880" height="550" loading="lazy" decoding="async">' +
+          '<span class="wp-badge">' + esc(p.badge || '겨울 현장 필수') + '</span>' +
+        '</div>'
+      : '<div class="wp-card-top">' +
+          '<span class="wp-icon" aria-hidden="true">' + esc(p.emoji || '❄️') + '</span>' +
+          '<span class="wp-badge">' + esc(p.badge || '겨울 현장 필수') + '</span>' +
+        '</div>';
     return '<article class="wp-card reveal">' +
-      '<div class="wp-card-top">' +
-        '<span class="wp-icon" aria-hidden="true">' + esc(p.emoji || '❄️') + '</span>' +
-        '<span class="wp-badge">' + esc(p.badge || '겨울 현장 필수') + '</span>' +
-      '</div>' +
+      media +
       '<h3 class="wp-name">' + esc(p.name) + '</h3>' +
       '<p class="wp-sum">' + esc(p.summary) + '</p>' +
       '<div class="wp-foot">' +
@@ -1149,6 +1182,7 @@
       cover +
       tagRow +
       '<div class="r-body">' + (a.body || []).map(blockHTML).join('') + '</div>' +
+      adSlotHTML('articleBottom', 'ad-slot-article') +
       sourcesHTML(a) +
       readerDisclosureHTML() +
       readerNavHTML(a);
@@ -2072,6 +2106,11 @@
     renderTicker();
     renderHero();
     renderSnapshot();
+    var homeStrip = $('#ad-home-top-strip');
+    if (homeStrip) {
+      var stripHTML = adSlotHTML('homeTopStrip', 'ad-slot-strip');
+      if (stripHTML) { homeStrip.innerHTML = stripHTML; } else { homeStrip.parentNode.removeChild(homeStrip); }
+    }
     renderFeed();
     renderSidebar();
     renderTools();

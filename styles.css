@@ -1031,6 +1031,19 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   transition: transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s;
 }
 .wp-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--line-strong); border-top-color: var(--brand); }
+.wp-media {
+  position: relative;
+  margin: -18px -18px 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: calc(var(--r-lg) - 3px) calc(var(--r-lg) - 3px) 0 0;
+  background: var(--surface-2);
+}
+.wp-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wp-media .wp-badge {
+  position: absolute; top: 10px; right: 10px;
+  box-shadow: 0 2px 10px rgba(17, 24, 39, .16);
+}
 .wp-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .wp-icon {
   flex: none; width: 46px; height: 46px; border-radius: 12px;
@@ -1075,6 +1088,53 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   margin-top: clamp(28px, 3.6vw, 40px);
   padding-top: clamp(24px, 3vw, 32px);
   border-top: 1px solid var(--line);
+}
+
+/* ---------- 13a-2. 광고·협찬 슬롯 (data.js → adSlots, enabled:true 일 때만 렌더) ---------- */
+.ad-slot {
+  display: flex; align-items: center; gap: 12px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.ad-slot-tag {
+  flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 2px 7px; border-radius: 4px;
+  background: var(--surface-2); color: var(--ink-3);
+  font-size: .62rem; font-weight: 800; letter-spacing: .08em; line-height: 1.5;
+}
+.ad-slot-link {
+  display: flex; align-items: center; gap: 12px;
+  flex: 1 1 auto; min-width: 0;
+  color: inherit; text-decoration: none;
+}
+.ad-slot-img {
+  flex: none; width: 72px; height: 46px;
+  object-fit: cover; border-radius: 8px; background: var(--surface-2);
+}
+.ad-slot-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ad-slot-title {
+  font-size: .86rem; font-weight: 700; line-height: 1.45; color: var(--ink);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ad-slot-sub {
+  font-size: .74rem; line-height: 1.5; color: var(--ink-3);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ad-slot-strip { margin-top: 14px; padding: 10px 14px; border-radius: var(--r-md); }
+.ad-slot-strip .ad-slot-link:hover .ad-slot-title { color: var(--brand-deep); }
+.ad-slot-article {
+  margin-top: 22px; padding: 14px 16px;
+  border-radius: var(--r-md); background: var(--surface-2);
+}
+.ad-slot-article .ad-slot-title { white-space: normal; word-break: keep-all; }
+.ad-slot-article .ad-slot-sub { white-space: normal; word-break: keep-all; }
+@media (max-width: 720px) {
+  .ad-slot { gap: 10px; }
+  .ad-slot-img { width: 60px; height: 42px; }
+  .ad-slot-strip { padding: 9px 12px; }
+  .ad-slot-article { padding: 12px 14px; }
 }
 
 /* ---------- 13b. Static pages (소개 · 개인정보처리방침 · 문의) ---------- */
@@ -1757,6 +1817,7 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   .tools-grid { grid-template-columns: minmax(0, 1fr); }
   .wp-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .wp-card { padding: 16px 16px 14px; }
+  .wp-media { margin: -16px -16px 0; }
   .wp-sub { font-size: .86rem; }
   .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .reader-bar { padding: 8px 8px; }
