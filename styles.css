@@ -1079,6 +1079,10 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   #tools { display: none; }
   .content-tools .tools-compact { margin-top: 30px; padding-top: 18px; border-top: 2px solid var(--ink); }
   .content-tools .ut-title { font-size: 1.2rem; }
+  /* 2026-12-25 PC 좌우 끝선 균형: 9종 카드 패딩·버튼 높이를 살짝 줄여 더 얇고 단정하게 (모바일 #tools는 무변경) */
+  .content-tools .pt-card { padding: 4px 7px; }
+  .content-tools .pt-foot { display: flex; align-items: center; margin-top: 2px; line-height: 1; }
+  .content-tools .pt-cta { min-height: 18px; }
 }
 /* 좁은 PC(1024~1160px): 3열이 좁아지므로 썸네일·글자를 한 단계 줄여 제목 잘림을 막는다 */
 @media (min-width: 1024px) and (max-width: 1160px) {
@@ -2329,6 +2333,57 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   .ref-name { font-size: .76rem; }
   .ref-desc { font-size: .66rem; }
 }
+/* ---------- 22b. 편집국 노트 스트립 (PC 1024px+ 전용 · 2026-12-25)
+   PC에서는 app.js placeEditorNote 가 사이드바의 #editor-note 를 참고 사이트 바로 위
+   전체 폭 슬림 바(#editor-strip)로 옮겨 좌우 컬럼 끝선을 맞춘다.
+   1023px 이하는 스트립을 숨기고 기존 사이드바 위젯 그대로 보여 준다. */
+.editor-strip { display: none; }
+@media (min-width: 1024px) {
+  .editor-strip { display: block; margin-top: clamp(16px, 2.2vw, 26px); }
+  .editor-strip .editor-note {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: center;
+    margin: 0;
+    padding: 9px 16px;
+    background: var(--brand-tint-2);
+    border: 1px solid var(--brand-tint);
+    border-left: 4px solid var(--brand);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  }
+  .editor-strip .editor-note .widget-title {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    margin: 0;
+    padding: 0 16px 0 0;
+    border-bottom: 0;
+    border-right: 1px solid var(--brand-tint);
+    font-size: .95rem;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .editor-strip .editor-note .widget-title span {
+    margin-top: 1px;
+    font-size: .66rem;
+    letter-spacing: .04em;
+  }
+  .editor-strip .editor-note p {
+    grid-column: 2;
+    font-size: .76rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+    word-break: keep-all;
+  }
+  .editor-strip .editor-note p + p { margin-top: 2px; }
+  .editor-strip + .refs { margin-top: 14px; }
+}
 @media print {
   .refs { display: none !important; }
+  .editor-strip { display: none !important; }
 }

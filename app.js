@@ -966,6 +966,21 @@
       '</section>';
   }
 
+  /* 편집국 노트 위치: PC(1024px+)는 참고 사이트 위 전체 폭 슬림 스트립, 1023px 이하는 사이드바 하단 그대로.
+     같은 노드 1개를 옮기므로 어느 폭에서도 편집국 노트는 정확히 1개만 보인다. */
+  var editorNoteMq = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : null;
+  function placeEditorNote() {
+    var en = $('#editor-note');
+    var strip = $('#editor-strip-inner') || $('#editor-strip');
+    var sidebar = $('#sidebar');
+    if (!en) { return; }
+    if (editorNoteMq && editorNoteMq.matches && strip) {
+      if (en.parentNode !== strip) { strip.appendChild(en); }
+    } else if (sidebar && en.parentNode !== sidebar) {
+      sidebar.appendChild(en);
+    }
+  }
+
   /* ------------------------------------------------------------------ tools (affiliate) */
   function disclosureHTML(isBottom) {
     var d = DATA.disclosure || {};
@@ -2334,6 +2349,11 @@
     renderToolsUnified();
     renderSidebar();
     renderRefs();
+    placeEditorNote();
+    if (editorNoteMq) {
+      if (editorNoteMq.addEventListener) { editorNoteMq.addEventListener('change', placeEditorNote); }
+      else if (editorNoteMq.addListener) { editorNoteMq.addListener(placeEditorNote); }
+    }
     renderFooter();
     renderAuctionEntry();
     bindEvents();
