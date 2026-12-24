@@ -655,7 +655,7 @@
           '<span class="cp-ad-name">' + esc(p.name) + '</span>' +
           '<span class="cp-ad-meta">' + esc(p.tag || p.badge || '') + '</span>' +
         '</span>' +
-        (variant === 'feed' ? '<span class="cp-ad-go">보러 가기 →</span>' : '') +
+        (variant === 'feed' ? '<span class="cp-ad-go" aria-hidden="true">→</span>' : '') +
       '</a>';
     }).join('');
     var cta = '';

@@ -1156,8 +1156,8 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
   text-align: left;
 }
-.cp-ad-side { min-height: 250px; }
-.cp-ad-feed { grid-column: 1 / -1; min-height: 0; margin: 2px 0; }
+.cp-ad.ad-side { min-height: 250px; }
+.cp-ad.ad-feed { grid-column: 1 / -1; min-height: 0; margin: 2px 0; }
 .cp-ad-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .cp-ad-head-copy { min-width: 0; }
 .cp-ad-eyebrow { font-size: .66rem; font-weight: 800; letter-spacing: .03em; color: var(--accent-deep); }
@@ -1185,7 +1185,9 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
 .cp-ad-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
 .cp-ad-name {
   font-size: .8rem; font-weight: 700; line-height: 1.4; color: var(--ink);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  word-break: keep-all;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .cp-ad-meta {
   font-size: .66rem; color: var(--ink-3);
@@ -1205,19 +1207,19 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   font-size: .63rem; line-height: 1.45; color: var(--ink-3); word-break: keep-all;
 }
 .cp-disclosure svg { flex: none; width: 12px; height: 12px; margin-top: 2px; }
-.cp-ad-feed .cp-ad-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.cp-ad-slot {
+.cp-ad.ad-feed .cp-ad-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cp-ad.ad-slot-article {
   margin-top: 22px; padding: 14px 16px;
   border-radius: var(--r-md); background: var(--surface-2);
 }
-.cp-ad-slot .cp-ad-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cp-ad.ad-slot-article .cp-ad-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 720px) {
-  .cp-ad-feed .cp-ad-list { grid-template-columns: minmax(0, 1fr); }
-  .cp-ad-slot { margin-top: 18px; padding: 12px 14px; }
+  .cp-ad.ad-feed .cp-ad-list { grid-template-columns: minmax(0, 1fr); }
+  .cp-ad.ad-slot-article { margin-top: 18px; padding: 12px 14px; }
   .cp-ad-cta { min-height: 40px; }
 }
 @media (max-width: 460px) {
-  .cp-ad-slot .cp-ad-list { grid-template-columns: minmax(0, 1fr); }
+  .cp-ad.ad-slot-article .cp-ad-list { grid-template-columns: minmax(0, 1fr); }
   .cp-ad-go { display: none; }
 }
 
