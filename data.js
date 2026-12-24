@@ -40,7 +40,7 @@ window.PIG_SOLUTION = {
     scheduleLabel: '창간 2026.06.01 · 격주(2주) 호수', // 상단 바 표기 (호수 계산 기준)
     publishSchedule: '매주 월요일 07:00 정기 업데이트 · 긴급 방역·이동제한 이슈 수시 속보', // 상단 바·푸터 공통 발행 안내
     publishedAt: '2026-12-22T07:00:00+09:00',
-    updatedLabel: '2026년 12월 24일 07:30 기준',
+    updatedLabel: '2026년 12월 24일 20:05 기준',
     // 공개 연락 이메일. 이 주소를 넣고 build.py 를 실행하면 문의·개인정보처리방침 페이지와
     // 푸터·기사 읽기 뷰에 자동 반영됩니다.
     contactEmail: 'contact@dongalab.kr',
@@ -139,14 +139,14 @@ window.PIG_SOLUTION = {
      ------------------------------------------------------------------------ */
   ticker: {
     label: '시장 지표',
-    dateLabel: '12.22 — 12.23 기준',
+    dateLabel: '12.23 — 12.24 기준',
     items: [
       {
         label: '전국 돼지 평균 경락단가',
-        value: '5,500원/kg',
-        delta: '▼ 135 (-2.4%)',
+        value: '5,294원/kg',
+        delta: '▼ 206 (-3.7%)',
         dir: 'down',
-        sub: '12/23 탕박 · 등외·제주 제외 · 잠정'
+        sub: '12/24 탕박 · 등외·제주 제외 · 잠정'
       },
       {
         label: '2027년 연평균 전망 (KREI)',
@@ -185,11 +185,11 @@ window.PIG_SOLUTION = {
   snapshot: [
     {
       label: '전국 평균 경락단가',
-      value: '5,500원/kg',
-      sub: '12월 23일 · 탕박, 등외·제주 제외. 전일 대비 <span class="down">-135원 (-2.4%)</span> · 잠정치',
+      value: '5,294원/kg',
+      sub: '12월 24일 · 탕박, 등외·제주 제외. 전일 대비 <span class="down">-206원 (-3.7%)</span> · 잠정치',
       shortLabel: '경락단가',
-      shortValue: '5,500',
-      shortSub: '원/kg (-135)',
+      shortValue: '5,294',
+      shortSub: '원/kg (-206)',
       accent: true
     },
     {
