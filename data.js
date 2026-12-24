@@ -71,6 +71,13 @@ window.PIG_SOLUTION = {
        ---------------------------------------------------------------------- */
     breaking: [
       {
+        id: 'brk-20261224-jecheon-asf',
+        active: true,
+        badge: 'ASF',
+        date: '2026-12-24 16:20',
+        title: '충북 제천 7개월 만에 야생멧돼지 ASF 재검출…화천·가평도 추가 확인(올해 229마리·농장 발생 없음)'
+      },
+      {
         id: 'brk-20261222-gangjin',
         active: true,
         badge: '구제역',
