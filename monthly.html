@@ -8,17 +8,17 @@
     · 매월 1일 새 호수가 쌓입니다. 아래 MONTHLY_REPORTS 주석 자리에 <section class="monthly-issue"> 블록을
       맨 위에 복사·추가하고, files/ 와 images/ 에 새 호수 PDF·PPTX·미리보기 이미지를 올리면 끝입니다.
       - 파일 이름 규칙: files/dongalab-monthly-YYYY-MM.pdf · files/dongalab-monthly-YYYY-MM.pptx
-                        images/monthly-YYYY-MM-s1.png ~ s4.png
+                        images/monthly-YYYY-MM-s1.png ~ s5.png
       - 최신 호가 위로 오도록 정렬합니다. (id="issue-YYYY-MM")
     · 상단 바·마스트헤드·푸터는 styles.css 의 공통 디자인 언어를 쓰고, 이 페이지 전용 스타일은 아래 <style> 에 있습니다.
-    · 리포트 4장은 특정 사료사 로고·색상을 뺀 중립 양식입니다.
+    · 리포트 5장은 특정 사료사 로고·색상을 뺀 중립 양식입니다. 5장 = 글로벌 종돈·육종 기획 ① DanBred(덴마크).
   -->
   <title>월간 시장 상황 리포트 | 돈가랩 (2026년 12월호 · 2027년 전망)</title>
-  <meta name="description" content="돈가랩 월간 시장 상황 리포트 2026년 12월호 — 2027년 돈가 전망, 10월 재고 급등, 수입 50만톤 임박, 육가공 부도·적자 리스크를 4장 PDF·PPTX로 정리했습니다. 회의·브리핑에 바로 쓰는 중립 양식의 4장 자료를 무료로 내려받으세요.">
+  <meta name="description" content="돈가랩 월간 시장 상황 리포트 2026년 12월호 — 2027년 돈가 전망, 10월 재고 급등, 수입 50만톤 임박, 육가공 부도·적자 리스크에 글로벌 종돈·육종 기획 ① DanBred(덴마크)까지 5장 PDF·PPTX로 정리했습니다. 회의·브리핑에 바로 쓰는 중립 양식의 5장 자료를 무료로 내려받으세요.">
   <meta name="theme-color" content="#0B5D3B">
   <meta property="og:type" content="article">
   <meta property="og:title" content="월간 시장 상황 리포트 | 돈가랩 (2026년 12월호 · 2027년 전망)">
-  <meta property="og:description" content="2027년 돈가 전망 · 수입 50만톤 임박 · 10월 재고 43,600톤 · 육가공 부도·적자 리스크 — 4장 PDF·PPTX 무료 다운로드">
+  <meta property="og:description" content="2027년 돈가 전망 · 수입 50만톤 임박 · 10월 재고 43,600톤 · 육가공 리스크 · 글로벌 종돈·육종 기획 ① DanBred — 5장 PDF·PPTX 무료 다운로드">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="https://dongalab.kr/images/og-dongalab-v11.jpg">
   <meta property="og:image:width" content="1200">
@@ -87,7 +87,7 @@
     .monthly-dl-go { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, .14); font-size: 18px; font-weight: 800; }
     .monthly-dl-note { margin-top: 10px; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); word-break: keep-all; }
 
-    /* --- 4장 미리보기 갤러리 --- */
+    /* --- 5장 미리보기 갤러리 --- */
     .monthly-gallery { margin-top: 30px; }
     .monthly-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 12px; }
     .monthly-slide { margin: 0; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm); }
@@ -98,6 +98,12 @@
     .monthly-slide figcaption b { flex: none; display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding: 0 6px; border-radius: 6px; background: #E8EEF6; color: #1E3A5F; font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
 
     .monthly-note { margin-top: 20px; font-size: 12.5px; line-height: 1.65; color: var(--ink-3); word-break: keep-all; }
+
+    /* --- 글로벌 5대 종돈·육종사 시리즈 로드맵 --- */
+    .monthly-series { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 7px; margin-top: 18px; padding: 12px 14px; border-radius: 14px; background: #E8EEF6; font-size: 13px; font-weight: 800; letter-spacing: -0.015em; color: #1E3A5F; }
+    .monthly-series b { flex: none; margin-right: 2px; }
+    .monthly-series span { padding: 3px 9px; border-radius: 999px; background: #FFFFFF; color: #334155; font-size: 12.5px; font-weight: 700; }
+    .monthly-series span.on { background: #1E3A5F; color: #FFFFFF; font-weight: 800; }
 
     /* --- 이미지 확대 보기 (라이트박스) --- */
     .monthly-modal { position: fixed; inset: 0; z-index: 400; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, .92); }
@@ -119,6 +125,7 @@
       .monthly-dl-copy small { font-size: 13px; }
       .monthly-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
       .monthly-slide figcaption { padding: 11px 15px; font-size: 14px; }
+      .monthly-slide-wide { grid-column: 1 / -1; }
     }
     @media (max-width: 360px) {
       .monthly-dl-copy strong { font-size: 15.5px; }
@@ -135,7 +142,7 @@
       <div class="topbar-meta">
         <span>돈가랩 월간 시장 상황 리포트</span>
         <span class="dot" aria-hidden="true"></span>
-        <span>매월 1일 새 호수 · PDF·PPTX 4장</span>
+        <span>매월 1일 새 호수 · PDF·PPTX 5장</span>
       </div>
       <nav class="topbar-links" aria-label="안내 링크">
         <a href="index.html">홈</a>
@@ -176,14 +183,14 @@
             <p class="eyebrow">Monthly Market Report <span class="sep">·</span> 월간 시장 상황</p>
             <p class="monthly-issue-line">
               <span class="monthly-issue-badge">2026년 12월호</span>
-              <span>2027년 전망 특집 · 4장 리포트 (PDF · PPTX)</span>
+              <span>2027년 전망 특집 · 5장 리포트 (PDF · PPTX)</span>
             </p>
             <h1 class="monthly-title">2027년 돈가 전망 및 <span>시장 상황</span></h1>
             <p class="monthly-lead">연평균 5,750~5,950원대 전망이지만, 10월 재고 급등 · 수입 50만톤 임박 · 육가공 적자까지 겹치면 실질 하단은 5,600~5,850원대 — 1~3월 저점 변동성 대비가 필요합니다.</p>
             <p class="monthly-meta">
               <span><strong>발행</strong>2026.12.24</span>
-              <span><strong>분량</strong>4장 (PDF · PPTX)</span>
-              <span><strong>자료</strong>KREI · 식약처 · 관세청 · 한국육류유통수출협회 · USDA</span>
+              <span><strong>분량</strong>5장 (PDF · PPTX)</span>
+              <span><strong>자료</strong>KREI · 식약처 · 관세청 · 한국육류유통수출협회 · USDA · DanBred</span>
             </p>
           </header>
 
@@ -213,8 +220,8 @@
               <a class="monthly-dl monthly-dl-pdf" href="files/dongalab-monthly-2026-12.pdf" download="돈가랩_월간시장상황_2026년12월호.pdf" type="application/pdf">
                 <span class="monthly-dl-ico" aria-hidden="true">PDF</span>
                 <span class="monthly-dl-copy">
-                  <strong>PDF 다운로드 (4장)</strong>
-                  <small>인쇄 · 공유용 · 약 419 KB · 4장</small>
+                  <strong>PDF 다운로드 (5장)</strong>
+                  <small>인쇄 · 공유용 · 약 501 KB · 5장</small>
                 </span>
                 <span class="monthly-dl-go" aria-hidden="true">↓</span>
               </a>
@@ -222,7 +229,7 @@
                 <span class="monthly-dl-ico" aria-hidden="true">PPT</span>
                 <span class="monthly-dl-copy">
                   <strong>PPTX 다운로드 (수정 가능)</strong>
-                  <small>회의 · 브리핑용 편집 가능 · 약 212 KB · 4슬라이드</small>
+                  <small>회의 · 브리핑용 편집 가능 · 약 218 KB · 5슬라이드</small>
                 </span>
                 <span class="monthly-dl-go" aria-hidden="true">↓</span>
               </a>
@@ -230,10 +237,10 @@
             <p class="monthly-dl-note">특정 사료사 로고·색상을 뺀 중립 양식입니다. 회의·브리핑에 자유롭게 활용하시고, 표기된 출처는 유지해 주세요.</p>
           </section>
 
-          <!-- 4장 미리보기 갤러리 (모바일 1열 · PC 2×2 · 클릭 확대) -->
+          <!-- 5장 미리보기 갤러리 (모바일 1열 · PC 2열 + 5장 전체 폭 · 클릭 확대) -->
           <section class="monthly-gallery" aria-labelledby="mg-title">
             <div class="monthly-sec-head">
-              <h2 class="monthly-sec-title" id="mg-title">4장 미리보기</h2>
+              <h2 class="monthly-sec-title" id="mg-title">5장 미리보기</h2>
               <span class="monthly-gallery-note">눌러서 크게 보기</span>
             </div>
             <div class="monthly-grid">
@@ -261,10 +268,26 @@
                 </a>
                 <figcaption><b>04</b> 시장상황 ② 육가공 리스크 · 2027년 대응</figcaption>
               </figure>
+              <figure class="monthly-slide monthly-slide-wide">
+                <a class="monthly-slide-link" href="images/monthly-2026-12-s5.png" data-zoom="images/monthly-2026-12-s5.png" aria-label="5장 글로벌 종돈·육종 기획 ① DanBred 슬라이드 크게 보기">
+                  <img src="images/monthly-2026-12-s5.png" width="1600" height="900" alt="글로벌 종돈·육종 기획 ① DanBred(덴마크) — 강건성 육종이 만든 이유두수 38.5두 슬라이드" loading="lazy" decoding="async">
+                </a>
+                <figcaption><b>05</b> 글로벌 종돈·육종 기획 ① DanBred (덴마크)</figcaption>
+              </figure>
             </div>
           </section>
 
-          <p class="monthly-note">PDF와 PPTX는 같은 4장 내용입니다. 수치는 발표 시점의 잠정치일 수 있으며, 리스크 반영 하단·시나리오 수치는 추정치로 기관 공식 전망이 아닙니다. 투자·출하·경영 판단의 최종 책임은 독자에게 있습니다. 인용 시 “돈가랩(DongaLab) 월간 시장 상황 리포트 2026년 12월호”를 밝혀 주세요.</p>
+          <!-- 글로벌 5대 종돈·육종사 시리즈 로드맵 (월별 1개사) -->
+          <p class="monthly-series">
+            <b>글로벌 5대 종돈·육종사 기획 시리즈</b>
+            <span class="on">① 2026.12 DanBred (덴마크)</span>
+            <span>② 2027.01 Nucléus (프랑스)</span>
+            <span>③ 2027.02 Genesus (캐나다)</span>
+            <span>④ 2027.03 Topigs Norsvin (네덜란드·노르웨이)</span>
+            <span>⑤ 2027.04 PIC (영국·미국)</span>
+          </p>
+
+          <p class="monthly-note">PDF와 PPTX는 같은 5장 내용입니다. 수치는 발표 시점의 잠정치일 수 있으며, 리스크 반영 하단·시나리오 수치는 추정치로 기관 공식 전망이 아닙니다. 투자·출하·경영 판단의 최종 책임은 독자에게 있습니다. 인용 시 “돈가랩(DongaLab) 월간 시장 상황 리포트 2026년 12월호”를 밝혀 주세요.</p>
         </section>
         <!-- /MONTHLY_REPORTS -->
 
