@@ -180,7 +180,7 @@ site: {
 4. 오래된 기사는 남겨 두면 검색·아카이브가 쌓입니다. (사이트가 무거워지면 30~50편 단위로 정리)
 5. `site.publishedAt`, `site.updatedLabel` 갱신 → 호수는 `launchDate`·`issueIntervalDays` 기준으로 자동 계산 (필요하면 `site.edition` 도 함께 수정)
 6. 지난 속보 중 끝난 이슈는 `site.breaking[].active` 를 `false` 로 바꿔 상단 바에서 내림 (이력에는 남음)
-7. `auctions` 배열(시설·자산 동향 코너) 갱신 — 진행 중인 공개 공고만 게재(매각 완료·취하 제외), 상호·소유자/채무자 실명·상세 지번 금지, 지도 좌표(lat/lng)는 시·군 중심 기준. `site.auctions.updatedAt`·`updatedLabel` 도 함께 갱신
+7. `auctions` 배열(시설·자산 동향 코너) 갱신 — 진행 중인 공개 공고만 게재(매각 완료·취하 제외), 상호·소유자/채무자 실명·상세 지번 금지, 지도 좌표(lat/lng)는 시·군 중심 기준. `site.auctions.updatedAt`·`updatedLabel` 도 함께 갱신. 각 항목의 리포트 필드: `teaserUrl`(무료 1장 요약 PDF 경로, 예: `files/teaser-2025타경42450.pdf` — **유료 10p 리포트 PDF는 공개 저장소에 올리지 않음**), `reportStatus`(`ready` 정상·문의 / `updating` 변동 확인으로 수정 중·판매 일시정지 / `closed` 낙찰·취하 종료), `reportNotice`(updating·closed일 때 표시 문구), `changeLog`(`[{ date, summary }]` — 카드 하단 접이식 ‘변경 내역’에 이전→변경 내용 노출)
 8. `python3 tmp/pigsolution-color-build/build.py` 실행 → `sitemap.xml`·`robots.txt`·canonical·GA4·연락 이메일 자리 갱신 + `pig-solution-preview.html`·`pig-solution-mvp.zip` 재생성 → `downloads/pig-solution/` 을 배포(GitHub Pages 등)에 반영
 
 ### 3-5. 속보(breaking) 추가 · 끄기

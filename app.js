@@ -1655,6 +1655,44 @@
     return '<a class="auc-link" href="' + esc(meta.sourceUrl || 'https://www.courtauction.go.kr/') + '" target="_blank" rel="noopener noreferrer">' +
       esc(meta.sourceName || '대법원 법원경매정보') + '에서 ‘' + esc(a.caseNo) + '’ 검색 ↗</a>';
   }
+  /* 리포트 상태: ready(정상·문의) / updating(변동 확인 → 수정 중·판매 일시정지) / closed(낙찰·취하 종료)
+     · teaserUrl(무료 1장 티저 PDF)만 공개. 유료 10p 리포트는 사이트에 배포하지 않음.
+     · changeLog: [{ date, summary }] → 카드 하단에 접이식 ‘변경 내역’ 노출 */
+  function auctionReportHTML(a) {
+    if (!a || !a.teaserUrl) { return ''; }
+    var status = a.reportStatus || 'ready';
+    var notice = a.reportNotice || '';
+    var stateCls = status === 'updating' ? 'is-updating' : (status === 'closed' ? 'is-closed' : 'is-ready');
+    var stateTxt;
+    var teaserLabel = '무료 1장 요약 PDF';
+    var inquiry;
+    if (status === 'updating') {
+      stateTxt = notice || '변동 사항 확인으로 수정 중 · 일시 판매 정지';
+      teaserLabel = '무료 1장 요약 PDF (수정 전)';
+      inquiry = '<span class="auc-btn auc-btn-report is-disabled" aria-disabled="true">심층 리포트 문의 (일시 정지)</span>';
+    } else if (status === 'closed') {
+      stateTxt = notice || '낙찰·취하로 종료된 물건입니다'; 
+      teaserLabel = '무료 1장 요약 PDF (종료 시점)';
+      inquiry = '<span class="auc-btn auc-btn-report is-disabled" aria-disabled="true">심층 리포트 판매 종료</span>';
+    } else {
+      stateTxt = notice || '심층 리포트 초안 준비 · 문의 contact@dongalab.kr';
+      inquiry = '<a class="auc-btn auc-btn-report" href="mailto:contact@dongalab.kr?subject=' + encodeURIComponent('[돈가랩] ' + a.caseNo + ' 심층 리포트 문의') + '">심층 리포트 문의</a>';
+    }
+    var changes = '';
+    if (a.changeLog && a.changeLog.length) {
+      var items = a.changeLog.map(function (c) {
+        return '<li><span class="d">' + esc(c.date || '') + '</span> ' + esc(c.summary || '') + '</li>';
+      }).join('');
+      changes = '<details class="auc-changes"><summary>변경 내역 ' + a.changeLog.length + '건</summary><ul>' + items + '</ul></details>';
+    }
+    return '<div class="auc-report" data-report-status="' + esc(status) + '">' +
+      '<div class="auc-report-top"><span class="auc-report-state ' + stateCls + '">' + esc(stateTxt) + '</span></div>' +
+      '<div class="auc-report-actions">' +
+        '<a class="auc-btn auc-btn-teaser' + (status === 'ready' ? '' : ' is-muted') + '" href="' + esc(a.teaserUrl) + '" target="_blank" rel="noopener noreferrer">' + teaserLabel + ' ↓</a>' +
+        inquiry +
+      '</div>' + changes +
+    '</div>';
+  }
   function auctionCardHTML(a) {
     var active = selectedAuctionId === a.id;
     return '<article class="auc-card' + (active ? ' is-active' : '') + '" data-auction-id="' + esc(a.id) + '">' +
@@ -1665,6 +1703,7 @@
       '<h3 class="auc-card-title"><button type="button" class="auc-card-title-btn" data-auction-focus="' + esc(a.id) + '">' + esc(a.facility) + '</button></h3>' +
       auctionFactsHTML(a) +
       (a.note ? '<p class="auc-note">' + esc(a.note) + '</p>' : '') +
+      auctionReportHTML(a) +
       '<div class="auc-card-foot">' +
         auctionSourceLinkHTML(a) +
         '<span class="auc-verified">' + esc((a.verifiedAt || '').replace(/-/g, '.')) + ' 확인</span>' +
@@ -1754,6 +1793,7 @@
       '<h3 class="auc-detail-title">' + esc(sel.facility) + '</h3>' +
       auctionFactsHTML(sel) +
       (sel.note ? '<p class="auc-note">' + esc(sel.note) + '</p>' : '') +
+      auctionReportHTML(sel) +
       '<div class="auc-detail-foot">' +
         auctionSourceLinkHTML(sel) +
         '<button type="button" class="auc-clear" data-auction-clear="1">선택 해제</button>' +
@@ -2155,7 +2195,7 @@
         return;
       }
       var card = t.closest('.auc-card');
-      if (card && !t.closest('a')) {
+      if (card && !t.closest('a') && !t.closest('details') && !t.closest('.auc-report')) {
         selectAuction(card.getAttribute('data-auction-id'), { source: 'list' });
         return;
       }

@@ -112,7 +112,8 @@ window.PIG_SOLUTION = {
       notes: [
         '대법원 법원경매정보(courtauction.go.kr)와 공개된 법원 매각 공고(감정평가서·매각물건명세서)를 바탕으로 확인된 사실만 정리합니다.',
         '지도와 목록의 지역은 시·군 단위이며, 지도 마커는 시·군 중심 위치입니다. 농장의 실제 위치나 상세 지번은 나타내지 않습니다.',
-        '감정가·최저매각가·유찰 횟수·매각기일은 조사 시점 기준이며, 법원 공고에 따라 변경·취하될 수 있습니다. 입찰 전 대법원 법원경매정보에서 사건번호로 최신 공고를 확인하시기 바랍니다.'
+        '감정가·최저매각가·유찰 횟수·매각기일은 조사 시점 기준이며, 법원 공고에 따라 변경·취하될 수 있습니다. 입찰 전 대법원 법원경매정보에서 사건번호로 최신 공고를 확인하시기 바랍니다.',
+        '각 물건의 무료 1장 요약 PDF는 공개 자료 기준입니다. 경매 변동(기일·가격·권리 변경)이 확인되면 해당 물건의 심층 리포트는 「변동 확인 · 수정 중」으로 표시되고 판매가 일시 정지되며, 수정 후에는 변경 내역을 카드에 함께 안내합니다.'
       ],
       updatedAt: '2026-12-23T15:45:00+09:00',
       updatedLabel: '2026년 12월 23일 15:45 조사 기준',
@@ -3361,6 +3362,10 @@ window.PIG_SOLUTION = {
       status: '신건 · 1회차 매각기일 예정',
       statusType: 'new',
       note: '돈사와 자돈사, 관리사 2개 동, 퇴비사·폐수처리장 등이 일괄 매각 대상입니다. 9·10동 일부와 13동은 훼손 상태라고 감정서에 기재되어 있습니다.',
+      teaserUrl: 'files/teaser-2025타경42450.pdf',
+      reportStatus: 'ready',
+      reportNotice: '',
+      changeLog: [],
       verifiedAt: '2026-12-23'
     },
     {
@@ -3378,6 +3383,10 @@ window.PIG_SOLUTION = {
       status: '재매각 · 5회차 매각기일 예정',
       statusType: 'reauction',
       note: '유찰 3회 뒤 4회차(2026.08.19)에서 19억원에 낙찰되었으나 대금 미납으로 다시 매각에 부쳐진 물건입니다.',
+      teaserUrl: 'files/teaser-2023타경77623.pdf',
+      reportStatus: 'ready',
+      reportNotice: '',
+      changeLog: [],
       verifiedAt: '2026-12-23'
     },
     {
@@ -3395,6 +3404,10 @@ window.PIG_SOLUTION = {
       status: '1회 유찰 · 2회차 매각기일 예정',
       statusType: 'failed',
       note: '축사 3개 동이 현황 “축사(양돈)”로 이용 중입니다. 양돈단지 공용 분뇨처리장은 매각에서 제외되며, 법정지상권 성립 여부는 불분명하다고 공고에 기재되어 있습니다.',
+      teaserUrl: 'files/teaser-2026타경20115.pdf',
+      reportStatus: 'ready',
+      reportNotice: '',
+      changeLog: [],
       verifiedAt: '2026-12-23'
     },
     {
@@ -3412,6 +3425,10 @@ window.PIG_SOLUTION = {
       status: '5회 유찰 · 6회차 매각기일 예정',
       statusType: 'failed',
       note: '1993년 사용승인된 시멘트블럭조 스레트지붕 단층 돈사로, 폐돈사(창고) 상태입니다. 토지 취득에 농지취득자격증명이 필요하다고 공고에 기재되어 있습니다.',
+      teaserUrl: 'files/teaser-2026타경50036.pdf',
+      reportStatus: 'ready',
+      reportNotice: '',
+      changeLog: [],
       verifiedAt: '2026-12-23'
     },
     {
@@ -3429,6 +3446,10 @@ window.PIG_SOLUTION = {
       status: '3회 유찰 · 4회차 매각기일 예정',
       statusType: 'failed',
       note: '공부상 동식물관련시설(돈사) 2개 동이 현황 운휴 상태이며, 조사 당시 내부 확인과 설비 정상작동 여부는 확인되지 않았습니다. 농어가주택과 함께 일괄 매각됩니다.',
+      teaserUrl: 'files/teaser-2025타경1102.pdf',
+      reportStatus: 'ready',
+      reportNotice: '',
+      changeLog: [],
       verifiedAt: '2026-12-23'
     },
     {
@@ -3447,6 +3468,10 @@ window.PIG_SOLUTION = {
       status: '기일 변경 · 새 매각기일 공고 대기',
       statusType: 'postponed',
       note: '돈사 3개 동이 장기간 비어 있는 상태이며, 제시외 돈사(약 480㎡)는 파손된 상태라고 감정서에 기재되어 있습니다. 3회차 기일(2026.12.14)이 변경되어 새 기일은 확인이 필요합니다.',
+      teaserUrl: 'files/teaser-2026타경10156.pdf',
+      reportStatus: 'ready',
+      reportNotice: '',
+      changeLog: [],
       verifiedAt: '2026-12-23'
     }
   ],
