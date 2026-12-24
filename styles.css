@@ -1888,3 +1888,17 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   .catnav-inner { gap: 8px; }
   .catnav-inner .cat-btn-auc { padding: 7px 10px 7px 9px; font-size: 13px; margin: 5px 0; }
 }
+
+/* 상단 내비 우측 고정 '🐷 전국 돼지 자랑' 진입 탭 (2026-12-24) */
+.catnav-inner .cat-btn-brag {
+  flex: none; margin: 6px 0; padding: 8px 14px 8px 10px;
+  border: 1px solid #F3D9B5; border-radius: 999px;
+  background: #FFF7EE; color: #9A4A0B;
+  font-size: 14px; font-weight: 800; letter-spacing: -.01em;
+}
+.catnav-inner .cat-btn-brag::before { display: none; }
+.catnav-inner .cat-btn-brag::after { display: none; }
+.catnav-inner .cat-btn-brag:hover { background: #FFEBD6; }
+@media (max-width: 720px) {
+  .catnav-inner .cat-btn-brag { padding: 6px 9px 6px 8px; font-size: 12.5px; margin: 5px 0; }
+}

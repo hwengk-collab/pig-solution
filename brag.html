@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!--
+    돈가랩 (DongaLab) — 🐷 전국 돼지 자랑 (brag.html)
+    · 양돈인이 사진 한 장 + 40자 한 줄로 자기 농장 돼지를 자랑하는 참여형 게시판입니다.
+    · 데이터는 Supabase(테이블 brag_posts · Storage 버킷 pig-brag · RPC toggle_brag_like)에 저장됩니다.
+      설정값은 brag-config.js 한 곳에서 관리하고, SQL 스키마는 docs/supabase-pig-brag-schema.sql 입니다.
+    · 상단 바·마스트헤드·푸터는 styles.css 의 공통 디자인 언어를 그대로 쓰고, 이 코너 전용 스타일은 brag.css 에 있습니다.
+    · supabaseUrl / supabaseAnonKey 가 비어 있거나 서버 설정(테이블) 전이라도 에러 없이
+      예시 데이터 + 준비 안내 배너로 화면이 보입니다(brag.js).
+  -->
+  <title>전국 돼지 자랑 | 돈가랩 (DongaLab)</title>
+  <meta name="description" content="우리 농장의 건강한 돼지, 자랑스러운 출하 성적, 뿌듯한 돈사 일상을 사진 한 장과 40자 한 줄로 나누는 돈가랩 양돈인 참여 코너. 매주 월요일 주간 TOP 3와 이달의 TOP 3를 공개합니다.">
+  <meta name="theme-color" content="#0B5D3B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="전국 돼지 자랑 | 돈가랩 (DongaLab)">
+  <meta property="og:description" content="사진 한 장 + 40자 한 줄이면 충분해요. 실명 없이 지역·별명으로 전국 양돈 농가의 자랑을 나눠 주세요.">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="brag.css">
+  <!-- canonical (build.py auto) start -->
+  <link rel="canonical" href="https://dongalab.kr/brag.html">
+  <meta property="og:url" content="https://dongalab.kr/brag.html">
+  <!-- canonical (build.py auto) end -->
+  <!-- GA4 (build.py auto) start -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2C9X0PL07Y"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2C9X0PL07Y');
+  </script>
+  <!-- GA4 (build.py auto) end -->
+</head>
+<body class="brag-page">
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <!-- 상단 바 -->
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="topbar-meta">
+        <span id="topbar-date">오늘</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>돈가랩 · 전국 돼지 자랑</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>양돈인 참여 광장</span>
+      </div>
+      <nav class="topbar-links" aria-label="안내 링크">
+        <a href="index.html">홈</a>
+        <a href="brag.html" aria-current="page">🐷 전국 돼지 자랑</a>
+        <a href="about.html">소개</a>
+        <a href="contact.html">문의</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 제호 -->
+  <header class="masthead">
+    <a class="brand mast-banner" href="index.html" aria-label="돈가랩 홈">
+      <img class="brand-logo" src="images/banner-dongalab.png" alt="돈가랩 DongaLab" width="1383" height="459" decoding="async" fetchpriority="high">
+    </a>
+    <div class="wrap masthead-inner">
+      <div class="mast-tools">
+        <nav class="page-nav" aria-label="사이트 안내">
+          <a href="index.html">최신 기사</a>
+          <a href="brag.html" aria-current="page">🐷 전국 돼지 자랑</a>
+          <a href="about.html">소개</a>
+          <a href="privacy.html">개인정보처리방침</a>
+          <a href="contact.html">문의</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 코너 소개 (따뜻한 크림 톤) -->
+    <section class="hero" aria-labelledby="corner-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="spark" aria-hidden="true">✦</span> 돈가랩 참여 코너 · 양돈인 자랑 광장</span>
+          <h1 id="corner-title"><span class="emoji" aria-hidden="true">🐷</span>전국 돼지 자랑</h1>
+          <p class="hero-lead">우리 농장의 건강한 돼지, 자랑스러운 출하 성적, 뿌듯한 돈사 일상을 나눠 주세요!</p>
+          <ul class="hero-meta" aria-label="참여 안내">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 9.5C7.9 19.2 5 15.4 5 11V6l7-3z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg>실명 없이 지역·별명으로</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v11H8l-4 3V6z"/></svg>사진 한 장 + 40자 한 줄</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3"/></svg>매주 월요일 주간 TOP 3 공개</li>
+          </ul>
+        </div>
+        <aside class="cta-card" aria-label="사진 올리기">
+          <button class="upload-btn" type="button" data-open-upload><span class="plus" aria-hidden="true">+</span> 사진 올리기</button>
+          <p class="cta-sub">사진 한 장, 40자 한 줄이면 충분해요.</p>
+          <ul class="cta-steps" aria-label="올리기 순서">
+            <li><b>1</b> 사진 고르기</li>
+            <li><b>2</b> 40자 자랑</li>
+            <li><b>3</b> 바로 게시</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- 준비 상태·연결 안내 배너 (brag.js 가 상태에 따라 채움) -->
+      <div class="mode-banner" id="mode-banner" role="status" hidden></div>
+
+      <!-- 탭 -->
+      <div class="toolbar">
+        <div class="tabs" role="tablist" aria-label="자랑 정렬">
+          <button class="tab" type="button" role="tab" id="tab-week" data-tab="week" aria-selected="true" aria-controls="feed-panel"><span class="tab-ico" aria-hidden="true">🏆</span>주간 TOP</button>
+          <button class="tab" type="button" role="tab" id="tab-month" data-tab="month" aria-selected="false" aria-controls="feed-panel" tabindex="-1"><span class="tab-ico" aria-hidden="true">📅</span>월간 TOP</button>
+          <button class="tab" type="button" role="tab" id="tab-latest" data-tab="latest" aria-selected="false" aria-controls="feed-panel" tabindex="-1"><span class="tab-ico" aria-hidden="true">🕒</span>최신순</button>
+        </div>
+        <div class="toolbar-right">
+          <span>게시물 <b id="total-count">0</b>건</span>
+          <span class="demo-chip" id="mode-chip">예시 데이터</span>
+        </div>
+      </div>
+
+      <div id="feed-panel" role="tabpanel" aria-labelledby="tab-week">
+        <!-- TOP 3 -->
+        <section id="podium-sec" aria-labelledby="podium-title">
+          <div class="sec-head">
+            <h2 class="sec-title" id="podium-title"><span class="bar gold" aria-hidden="true"></span><span class="tmp" aria-hidden="true">🏆</span><span id="podium-title-text">이번 주 TOP 3</span></h2>
+            <span class="sec-note" id="podium-note"></span>
+          </div>
+          <div class="podium" id="podium"></div>
+        </section>
+
+        <!-- 갤러리 -->
+        <section id="feed-sec" aria-labelledby="feed-title">
+          <div class="sec-head">
+            <h2 class="sec-title" id="feed-title"><span class="bar" aria-hidden="true"></span><span id="feed-title-text">이번 주 다른 자랑</span></h2>
+            <span class="sec-note" id="feed-note"></span>
+          </div>
+          <div class="grid" id="grid"></div>
+        </section>
+
+        <!-- 빈 상태 / 불러오는 중 -->
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="es-ico" aria-hidden="true">🐷</span>
+          <p id="empty-text">아직 자랑이 없어요.<small>사진 한 장과 40자 한 줄로 첫 자랑을 올려 주세요!</small></p>
+          <button class="mini-upload" type="button" data-open-upload><span aria-hidden="true">+</span> 사진 올리기</button>
+        </div>
+      </div>
+
+      <!-- 마무리 CTA -->
+      <div class="end-cta">
+        <p>우리 농장 돼지도 자랑해 주세요!<small>사진 한 장과 40자 한 줄이면 돼요. 등록은 무료입니다.</small></p>
+        <button class="mini-upload" type="button" data-open-upload><span aria-hidden="true">+</span> 사진 올리기</button>
+      </div>
+
+      <!-- 안내 배너 -->
+      <div class="notice" role="note" aria-label="게시 안내">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 9.5C7.9 19.2 5 15.4 5 11V6l7-3z"/><path d="M12 8v4M12 15.5v.5"/></svg>
+        <div>
+          <p class="notice-main"><b>게시 안내</b>자랑은 올리면 바로 게시돼요. 방역·동물복지·타 농장 비방 기준에 맞지 않는 글이나 개인 정보가 담긴 글은 운영자가 숨길 수 있으며, 정확한 농장 위치·실명은 표시하지 않습니다.</p>
+          <p class="notice-sub">부적절한 게시물을 보셨다면 카드의 ‘신고’를 누르거나 <a href="contact.html">문의·제보</a> · <a href="mailto:hwengk@gmail.com">hwengk@gmail.com</a> 으로 알려 주세요. 신고된 글은 운영자가 확인 후 처리합니다.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="footer" id="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="brand-name">돈가랩</p>
+          <p class="brand-en">DongaLab</p>
+          <p>숫자와 현장으로 읽는 한돈 시황 · 수급 · 방역. 돈가랩은 양돈 농가와 업계 종사자를 위한 온라인 매거진입니다.</p>
+          <p class="footer-schedule">매주 월요일 07:00 정기 업데이트 · 긴급 방역·이동제한 이슈 수시 속보</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">섹션</p>
+          <ul>
+            <li><a href="index.html#feed?cat=market">시황·돈가</a></li>
+            <li><a href="index.html#feed?cat=imports">수입·재고</a></li>
+            <li><a href="index.html#feed?cat=processing">육가공·유통</a></li>
+            <li><a href="index.html#feed?cat=disease">질병·방역</a></li>
+            <li><a href="index.html#feed?cat=field">현장 가이드</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">안내</p>
+          <ul>
+            <li><a href="brag.html">🐷 전국 돼지 자랑</a></li>
+            <li><a href="index.html#tools">제휴·광고 안내</a></li>
+            <li><a href="index.html#editor-note">편집 원칙</a></li>
+            <li><a href="index.html#newsletter">구독 안내</a></li>
+            <li><a href="about.html">소개</a></li>
+            <li><a href="privacy.html">개인정보처리방침</a></li>
+            <li><a href="contact.html">문의·제보</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">편집국</p>
+          <ul>
+            <li><a href="mailto:hwengk@gmail.com">hwengk@gmail.com</a></li>
+            <li class="muted">숫자와 현장으로 읽는 한돈 시황 · 수급 · 방역</li>
+            <li class="muted">🐷 전국 돼지 자랑 · 양돈인 참여 코너</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 돈가랩 (DongaLab) · 🐷 전국 돼지 자랑</span>
+        <span class="footer-legal">본 사이트의 기사는 공개 통계와 기관 발표를 토대로 편집국이 작성한 편집물입니다. 수치는 발표 시점의 잠정치일 수 있으며, 투자·출하·경영 판단의 최종 책임은 독자에게 있습니다. 기사의 무단 전재·재배포를 금합니다.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 업로드 모달 -->
+  <div class="modal" id="upload-modal" hidden>
+    <div class="modal-backdrop" data-close-upload></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="upload-title">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow"><span aria-hidden="true">🐷</span> 전국 돼지 자랑</span>
+          <h2 class="modal-title" id="upload-title">자랑 사진 올리기</h2>
+        </div>
+        <button class="modal-close" type="button" aria-label="닫기" data-close-upload>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <form id="upload-form" novalidate>
+        <!-- 사진 첨부 -->
+        <div class="field">
+          <label class="field-label" for="up-photo">사진 첨부 <span class="req">필수</span></label>
+          <label class="dropzone" id="dropzone">
+            <input id="up-photo" class="sr-only" type="file" accept="image/*">
+            <span class="dz-empty" id="dz-empty">
+              <span class="dz-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 016.5 6h1.6l1.3-2h5.2l1.3 2h1.6A2.5 2.5 0 0120 8.5v8A2.5 2.5 0 0117.5 19h-11A2.5 2.5 0 014 16.5v-8z"/><circle cx="12" cy="12.5" r="3.4"/></svg></span>
+              <span>
+                <span class="dz-main">사진을 끌어다 놓거나 <u>눌러서 선택</u></span>
+                <span class="dz-sub">JPG · PNG · 1장 · 최대 20MB (최대 폭 1280px 로 자동 압축) · 얼굴·농장 위치가 보이지 않는 사진으로</span>
+              </span>
+            </span>
+            <span class="dz-photo" id="dz-photo" hidden>
+              <img id="dz-img" alt="첨부한 사진 미리보기">
+              <span class="dz-meta">
+                <span class="dz-name" id="dz-name"></span>
+                <span class="dz-size" id="dz-size"></span>
+                <span class="dz-change">사진 바꾸기</span>
+              </span>
+            </span>
+          </label>
+        </div>
+
+        <!-- 지역 · 별명 -->
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="up-region">지역 <span class="req">필수</span></label>
+            <select class="sel" id="up-region" required>
+              <option value="">시·도 선택</option>
+              <option>서울</option><option>부산</option><option>대구</option><option>인천</option><option>광주</option><option>대전</option><option>울산</option><option>세종</option>
+              <option>경기</option><option>강원</option><option>충북</option><option>충남</option><option>전북</option><option>전남</option><option>경북</option><option>경남</option><option>제주</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="up-alias">농장 별명 <span class="opt">선택</span></label>
+            <input class="inp" id="up-alias" type="text" maxlength="20" placeholder="예: 홍성 풀빵이 (비우면 익명 농가)" autocomplete="off">
+          </div>
+        </div>
+
+        <!-- 한 줄 자랑 -->
+        <div class="field">
+          <label class="field-label" for="up-brag">한 줄 자랑 <span class="req">필수</span></label>
+          <input class="inp inp-brag" id="up-brag" type="text" maxlength="40" placeholder="예: 출하 1등급 84%, 3년 만에 최고 기록!" autocomplete="off" enterkeyhint="done">
+          <div class="field-hint-row">
+            <span class="hint">딱 40자까지, 센스 한 줄이면 충분해요.</span>
+            <span class="counter" id="brag-count" aria-live="polite">0 / 40</span>
+          </div>
+        </div>
+
+        <!-- 방역 · 비식별 체크 -->
+        <div class="checks">
+          <label class="check">
+            <input type="checkbox" id="chk-bio">
+            <span class="box" aria-hidden="true"></span>
+            <span class="check-text">방역·동물복지 기준을 지켰고, 타 농장을 비방하지 않습니다.</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="chk-anon">
+            <span class="box" aria-hidden="true"></span>
+            <span class="check-text">얼굴·농장 위치·차량 번호 등 개인을 알 수 있는 정보는 없습니다.</span>
+          </label>
+        </div>
+
+        <p class="form-error" id="upload-error" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <button class="btn-ghost" type="button" data-close-upload>취소</button>
+          <button class="btn-primary" id="up-submit" type="submit" disabled>올리기</button>
+        </div>
+        <p class="modal-note">자랑은 올리면 바로 게시돼요. 얼굴·농장 위치·차량 번호 등 개인을 알 수 있는 정보는 사진과 글에 넣지 마세요.</p>
+      </form>
+
+      <!-- 등록 완료 -->
+      <div class="modal-done" id="upload-done" hidden>
+        <span class="done-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h3>자랑 등록 완료!</h3>
+        <p id="done-msg"></p>
+        <p class="done-sub" id="done-sub"></p>
+        <button class="btn-primary" type="button" data-close-upload>확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="wrap" style="padding:24px 0">
+      <p style="padding:16px;border:1px solid #D1D5DB;border-radius:10px;background:#fff">
+        전국 돼지 자랑의 게시물 목록과 사진 올리기 기능은 JavaScript를 사용합니다.
+        브라우저 설정에서 JavaScript를 허용한 뒤 다시 열어 주세요.
+      </p>
+    </div>
+  </noscript>
+
+  <script src="brag-config.js"></script>
+  <script src="brag.js"></script>
+</body>
+</html>
