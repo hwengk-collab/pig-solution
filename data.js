@@ -275,8 +275,8 @@ window.PIG_SOLUTION = {
       imageCaption: '사진: Mark Stebnicki / Pexels — 현대식 양돈농장 돈사 내부 전경',
       imageCredit: 'Mark Stebnicki / Pexels',
       imageSource: 'https://www.pexels.com/photo/groups-of-pigs-in-pigpens-6791938/',
-      title: '2027년 돼지가격 전망: 연평균 5,750~5,950원, 상저하고 속 1분기 변수는',
-      dek: 'KREI 12월 관측은 2026년과 비슷한 수준의 연평균을 제시했다. 다만 이 전망은 9월 재고까지를 반영한 값이다. 10월 재고 급증과 사상 첫 50만 톤 수입 돌파, 구제역 재발까지 겹친 1분기의 실제 출발선은 전망보다 무거울 수 있다.',
+      title: '2027년 돼지값 전망…연평균 5,750~5,950원, 2월 저점·9월 고점',
+      dek: 'KREI 12월 관측은 2027년 연평균을 5,750~5,950원으로 내다봤다. 2월 저점, 9월 고점의 상저하고지만, 전망에 반영된 재고는 9월까지다. 10월 재고 급증과 사상 첫 50만 톤 수입 돌파, 구제역 재발까지 겹친 1분기 출발선은 전망보다 무겁다.',
       byline: '돈가랩 편집국',
       desk: '시황 데스크',
       publishedAt: '2026-12-22T07:00:00+09:00',
@@ -379,8 +379,8 @@ window.PIG_SOLUTION = {
       imageCaption: '사진: Daniel & Hannah Snipes / Pexels — 냉동육이 진열된 매장 냉동고',
       imageCredit: 'Daniel & Hannah Snipes / Pexels',
       imageSource: 'https://www.pexels.com/photo/frozen-meat-display-in-retail-freezer-aisle-29834274/',
-      title: '10월 국내산 재고 43,600톤…한 달 만에 19.6% 재급등한 배경',
-      dek: '한국육류유통수출협회가 12월 10일 공개한 10월 추정치는 평년의 1.67배, 전년 동월의 1.77배다. 늘어난 양의 중심에는 가공용 원료로 쓰이는 후지와 등심이 있다.',
+      title: '10월 국내산 재고 43,600톤…한 달 만에 19.6% 다시 급증',
+      dek: '한국육류유통수출협회가 12월 10일 공개한 10월 추정치는 평년의 1.67배, 전년 동월의 1.77배다. 늘어난 물량은 가공용 원료로 쓰이는 후지와 등심에 집중됐다.',
       byline: '돈가랩 편집국',
       desk: '수급 데스크',
       publishedAt: '2026-12-22T07:20:00+09:00',
@@ -462,8 +462,8 @@ window.PIG_SOLUTION = {
       imageCaption: '사진: Bilal Ahmed / Pexels — 항만 컨테이너 터미널',
       imageCredit: 'Bilal Ahmed / Pexels',
       imageSource: 'https://www.pexels.com/photo/cargo-containers-in-harbor-14020705/',
-      title: '돼지고기 수입 사상 첫 50만톤 돌파…EU 오퍼가·스페인·브라질이 바꾼 지형',
-      dek: '12월 15일, 1997년 수입 전면 개방 이후 29년 만에 처음으로 연간 수입량이 50만 톤을 넘었다. 값이 싸진 유럽산과 스페인·독일의 물량 복귀, 브라질의 저가 공세가 원산지 지도를 다시 그렸다.',
+      title: '돼지고기 수입 사상 첫 50만톤 돌파…값 싸진 유럽산·브라질이 물량 키웠다',
+      dek: '1997년 수입 전면 개방 이후 29년 만이다. 12월 15일 연간 수입량이 처음으로 50만 톤을 넘었다. 값이 싸진 유럽산, 스페인·독일의 물량 복귀, 브라질의 저가 공세로 수입 원산지 판도가 달라졌다.',
       byline: '돈가랩 편집국',
       desk: '수입·유통 데스크',
       publishedAt: '2026-12-22T07:40:00+09:00',
@@ -548,8 +548,8 @@ window.PIG_SOLUTION = {
       imageCaption: '사진: Mark Stebnicki / Pexels — 육가공 작업장에서 고기를 손질하는 작업자들',
       imageCredit: 'Mark Stebnicki / Pexels',
       imageSource: 'https://www.pexels.com/photo/freshly-sliced-meat-on-counter-top-7163986/',
-      title: '정육각 파산·대형사 육가공 4년째 적자…지육가와 부분육 판매가의 괴리',
-      dek: '도매가격은 역대 최고 수준을 이어갔지만, 그 원료를 사서 가공품으로 파는 쪽의 손익은 4년째 마이너스다. 연말·연초 거래처 여신 점검의 출발점이 될 숫자들.',
+      title: '정육각 파산, 대형사 육가공도 4년째 적자…가동률 34.8%',
+      dek: '도매가격은 역대 최고 수준을 이어갔지만, 그 원료를 사서 가공품으로 파는 쪽 손익은 4년째 마이너스다. 연말·연초 거래처 여신을 점검할 때 먼저 볼 숫자들.',
       byline: '돈가랩 편집국',
       desk: '유통·산업 데스크',
       publishedAt: '2026-12-22T08:00:00+09:00',
@@ -624,7 +624,7 @@ window.PIG_SOLUTION = {
       imageCaption: '사진: Garda Pest / Pexels — 분무기로 차량 타이어를 소독하는 방역 작업',
       imageCredit: 'Garda Pest / Pexels',
       imageSource: 'https://www.pexels.com/photo/16851694/',
-      title: '용인 구제역 일시이동중지 종료…24일까지 전국 일제 집중소독 점검표',
+      title: '용인 구제역 일시이동중지 종료…24일까지 전국 일제 집중소독',
       dek: '12월 20일 확인된 용인 발생농장은 충북 충주 발생농장의 위탁농장이었다. 8개 시 일시이동중지는 21일 21시로 기간이 끝났지만, 반경 3km 이동제한과 24일까지의 전국 일제 집중소독 주간은 계속된다.',
       byline: '돈가랩 편집국',
       desk: '방역 데스크',
@@ -680,7 +680,7 @@ window.PIG_SOLUTION = {
           type: 'affiliate',
           products: ['sprayer', 'boots', 'coverall'],
           title: '이 기사와 함께 보는 방역 용품',
-          desc: '집중소독 주간에 매일 쓰는 연무 소독기, 장화, 방호복입니다. 제품명을 누르면 쿠팡 상품으로 연결됩니다.'
+          desc: '집중소독 주간에 매일 쓰는 연무 소독기, 장화, 방호복.'
         }
       ],
       sources: [
@@ -703,8 +703,8 @@ window.PIG_SOLUTION = {
       imageCaption: '사진: Giulia Botan / Pexels — 돈사 사료통으로 몰려든 새끼돼지들',
       imageCredit: 'Giulia Botan / Pexels',
       imageSource: 'https://www.pexels.com/photo/piglets-nursing-on-sow-in-farm-enclosure-29738145/',
-      title: '겨울철 비수기 사료비·출하 효율을 가르는 농장 환경 점검 5가지',
-      dek: 'KREI는 2027년 2월 도매가격을 4,950~5,150원으로 전망한다. 가격이 눌리는 구간일수록 마리당 원가를 가르는 것은 큰 투자가 아니라 온도·환기·물·사료·출하 체중의 기본값이다.',
+      title: '겨울 비수기 원가 지키는 다섯 가지…온도·환기·물·사료·출하 체중',
+      dek: 'KREI는 2027년 2월 도매가격을 4,950~5,150원으로 본다. 가격이 눌릴수록 마리당 원가를 가르는 건 큰 투자가 아니라 온도·환기·물·사료·출하 체중이다.',
       byline: '돈가랩 편집국',
       desk: '현장 데스크',
       publishedAt: '2026-12-22T08:40:00+09:00',
@@ -3102,8 +3102,7 @@ window.PIG_SOLUTION = {
       image: 'images/tool-sensor.jpg',
       alt: '축사 무선 온습도 데이터로거',
       url: 'https://link.coupang.com/a/jJX15t1MYK',
-      placeholder: false,
-      note: '가격·재고·배송 조건은 쿠팡 판매처 정보를 따릅니다'
+      placeholder: false
     },
     {
       id: 'sprayer',
@@ -3114,8 +3113,7 @@ window.PIG_SOLUTION = {
       image: 'images/tool-sprayer.jpg',
       alt: '툴앤툴 피톤치드 연무기 케어로 S-40G 본체와 연무액 500ml 병',
       url: 'https://link.coupang.com/a/jJWgYY3tam',
-      placeholder: false,
-      note: '가격·재고·배송 조건은 쿠팡 판매처 정보를 따릅니다'
+      placeholder: false
     },
     {
       id: 'boots',
@@ -3126,8 +3124,7 @@ window.PIG_SOLUTION = {
       image: 'images/tool-boots.jpg',
       alt: '축산용 미끄럼방지 방역장화 한 켤레(남색)',
       url: 'https://link.coupang.com/a/jJWQc3anzo',
-      placeholder: false,
-      note: '가격·재고·배송 조건은 쿠팡 판매처 정보를 따릅니다'
+      placeholder: false
     },
     {
       id: 'paddle',
@@ -3138,8 +3135,7 @@ window.PIG_SOLUTION = {
       image: 'images/tool-paddle.jpg',
       alt: '빨간색 돼지 몰이채(가축 몰이 패들)',
       url: 'https://link.coupang.com/a/jJWjeOcCIK',
-      placeholder: false,
-      note: '가격·재고·배송 조건은 쿠팡 판매처 정보를 따릅니다'
+      placeholder: false
     },
     {
       id: 'hygro',
@@ -3150,8 +3146,7 @@ window.PIG_SOLUTION = {
       image: 'images/tool-hygro.jpg',
       alt: '아날로그 온습도계(원형 바늘식) 제품 사진',
       url: 'https://link.coupang.com/a/jJWG3gSEsm',
-      placeholder: false,
-      note: '가격·재고·배송 조건은 쿠팡 판매처 정보를 따릅니다'
+      placeholder: false
     },
     {
       id: 'coverall',
@@ -3162,10 +3157,11 @@ window.PIG_SOLUTION = {
       image: 'images/tool-coverall.jpg',
       alt: '가드맨 PP 원피스 작업복 4색(회색·파랑·흰색·분홍)',
       url: 'https://link.coupang.com/a/jJWyrEkW9k',
-      placeholder: false,
-      note: '가격·재고·배송 조건은 쿠팡 판매처 정보를 따릅니다'
+      placeholder: false
     }
   ],
+  // 현장의 도구 카드 공통 하단 안내 (카드마다 반복하지 않고 섹션 끝에 1줄)
+  productsNote: '가격·재고·배송 조건은 쿠팡 판매처 정보를 따릅니다.',
 
   /* ------------------------------------------------------------------------
      8b. 겨울 현장 방한 추천템 (쿠팡 파트너스)
@@ -3177,7 +3173,7 @@ window.PIG_SOLUTION = {
     enabled: true,
     eyebrow: '겨울 현장 · 쿠팡 파트너스',
     title: '겨울 현장 방한 추천템',
-    subtitle: '이른 아침 돈사 점검과 출하·방역 동선을 지켜 주는 방한용품 3가지. 사진이나 버튼을 누르면 쿠팡으로 이동합니다.',
+    subtitle: '이른 아침 돈사 점검과 출하·방역 동선을 지켜 주는 방한용품 3가지.',
     ctaLabel: '쿠팡에서 보기',
     note: '가격·재고·배송 조건은 쿠팡 판매처 정보를 따릅니다.',
     disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
@@ -3222,7 +3218,7 @@ window.PIG_SOLUTION = {
      ------------------------------------------------------------------------ */
   disclosure: {
     enabled: true,
-    text: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.',
+    text: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     placeholderNote: ''
   },
 

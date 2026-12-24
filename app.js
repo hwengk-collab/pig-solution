@@ -914,15 +914,18 @@
           '<img class="product-photo" src="' + esc(p.image) + '" alt="' + esc(p.alt || p.name) + '" width="880" height="550" loading="lazy" decoding="async">' +
         '</a>'
       : '';
+    var note = (p.placeholder || p.note)
+      ? '<span class="product-note">' +
+          (p.placeholder ? '<span class="chip">' + icon('tag') + '제휴 링크 연결 예정</span><br>' : '') +
+          esc(p.note || '') +
+        '</span>'
+      : '';
     return '<article class="product' + (p.image ? ' has-media' : '') + ' reveal">' +
       media +
       '<h3 class="product-name"><a href="' + esc(p.url) + '"' + linkAttrs + ' data-product="' + esc(p.id) + '">' + esc(p.name) + '</a></h3>' +
       '<p class="product-sum">' + esc(p.summary) + '</p>' +
       '<div class="product-foot">' +
-        '<span class="product-note">' +
-          (p.placeholder ? '<span class="chip">' + icon('tag') + '제휴 링크 연결 예정</span><br>' : '') +
-          esc(p.note || '') +
-        '</span>' +
+        note +
         '<a class="btn btn-outline" href="' + esc(p.url) + '" data-product="' + esc(p.id) + '"' + linkAttrs + '>쿠팡에서 보기</a>' +
       '</div>' +
     '</article>';
@@ -980,14 +983,14 @@
       '<div class="tools-head">' +
         '<div>' +
           '<p class="eyebrow">현장의 도구</p>' +
-          '<h2 class="tools-title">축사 환경 점검과 방역 준비를 위한 용품</h2>' +
-          '<p class="tools-sub">현장에서 자주 쓰는 계측·소독·보호 용품입니다. 사진이나 버튼을 누르면 쿠팡으로 이동합니다(제휴 링크).</p>' +
+          '<h2 class="tools-title">축사 환경 점검과 방역 용품</h2>' +
+          '<p class="tools-sub">현장에서 자주 쓰는 계측·소독·보호 용품.</p>' +
         '</div>' +
-        '<span class="tools-count">제휴 후보 ' + (DATA.products || []).length + '종</span>' +
+        '<span class="tools-count">용품 ' + (DATA.products || []).length + '종</span>' +
       '</div>' +
       disclosureHTML(false) +
       '<div class="tools-grid">' + (DATA.products || []).map(productCardHTML).join('') + '</div>' +
-      disclosureHTML(true) +
+      (DATA.productsNote ? '<p class="tools-note">' + esc(DATA.productsNote) + '</p>' : '') +
     '</div>';
   }
 
@@ -1081,7 +1084,7 @@
       '<span class="r-affiliate-ico">' + icon(p.icon) + '</span>' +
       '<span class="r-affiliate-info">' +
         '<span class="r-affiliate-name">' + esc(p.name) + '</span>' +
-        '<span class="r-affiliate-sub">' + esc(p.tag) + ' · ' + (p.placeholder ? '제휴 링크 연결 예정' : esc(p.note || '')) + '</span>' +
+        '<span class="r-affiliate-sub">' + esc(p.tag) + (p.placeholder ? ' · 제휴 링크 연결 예정' : '') + '</span>' +
       '</span>' +
       '<span class="r-affiliate-cta">' + (p.placeholder ? '연결 예정' : '보러 가기') + '</span>' +
     '</a>';
@@ -1098,7 +1101,7 @@
         '<span class="chip">광고 · 제휴</span>' +
       '</div>' +
       '<div class="r-affiliate-list">' + items + '</div>' +
-      (d.enabled ? '<p class="r-affiliate-foot">대가성 고지: ' + esc(d.text) + '</p>' : '') +
+      (d.enabled ? '<p class="r-affiliate-foot">' + (DATA.productsNote ? esc(DATA.productsNote) + '<br>' : '') + '대가성 고지: ' + esc(d.text) + '</p>' : '') +
     '</aside>';
   }
 

@@ -930,6 +930,7 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
 }
 .tools-sub { margin-top: 6px; max-width: 46em; font-size: .84rem; line-height: 1.6; color: var(--ink-2); }
 .tools-count { font-size: .76rem; color: var(--ink-3); white-space: nowrap; }
+.tools-note { margin-top: 10px; font-size: .7rem; color: var(--ink-3); line-height: 1.45; }
 
 .disclosure {
   display: flex; gap: 10px; align-items: flex-start;
@@ -1011,6 +1012,7 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
 }
 .product-note { font-size: .66rem; color: var(--ink-3); line-height: 1.4; }
 .product .btn-outline { min-height: 32px; padding: 0 12px; font-size: .78rem; }
+.product-foot .btn-outline { margin-left: auto; }
 .chip {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 4px 9px; border-radius: 999px;
@@ -1977,7 +1979,8 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   .winter-picks + .tools-head { margin-top: 14px; padding-top: 12px; }
   .wp-disclosure, .disclosure { margin-top: 8px; padding: 8px 10px; font-size: .7rem; line-height: 1.5; }
   .wp-disclosure svg, .disclosure svg { width: 14px; height: 14px; }
-  .wp-note { margin-top: 6px; font-size: .66rem; }
+  .wp-note, .tools-note { margin-top: 6px; font-size: .66rem; }
+  .wp-count, .tools-count { display: none; }
 
   /* 도구 6종 카드: 사진(클릭→쿠팡) + 짧은 이름(2줄) + 작은 버튼 */
   .product { padding: 6px 6px 7px; border-radius: 10px; }
