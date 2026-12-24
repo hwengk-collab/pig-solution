@@ -272,39 +272,37 @@ strong { font-weight: 700; }
   .wing-cta { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 2px; white-space: nowrap; line-height: 1; }
   .wing-cta-arrow { display: inline-block; transition: transform .18s var(--ease); }
 
-  /* 좌측 윙 — 전국 돼지 자랑 (웜 크림 그라데이션 + 테라코타) */
+  /* 좌측 윙 — 전국 돼지 자랑 (플랫 크림 + 1px 실선 + 직각 2px, 신문 광고 스타일) */
   .wing-brag {
     justify-self: start;
-    border: 1px solid #E8B89A;
-    background:
-      radial-gradient(120% 140% at 0% 0%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 55%),
-      linear-gradient(135deg, #FFF8F3 0%, #FDEEE3 100%);
-    box-shadow: 0 1px 2px rgba(124,45,18,.06), 0 8px 18px -10px rgba(194,85,45,.35);
+    border: 1px solid #D8C2B2;
+    border-radius: 2px;
+    background: #FCF7F2;
+    box-shadow: none;
   }
   .wing-brag .wing-thumb {
-    width: 56px; height: 56px; border-radius: 6px;
-    box-shadow: 0 0 0 1px rgba(124,45,18,.10), 0 3px 8px -2px rgba(124,45,18,.28);
+    width: 56px; height: 56px;
+    border: 1px solid #D8C2B2;
+    border-radius: 2px;
+    box-shadow: none;
   }
-  .wing-brag .wing-thumb img { object-position: 55% 55%; }
+  .wing-brag .wing-thumb img { object-position: 55% 55%; border-radius: 2px; }
   .wing-brag .wing-label { color: #B45309; }
   .wing-brag .wing-title { color: #7C2D12; }
   .wing-brag .wing-cta {
-    padding: 7px 10px; border-radius: 999px;
-    background: #C2552D; color: #FFFFFF;
-    font-size: 12px; font-weight: 700; letter-spacing: -.01em;
-    box-shadow: 0 2px 5px -1px rgba(124,45,18,.35);
-    transition: background .18s var(--ease);
+    padding: 5px 7px;
+    border: 1px solid #C2552D;
+    border-radius: 2px;
+    background: transparent; color: #C2552D;
+    font-size: 11px; font-weight: 700; letter-spacing: -.01em;
+    box-shadow: none;
+    transition: color .15s var(--ease), border-color .15s var(--ease);
   }
-  .wing-brag:hover {
-    border-color: #C2552D;
-    background:
-      radial-gradient(120% 140% at 0% 0%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 55%),
-      linear-gradient(135deg, #FFF4EB 0%, #FCE4D4 100%);
-    box-shadow: 0 1px 2px rgba(124,45,18,.08), 0 10px 22px -10px rgba(194,85,45,.5);
+  .wing-brag:hover { border-color: #C2552D; box-shadow: none; }
+  .wing-brag:hover .wing-title {
+    text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
   }
-  .wing-brag:hover .wing-thumb img { transform: scale(1.04); }
-  .wing-brag:hover .wing-cta { background: #A9451F; }
-  .wing-brag:hover .wing-cta-arrow { transform: translateX(2px); }
+  .wing-brag:hover .wing-cta { border-color: #A9451F; color: #A9451F; }
 
   /* 우측 윙 — 월간 리포트 (딥 네이비 그라데이션 + 스카이) */
   .wing-monthly {
