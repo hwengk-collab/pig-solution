@@ -106,11 +106,28 @@
     </div>
   </div>
 
-  <!-- 제호: 풀배너 v3(가로형 로고)를 여백 없이 꽉 채우고, 검색은 배너 아래 줄에 둔다 -->
+  <!-- 제호: PC(1024px 이상)는 [전국 돼지 자랑] 돈가랩 v12 로고 [월간 리포트] 3열 윙 배너, 검색은 아래 슬림 줄.
+       모바일(1023px 이하)은 윙을 숨기고 기존처럼 슬림 로고 → 검색 → 카테고리 바 3탭을 유지한다. -->
   <header class="masthead">
-    <a class="brand mast-banner" href="#top" aria-label="돈가랩 홈">
-      <img class="brand-logo" src="images/banner-dongalab-v12.png" alt="돈가랩 DongaLab" width="1198" height="334" decoding="async" fetchpriority="high">
-    </a>
+    <div class="wrap mast-wings">
+      <a class="wing wing-brag" href="brag.html">
+        <span class="wing-copy">
+          <span class="wing-label">현장 커뮤니티</span>
+          <span class="wing-title">전국 돼지 자랑</span>
+        </span>
+        <span class="wing-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="brand mast-banner" href="#top" aria-label="돈가랩 홈">
+        <img class="brand-logo" src="images/banner-dongalab-v12.png" alt="돈가랩 DongaLab" width="1198" height="334" decoding="async" fetchpriority="high">
+      </a>
+      <a class="wing wing-monthly" href="monthly.html">
+        <span class="wing-copy">
+          <span class="wing-label">12월호 · 무료 다운로드</span>
+          <span class="wing-title">월간 리포트 PDF·PPT</span>
+        </span>
+        <span class="wing-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
 
     <div class="wrap masthead-inner">
       <div class="mast-tools">
@@ -135,7 +152,13 @@
       <div class="cat-list" id="cat-list"></div>
       <a class="cat-btn cat-btn-brag" href="brag.html">전국 돼지 자랑</a>
       <a class="cat-btn cat-btn-monthly" href="monthly.html">월간 리포트</a>
-      <a class="cat-btn cat-btn-auc" id="cat-auc-btn" href="#auctions" hidden>시설·자산 동향</a>
+      <a class="cat-btn cat-btn-auc" id="cat-auc-btn" href="#auctions" hidden>
+        <span class="auc-tab-copy">
+          <span class="auc-tab-kicker">전국 지도 · 법원 경매 공고</span>
+          <span class="auc-tab-title">시설·자산 동향</span>
+        </span>
+        <span class="auc-tab-arrow" aria-hidden="true">→</span>
+      </a>
       <span class="catnav-note" id="catnav-note">제15호 · 2026.12.14 — 12.27</span>
     </div>
   </nav>

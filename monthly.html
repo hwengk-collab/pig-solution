@@ -175,6 +175,31 @@
     </div>
   </header>
 
+  <!-- 섹션 내비 — 홈(index.html)과 같은 순서·스타일·높이 (모바일 3탭 + 가로 스크롤 카테고리, 2026-12-24) -->
+  <nav class="catnav" id="catnav" aria-label="섹션">
+    <div class="wrap catnav-inner">
+      <div class="cat-list" id="cat-list">
+        <a class="cat-btn" data-cat="all" href="index.html">전체</a>
+        <a class="cat-btn" data-cat="market" href="index.html#feed?cat=market">시황·돈가</a>
+        <a class="cat-btn" data-cat="imports" href="index.html#feed?cat=imports">수입·재고</a>
+        <a class="cat-btn" data-cat="processing" href="index.html#feed?cat=processing">육가공·유통</a>
+        <a class="cat-btn" data-cat="disease" href="index.html#feed?cat=disease">질병·방역</a>
+        <a class="cat-btn" data-cat="field" href="index.html#feed?cat=field">현장 가이드</a>
+        <a class="cat-btn" data-cat="global" href="index.html#feed?cat=global">해외 소식</a>
+      </div>
+      <a class="cat-btn cat-btn-brag" href="brag.html">전국 돼지 자랑</a>
+      <a class="cat-btn cat-btn-monthly is-active" href="monthly.html" aria-current="page">월간 리포트</a>
+      <a class="cat-btn cat-btn-auc" id="cat-auc-btn" href="index.html#auctions">
+        <span class="auc-tab-copy">
+          <span class="auc-tab-kicker">전국 지도 · 법원 경매 공고</span>
+          <span class="auc-tab-title">시설·자산 동향</span>
+        </span>
+        <span class="auc-tab-arrow" aria-hidden="true">→</span>
+      </a>
+      <span class="catnav-note" id="catnav-note">제15호 · 2026.12.14 — 12.27</span>
+    </div>
+  </nav>
+
   <main id="main" class="page-main">
     <div class="wrap">
       <article class="page-doc monthly-doc">

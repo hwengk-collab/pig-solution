@@ -210,12 +210,12 @@
       return '<a class="cat-btn' + (active ? ' is-active' : '') + '" data-cat="' + esc(c.id) + '" href="' + href + '"' +
         (active ? ' aria-current="true"' : '') + '>' + esc(c.label) + '</a>';
     }).join('');
-    /* 시설·자산 동향 코너 탭 (해시 #auctions 뷰) — 모바일에서도 스크롤 없이 보이도록 cat-list 밖 우측 고정 */
+    /* 시설·자산 동향 코너 탭 (해시 #auctions 뷰) — 모바일은 기존 컴팩트 텍스트, PC(1024px+)는 넓은 2줄 메인 코너 버튼 */
     var aucBtn = $('#cat-auc-btn');
     if (aucBtn) {
       if (meta.title) {
         aucBtn.hidden = false;
-        aucBtn.textContent = meta.title;
+        aucBtn.innerHTML = '<span class="auc-tab-copy"><span class="auc-tab-kicker">' + esc(meta.tabLabel || '전국 지도 · 법원 경매 공고') + '</span><span class="auc-tab-title">' + esc(meta.title) + '</span></span><span class="auc-tab-arrow" aria-hidden="true">→</span>';
         aucBtn.classList.toggle('is-active', aucOn);
         if (aucOn) { aucBtn.setAttribute('aria-current', 'true'); } else { aucBtn.removeAttribute('aria-current'); }
       } else {
@@ -362,22 +362,32 @@
 
     var w = Math.max(240, Math.round(width));
     var tier = w >= 760 ? 'lg' : (w >= 460 ? 'md' : 'sm');
-    var padL = tier === 'lg' ? 48 : (tier === 'md' ? 40 : 34);
-    var padR = tier === 'lg' ? 16 : (tier === 'md' ? 12 : 10);
-    var padT = tier === 'lg' ? 48 : (tier === 'md' ? 44 : 38);
-    var padB = tier === 'lg' ? 46 : (tier === 'md' ? 42 : 40);
-    var H = tier === 'lg' ? 312 : (tier === 'md' ? 288 : 258);
+    /* 2026-12-24: 세로 여백을 30~35% 줄여 슬림하게(H 258→162 · 288→188 · 312→210).
+       대신 1~12월 모든 점에 중간값 라벨을 올리고 연평균 기준선을 넣어 정보 밀도를 높였다. */
+    var padL = tier === 'lg' ? 46 : (tier === 'md' ? 38 : 32);
+    var padR = tier === 'lg' ? 14 : (tier === 'md' ? 12 : 8);
+    var padT = tier === 'lg' ? 30 : (tier === 'md' ? 28 : 26);
+    var padB = tier === 'lg' ? 26 : (tier === 'md' ? 24 : 22);
+    var H = tier === 'lg' ? 210 : (tier === 'md' ? 188 : 162);
     var plotW = w - padL - padR;
     var plotH = H - padT - padB;
     var slot = plotW / n;
-    var fsAxis = tier === 'lg' ? 10 : (tier === 'md' ? 9.5 : 8.6);
-    var fsX = tier === 'lg' ? 10.5 : (tier === 'md' ? 10 : 8.8);
-    var fsVal = tier === 'lg' ? 10.6 : (tier === 'md' ? 9.6 : 9);
-    var fsFlag = tier === 'lg' ? 9.8 : (tier === 'md' ? 9.2 : 8.6);
-    var dotR = tier === 'lg' ? 3.6 : (tier === 'md' ? 3.2 : 2.8);
-    var dotAcc = tier === 'lg' ? 5.4 : (tier === 'md' ? 4.8 : 4.4);
-    /* 넓으면 모든 달의 전망 범위, 중간 폭이면 중간값, 좁으면 저점·고점만 라벨로 표시 */
-    var mode = slot >= 74 ? 'range' : (slot >= 31 ? 'mid' : 'accent');
+    var fsAxis = tier === 'lg' ? 10 : (tier === 'md' ? 9.2 : 8.2);
+    var fsX = tier === 'lg' ? 10.5 : (tier === 'md' ? 9.8 : 8.6);
+    var fsVal = tier === 'lg' ? 10.4 : (tier === 'md' ? 9.4 : 8.5);
+    var fsFlag = tier === 'lg' ? 9.6 : (tier === 'md' ? 9 : 8.1);
+    var fsAvg = tier === 'lg' ? 9.8 : (tier === 'md' ? 9 : 8.2);
+    var dotR = tier === 'lg' ? 3.4 : (tier === 'md' ? 3 : 2.6);
+    var dotAcc = tier === 'lg' ? 5.2 : (tier === 'md' ? 4.6 : 4.2);
+    var compact = tier === 'sm';   /* 좁은 화면: 5,300 → 5.3 (천원 단위 축약) */
+
+    function kNum(v) {
+      var s = (v / 1000).toFixed(2);
+      if (s.charAt(s.length - 1) === '0') { s = s.slice(0, -1); }
+      return s;
+    }
+    function midText(v) { return compact ? kNum(v) : num(v); }
+    function rangeText(a, b) { return compact ? (kNum(a) + '~' + kNum(b)) : (num(a) + '~' + num(b)); }
 
     var lo = (c.min != null) ? c.min : 4500;
     var hi = (c.max != null) ? c.max : 7100;
@@ -399,7 +409,11 @@
       g.push('<text class="fc-axis" x="' + (padL - 6) + '" y="' + (y + fsAxis * 0.34).toFixed(1) + '" font-size="' + fsAxis + '" text-anchor="end">' + num(tv) + '</text>');
     });
     g.push('<line class="fc-base" x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (w - padR) + '" y2="' + (padT + plotH) + '"/>');
-    g.push('<text class="fc-unit" x="' + (padL - 6) + '" y="' + (padT - 14) + '" font-size="' + fsAxis + '" text-anchor="end">원/kg</text>');
+    if (compact) {
+      g.push('<text class="fc-unit" x="2" y="' + (padT - 15) + '" font-size="' + fsAxis + '" text-anchor="start">원/kg · 점 옆 숫자 = 천원</text>');
+    } else {
+      g.push('<text class="fc-unit" x="' + (padL - 6) + '" y="' + (padT - 14) + '" font-size="' + fsAxis + '" text-anchor="end">원/kg</text>');
+    }
 
     /* 하한~상한 음영 밴드 */
     var bandPts = [];
@@ -407,14 +421,18 @@
     for (k = n - 1; k >= 0; k--) { bandPts.push(xs[k].toFixed(1) + ',' + highs[k].toFixed(1)); }
     g.push('<path class="fc-band" d="M' + bandPts.join(' L') + ' Z"/>');
 
+    /* 2027 연평균 기준선 (5,750~5,950 중간 5,850) */
+    var avg = (c.avg != null) ? c.avg : 5850;
+    var yAvg = yOf(avg);
+    g.push('<line class="fc-avg" x1="' + padL + '" y1="' + yAvg.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + yAvg.toFixed(1) + '"/>');
+
     /* 중간값 꺾은선 */
     var lineD = 'M' + xs.map(function (x, i) { return x.toFixed(1) + ',' + mids[i].toFixed(1); }).join(' L');
     g.push('<path class="fc-line" d="' + lineD + '"/>');
 
     /* 점 · 값 라벨 · X축 월
-       라벨은 꺾은선·점·다른 라벨과 겹치지 않는 자리(위 → 아래 → 우상 → 좌상 → 우하 → 좌하)를
-       골라 배치한다 — 내려가는 구간의 점 위에 올리면 선이 글자를 가로지르기 때문. */
-    var xBase = padT + plotH + (tier === 'sm' ? 14 : 17);
+       라벨은 꺾은선·점·연평균선·다른 라벨과 겹치지 않는 자리(위 → 아래 → 우상 → 좌상 → 우하 → 좌하)를 골라 배치한다. */
+    var xBase = padT + plotH + (tier === 'sm' ? 12 : (tier === 'md' ? 14 : 15));
     var xTop = xBase - fsX * 0.85;
     var linePts = [];
     for (k = 0; k < n; k++) { linePts.push({ x: xs[k], y: mids[k] }); }
@@ -423,6 +441,13 @@
       return { x: xs[i], y: mids[i], r: accent ? dotAcc : dotR };
     });
     var placed = [];
+
+    /* 연평균 라벨(기준선 왼쪽 위 · y축 눈금과 떨어뜨려) — 다른 값 라벨이 겹치지 않게 먼저 자리를 잡는다 */
+    var avgText = c.avgLabel || ('연평균 ' + num(avg));
+    var avgW = estTextWidth(avgText, fsAvg);
+    var avgLabelX = padL + 22;
+    var avgLabelY = yAvg - 4.5;
+    placed.push({ L: avgLabelX - 1, T: avgLabelY - fsAvg * 0.82, R: avgLabelX + avgW + 2, B: avgLabelY + fsAvg * 0.22 });
 
     function segRectHit(x1, y1, x2, y2, L, T, R, B) {
       if ((x1 >= L && x1 <= R && y1 >= T && y1 <= B) || (x2 >= L && x2 <= R && y2 >= T && y2 <= B)) { return true; }
@@ -442,6 +467,7 @@
 
     function boxFree(L, T, R, B) {
       if (L < padL - 4 || R > w - 3 || T < 2 || B > xTop - 3) { return false; }
+      if (T - 0.5 < yAvg && B + 0.5 > yAvg) { return false; }
       var s, j;
       for (s = 0; s < linePts.length - 1; s++) {
         if (segRectHit(linePts[s].x, linePts[s].y, linePts[s + 1].x, linePts[s + 1].y, L - 1.5, T - 1.5, R + 1.5, B + 1.5)) { return false; }
@@ -459,38 +485,44 @@
     }
 
     var dotsOut = [], labelsOut = [];
+    labelsOut.push('<text class="fc-avg-label" x="' + avgLabelX + '" y="' + avgLabelY.toFixed(1) + '" font-size="' + fsAvg + '">' + esc(avgText) + '</text>');
     rows.forEach(function (r, i) {
       var x = xs[i], y = mids[i];
       var accent = r.tone === 'accent' || !!r.flag;
       var mid = (r.low + r.high) / 2;
-      var range = num(r.low) + '~' + num(r.high);
-      var tip = r.m + ' 전망 ' + range + '원' + (r.flag ? ' (' + r.flag + ')' : '');
+      var range = rangeText(r.low, r.high);
+      var tip = r.m + ' 전망 ' + num(r.low) + '~' + num(r.high) + '원' + (r.flag ? ' (' + r.flag + ')' : '');
       dotsOut.push('<circle class="fc-dot' + (accent ? ' is-accent' : '') + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (accent ? dotAcc : dotR) + '"><title>' + esc(tip) + '</title></circle>');
 
       if (accent) {
-        var tw = Math.max(estTextWidth(range, fsVal) * 1.06, estTextWidth(r.flag || '', fsFlag));
-        var cx = Math.min(Math.max(x, tw / 2 + 4), w - tw / 2 - 4);
         var below = y > padT + plotH * 0.5;   /* 저점은 점 아래, 고점은 점 위 */
-        var rw2 = estTextWidth(range, fsVal) * 1.06;
-        var fw2 = estTextWidth(r.flag || '', fsFlag);
-        var rangeBase, flagBase, rL, rR, rT, rB, fT, fB;
-        if (below) {
-          rangeBase = y + dotAcc + 4 + fsVal;
-          flagBase = rangeBase + fsFlag + 2;
+        if (compact) {
+          /* 좁은 화면: '4.95~5.15 저점' 한 줄 (천원 축약) */
+          var one = range + (r.flag ? ' ' + r.flag : '');
+          var ow = estTextWidth(one, fsVal) * 1.04;
+          var ocx = Math.min(Math.max(x, ow / 2 + 3), w - ow / 2 - 3);
+          var oby = below ? (y + dotAcc + 4 + fsVal) : (y - dotAcc - 5);
+          placed.push({ L: ocx - ow / 2, T: oby - fsVal * 0.82, R: ocx + ow / 2, B: oby + fsVal * 0.22 });
+          labelsOut.push('<text class="fc-label is-accent" x="' + ocx.toFixed(1) + '" y="' + oby.toFixed(1) + '" font-size="' + fsVal + '" text-anchor="middle">' + esc(one) + '</text>');
         } else {
-          rangeBase = y - dotAcc - 5;
-          flagBase = rangeBase - fsFlag - 2;
+          var rw = estTextWidth(range, fsVal) * 1.06;
+          var fw = estTextWidth(r.flag || '', fsFlag);
+          var cx = Math.min(Math.max(x, Math.max(rw, fw) / 2 + 4), w - Math.max(rw, fw) / 2 - 4);
+          var rangeBase, flagBase;
+          if (below) { rangeBase = y + dotAcc + 4 + fsVal; flagBase = rangeBase + fsFlag + 2; }
+          else { rangeBase = y - dotAcc - 5; flagBase = rangeBase - fsFlag - 2; }
+          var rL = cx - rw / 2, rR = cx + rw / 2, rT = rangeBase - fsVal * 0.82, rB = rangeBase + fsVal * 0.22;
+          var fT = flagBase - fsFlag * 0.82, fB = flagBase + fsFlag * 0.22;
+          if (below) { placed.push({ L: Math.min(rL, cx - fw / 2), R: Math.max(rR, cx + fw / 2), T: rT, B: fB }); }
+          else { placed.push({ L: Math.min(rL, cx - fw / 2), R: Math.max(rR, cx + fw / 2), T: fT, B: rB }); }
+          labelsOut.push('<text class="fc-label is-accent" x="' + cx.toFixed(1) + '" y="' + rangeBase.toFixed(1) + '" font-size="' + fsVal + '" text-anchor="middle">' + esc(range) + '</text>');
+          if (r.flag) {
+            labelsOut.push('<text class="fc-flag" x="' + cx.toFixed(1) + '" y="' + flagBase.toFixed(1) + '" font-size="' + fsFlag + '" text-anchor="middle">' + esc(r.flag) + '</text>');
+          }
         }
-        rL = cx - rw2 / 2; rR = cx + rw2 / 2; rT = rangeBase - fsVal * 0.82; rB = rangeBase + fsVal * 0.22;
-        fT = flagBase - fsFlag * 0.82; fB = flagBase + fsFlag * 0.22;
-        if (below) { placed.push({ L: Math.min(rL, cx - fw2 / 2), R: Math.max(rR, cx + fw2 / 2), T: rT, B: fB }); }
-        else { placed.push({ L: Math.min(rL, cx - fw2 / 2), R: Math.max(rR, cx + fw2 / 2), T: fT, B: rB }); }
-        labelsOut.push('<text class="fc-label is-accent" x="' + cx.toFixed(1) + '" y="' + rangeBase.toFixed(1) + '" font-size="' + fsVal + '" text-anchor="middle">' + esc(range) + '</text>');
-        if (r.flag) {
-          labelsOut.push('<text class="fc-flag" x="' + cx.toFixed(1) + '" y="' + flagBase.toFixed(1) + '" font-size="' + fsFlag + '" text-anchor="middle">' + esc(r.flag) + '</text>');
-        }
-      } else if (mode !== 'accent') {
-        var txt = mode === 'range' ? range : num(mid);
+      } else {
+        /* 1~12월 모든 점에 중간값 라벨 */
+        var txt = midText(mid);
         var lw = estTextWidth(txt, fsVal);
         var cands = [
           { cx: x, by: y - dotR - 5 },                          /* 위 */
@@ -521,7 +553,7 @@
 
     var aria = c.title + '. ' + rows.map(function (r) {
       return r.m + ' ' + num(r.low) + '~' + num(r.high) + '원' + (r.flag ? ' ' + r.flag : '');
-    }).join(', ') + '. ' + (c.highlightNote || '');
+    }).join(', ') + '. ' + (c.highlightNote || '') + ' 연평균 ' + num(avg) + '원 기준선.';
     return '<svg class="fc-svg" viewBox="0 0 ' + w + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="' + esc(aria) + '" focusable="false">' + g.join('') + dotsOut.join('') + labelsOut.join('') + '</svg>';
   }
 
@@ -556,6 +588,10 @@
 
   function chartHTML() {
     var c = DATA.kreiForecast;
+    /* 2026-12-24: 숫자 중간에서 줄이 바뀌지 않게 호흡(·) 단위로 nowrap 묶음 */
+    var noteParts = String(c.highlightNote || '').split(' · ').filter(Boolean).map(function (p) {
+      return '<span class="nw">' + esc(p) + '</span>';
+    }).join(' · ');
     return '<figure class="chart-card" aria-labelledby="chart-title">' +
       '<div class="chart-head"><div>' +
         '<figcaption class="chart-title" id="chart-title">' + esc(c.title) + '</figcaption>' +
@@ -565,9 +601,14 @@
         '<span class="legend-item"><span class="legend-swatch is-line"></span>월별 중간값</span>' +
         '<span class="legend-item"><span class="legend-swatch is-band"></span>하한~상한 전망 범위</span>' +
         '<span class="legend-item"><span class="legend-swatch is-dot"></span>저점·고점</span>' +
+        '<span class="legend-item"><span class="legend-swatch is-avg"></span>연평균 ' + esc(num(c.avg != null ? c.avg : 5850)) + ' 기준선</span>' +
       '</div>' +
       '<div class="fc-wrap" id="krei-chart" data-fc-chart></div>' +
-      '<p class="chart-foot">자료: <a href="' + esc(c.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(c.sourceName) + '</a><br>' + esc(c.highlightNote) + '</p>' +
+      '<p class="chart-foot">' +
+        '<span class="cf-line"><span class="nw">자료: <a href="' + esc(c.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(c.sourceName) + '</a></span></span>' +
+        '<span class="cf-line cf-note">' + noteParts + '</span>' +
+        (c.slaughterNote ? '<span class="cf-line cf-slaughter">' + esc(c.slaughterNote) + '</span>' : '') +
+      '</p>' +
     '</figure>';
   }
 
