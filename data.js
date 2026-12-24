@@ -3209,7 +3209,7 @@ window.PIG_SOLUTION = {
         emoji: '🎧',
         badge: '겨울 현장 필수',
         name: '밴드형 기모 귀마개',
-        short: '모자·안전모에 걸리지 않는 밴드형',
+        short: '모자·안전모에 걸리지 않는 귀마개',
         summary: '모자·안전모에 걸리지 않는 밴드형 귀마개.',
         image: 'images/pick-earmuffs.jpg',
         alt: '밴드형 기모 귀마개(검정색) 제품 사진',
