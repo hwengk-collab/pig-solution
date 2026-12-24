@@ -860,6 +860,11 @@
         cards.splice(Math.min(4, cards.length), 0, adHTML('feed', 'ad-feed'));
       }
       feed.innerHTML = cards.join('');
+      /* 2열 피드에서 기사 수가 홅수이면 마지막 기사 1건을 2열 전체로 펼쳐 오른쪽 빈칸을 막는다 */
+      var feedCards = feed.querySelectorAll('.card');
+      if (feedCards.length && feedCards.length % 2 === 1) {
+        feedCards[feedCards.length - 1].classList.add('is-last-odd');
+      }
     }
 
     /* 개수 표시 */
@@ -996,14 +1001,17 @@
     '</article>';
   }
 
-  function winterPicksHTML() {
+  function winterPicksHTML(idSuffix, extraClass) {
     var w = DATA.affiliatePicks;
     if (!w || w.enabled === false || !(w.items || []).length) { return ''; }
-    return '<div class="winter-picks" id="winter-picks" role="region" aria-labelledby="wp-title">' +
+    var sfx = idSuffix || '';
+    var cls = 'winter-picks' + (extraClass ? ' ' + extraClass : '');
+    var idAttr = sfx ? '' : ' id="winter-picks"';
+    return '<div class="' + cls + '"' + idAttr + ' role="region" aria-labelledby="wp-title' + sfx + '">' +
       '<div class="wp-head">' +
         '<div>' +
           '<p class="eyebrow">' + esc(w.eyebrow || '겨울 현장') + '</p>' +
-          '<h2 class="wp-title" id="wp-title">' + esc(w.title || '겨울 현장 방한 추천템') + '</h2>' +
+          '<h2 class="wp-title" id="wp-title' + sfx + '">' + esc(w.title || '겨울 현장 방한 추천템') + '</h2>' +
           (w.subtitle ? '<p class="wp-sub">' + esc(w.subtitle) + '</p>' : '') +
         '</div>' +
         '<span class="wp-count">방한용품 ' + w.items.length + '종</span>' +
@@ -1016,11 +1024,18 @@
     '</div>';
   }
 
+  /* PC 메인 컬럼(뉴스 피드 아래) 컴팩트 방한 추천템 — 1024px+에서만 표시, 1023px 이하는 #tools 안 복사본 */
+  function renderContentWinter() {
+    var el = $('#content-winter');
+    if (!el) { return; }
+    el.innerHTML = winterPicksHTML('', 'winter-picks-compact');
+  }
+
   function renderTools() {
     var el = $('#tools');
     if (!el) { return; }
     el.innerHTML = '<div class="wrap">' +
-      winterPicksHTML() +
+      winterPicksHTML('-tools', 'winter-picks-fallback') +
       '<div class="tools-head">' +
         '<div>' +
           '<p class="eyebrow">현장의 도구</p>' +
@@ -2277,6 +2292,7 @@
       if (stripHTML) { homeStrip.innerHTML = stripHTML; } else { homeStrip.parentNode.removeChild(homeStrip); }
     }
     renderFeed();
+    renderContentWinter();
     renderSidebar();
     renderTools();
     renderFooter();
