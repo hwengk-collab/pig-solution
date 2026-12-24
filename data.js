@@ -43,7 +43,7 @@ window.PIG_SOLUTION = {
     updatedLabel: '2026년 12월 24일 07:30 기준',
     // 공개 연락 이메일. 이 주소를 넣고 build.py 를 실행하면 문의·개인정보처리방침 페이지와
     // 푸터·기사 읽기 뷰에 자동 반영됩니다.
-    contactEmail: 'hwengk@gmail.com',
+    contactEmail: 'contact@dongalab.kr',
     // 정식 도메인 연결 후 'https://dongalab.kr' 처럼 입력하고 build.py 실행 →
     // sitemap.xml·robots.txt·모든 페이지의 canonical 이 자동으로 새 주소로 바뀝니다.
     // 비어 있으면 GitHub Pages 주소(https://hwengk-collab.github.io/pig-solution)를 사용합니다.
@@ -3318,7 +3318,7 @@ window.PIG_SOLUTION = {
     duplicateMessage: '이미 구독 신청이 완료된 이메일입니다. 평일 아침 07:30에 아침 시황 카드뉴스를 보내드립니다.',
     errorMessage: '이메일 주소를 확인해 주세요.',
     failureMessage: '일시적인 오류로 구독 신청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.',
-    note: '신청하신 이메일은 아침 시황 카드뉴스 발송에만 사용합니다. 수신을 원하지 않으시면 hwengk@gmail.com으로 \'구독해지\'라고 회신해 주세요.'
+    note: '신청하신 이메일은 아침 시황 카드뉴스 발송에만 사용합니다. 수신을 원하지 않으시면 contact@dongalab.kr으로 \'구독해지\'라고 회신해 주세요.'
   },
 
   /* ------------------------------------------------------------------------

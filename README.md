@@ -287,7 +287,7 @@ ads: {
 - **저장**: 구독자 명단은 Google 스프레드시트 `돈가랩_아침시황_구독자`(비공개)의 `A 이메일 · B 구독일시 · C 상태 · D 유입경로 · E 메모` 열에 기록됩니다.
 - **접수**: Google Apps Script 웹 앱(`doPost`, 원본 `docs/newsletter-apps-script.js`)이 이메일 형식을 검증하고 신규·중복 여부를 판별해 `{ ok, duplicate, message, error }` JSON으로 응답합니다.
 - **연결**: `data.js → site.newsletterEndpoint` 의 배포 URL(`https://script.google.com/macros/s/…/exec`)로 `app.js` 의 `#nl-form` 이 `{ email, source }` 를 POST하고, 응답에 따라 `data.js → newsletter.*Message` 의 신규·중복·오류·전송 중 안내를 표시합니다.
-- **수신거부**: `hwengk@gmail.com` 으로 '구독해지' 회신을 받으면 시트에서 삭제합니다. (`privacy.html` 02.다·04 안내와 같은 내용)
+- **수신거부**: `contact@dongalab.kr` 으로 '구독해지' 회신을 받으면 시트에서 삭제합니다. (`privacy.html` 02.다·04 안내와 같은 내용)
 - 스크립트를 수정한 뒤에는 Apps Script에서 **배포 → 배포 관리 → 새 버전으로 수정** 해야 같은 URL에 반영됩니다.
 
 ### 4-4. 정식 도메인 · GA4 · 공개 이메일 (build.py 자동 반영)

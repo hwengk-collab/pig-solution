@@ -31,7 +31,7 @@
   var JPEG_QUALITY = 0.82;                  // 압축 품질
   var FETCH_LIMIT = 500;
   var DEFAULT_NICK = '익명 농가';
-  var CONTACT_EMAIL = 'hwengk@gmail.com';
+  var CONTACT_EMAIL = 'contact@dongalab.kr';
   var LS_VOTER = 'dongalab_brag_voter_v1';
   var LS_LIKED = 'dongalab_brag_liked_v1';
   var KST_MS = 9 * 3600 * 1000;
