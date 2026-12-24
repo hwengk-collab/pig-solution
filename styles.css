@@ -820,6 +820,7 @@ a.breaking-main:focus-visible { outline-offset: -3px; }
   display: grid; grid-template-columns: 46px minmax(0, 1fr) 16px; gap: 8px; align-items: center;
   padding: 8px 4px 8px 14px;
   color: inherit; text-decoration: none;
+  font-weight: 700;
 }
 .tl-row { grid-template-columns: 46px minmax(0, 1fr); }
 .tl-link { border-radius: 0 var(--r-sm) var(--r-sm) 0; transition: background .15s; }
@@ -832,7 +833,7 @@ a.breaking-main:focus-visible { outline-offset: -3px; }
 .timeline-date { font-size: .72rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; padding-top: 1px; }
 .timeline-item[data-cat] .timeline-date { color: var(--cat); }
 .timeline-item.is-now .timeline-date { color: var(--accent-deep); }
-.timeline-text { font-size: .82rem; line-height: 1.55; color: var(--ink); }
+.timeline-text { font-size: .82rem; font-weight: 700; line-height: 1.55; color: var(--ink); }
 .tl-cat {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 2px 7px 2px 6px; margin-right: 5px;
@@ -840,7 +841,7 @@ a.breaking-main:focus-visible { outline-offset: -3px; }
   vertical-align: 1.5px;
 }
 .tl-cat::before { width: 5px; height: 5px; }
-.timeline-text small { display: block; margin-top: 2px; font-size: .7rem; color: var(--ink-3); line-height: 1.45; }
+.timeline-text small { display: block; margin-top: 2px; font-size: .7rem; font-weight: 500; color: var(--ink-3); line-height: 1.45; }
 
 .newsletter {
   background: var(--brand);
