@@ -3235,6 +3235,8 @@ window.PIG_SOLUTION = {
   ads: {
     enabled: false,        // 애드센스 코드(sidebar.html·feed.html)를 넣고 true로 바꾸면 아래 자리가 애드센스로 교체됩니다.
     mode: 'coupang',       // 'coupang' = 애드센스 승인 전까지 쿠팡 파트너스 추천 배너 노출 / '' 또는 'off' = 기존 AD 자리 표시
+    adsenseClientId: 'ca-pub-2425338954857940', // 2026-12-24 게시자 ID — 사이트 확인 스크립트·ads.txt 반영, 승인 후 enabled/mode 전환 예정
+    adsenseStatus: 'review_pending', // 심사 전: 기존 쿠팡 파트너스 배너 유지
     coupangDisclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     sidebar: {
       size: '300 × 250',
