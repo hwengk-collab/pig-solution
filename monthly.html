@@ -48,69 +48,67 @@
     /* --- 호수 헤더 --- */
     .monthly-head { padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
     .monthly-issue-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 13.5px; font-weight: 700; color: var(--ink-3); letter-spacing: -0.01em; }
-    .monthly-issue-badge { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; background: #1E3A5F; color: #FFFFFF; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
-    .monthly-title { margin-top: 10px; font-family: var(--font-serif); font-size: clamp(27px, 5.6vw, 42px); font-weight: 800; line-height: 1.22; letter-spacing: -0.04em; color: var(--ink); text-wrap: balance; }
+    .monthly-issue-badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 3px; background: #1E3A5F; color: #FFFFFF; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .monthly-title { margin-top: 10px; font-family: var(--font-serif); font-size: clamp(27px, 5.6vw, 42px); font-weight: 600; line-height: 1.26; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
     .monthly-title span { color: #1E3A5F; }
-    .monthly-lead { margin-top: 14px; padding-left: 14px; border-left: 4px solid #1E3A5F; font-size: clamp(15px, 3.7vw, 17px); line-height: 1.7; font-weight: 600; letter-spacing: -0.02em; color: var(--ink-2); word-break: keep-all; }
+    .monthly-lead { margin-top: 14px; padding-left: 14px; border-left: 3px solid #1E3A5F; font-size: clamp(15px, 3.7vw, 17px); line-height: 1.7; font-weight: 500; letter-spacing: -0.02em; color: var(--ink-2); word-break: keep-all; }
     .monthly-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 14px; font-size: 13px; color: var(--ink-3); }
-    .monthly-meta strong { color: var(--ink-2); font-weight: 800; margin-right: 3px; }
+    .monthly-meta strong { color: var(--ink-2); font-weight: 600; margin-right: 3px; }
 
     /* --- 섹션 제목 --- */
-    .monthly-sec-title { display: flex; align-items: center; gap: 8px; font-family: var(--font-serif); font-size: 20px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); line-height: 1.3; }
-    .monthly-sec-title::before { content: ""; flex: none; width: 5px; height: 20px; border-radius: 3px; background: #1E3A5F; }
+    .monthly-sec-title { display: flex; align-items: center; gap: 8px; font-family: var(--font-serif); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); line-height: 1.3; }
+    .monthly-sec-title::before { content: ""; flex: none; width: 4px; height: 20px; border-radius: 0; background: #1E3A5F; }
     .monthly-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
     .monthly-gallery-note { font-size: 12.5px; color: var(--ink-3); }
 
     /* --- 3줄 요약 --- */
-    .monthly-summary { margin-top: 26px; padding: 16px 14px 6px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-sm); }
+    .monthly-summary { margin-top: 26px; padding: 16px 14px 6px; background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--ink); border-radius: var(--r-lg); }
     .monthly-sum-list { margin-top: 8px; }
     .monthly-sum-list li { display: flex; align-items: flex-start; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); }
     .monthly-sum-list li:first-child { border-top: 0; }
-    .monthly-sum-n { flex: none; display: inline-grid; place-items: center; width: 25px; height: 25px; margin-top: 2px; border-radius: 50%; background: #1E3A5F; color: #FFFFFF; font-size: 13px; font-weight: 800; line-height: 1; }
-    .monthly-sum-list p { font-size: 16px; line-height: 1.65; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); word-break: keep-all; }
-    .monthly-sum-list strong { font-weight: 800; color: #152A44; }
+    .monthly-sum-n { flex: none; width: 22px; text-align: left; background: none; color: #1E3A5F; font-family: var(--font-serif); font-size: 19px; font-weight: 600; line-height: 1.5; }
+    .monthly-sum-list p { font-size: 16px; line-height: 1.65; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); word-break: keep-all; }
+    .monthly-sum-list strong { font-weight: 700; color: #152A44; }
 
     /* --- 다운로드 버튼 2개 --- */
     .monthly-download { margin-top: 28px; }
     .monthly-dl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
-    .monthly-dl { display: flex; align-items: center; gap: 12px; min-height: 74px; padding: 14px 15px; border-radius: 16px; color: #FFFFFF; box-shadow: var(--shadow-sm); transition: transform .15s, box-shadow .15s, background .15s; }
-    .monthly-dl:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
-    .monthly-dl:active { transform: none; }
+    .monthly-dl { display: flex; align-items: center; gap: 12px; min-height: 74px; padding: 14px 15px; border-radius: var(--r-lg); color: #FFFFFF; transition: background .15s; }
     .monthly-dl-pdf { background: #1E3A5F; }
     .monthly-dl-pdf:hover { background: #152A44; }
     .monthly-dl-pptx { background: var(--brand); }
     .monthly-dl-pptx:hover { background: var(--brand-deep); }
-    .monthly-dl-ico { flex: none; display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: rgba(255, 255, 255, .16); font-family: var(--font-sans); font-size: 13px; font-weight: 800; letter-spacing: 0.02em; }
+    .monthly-dl-ico { flex: none; display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 4px; background: rgba(255, 255, 255, .16); font-family: var(--font-sans); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
     .monthly-dl-copy { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-    .monthly-dl-copy strong { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+    .monthly-dl-copy strong { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
     .monthly-dl-copy small { font-size: 12.5px; font-weight: 500; color: rgba(255, 255, 255, .84); line-height: 1.4; }
-    .monthly-dl-go { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, .14); font-size: 18px; font-weight: 800; }
+    .monthly-dl-go { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 3px; background: rgba(255, 255, 255, .14); font-size: 18px; font-weight: 600; }
     .monthly-dl-note { margin-top: 10px; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); word-break: keep-all; }
 
     /* --- 5장 미리보기 갤러리 --- */
     .monthly-gallery { margin-top: 30px; }
     .monthly-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 12px; }
-    .monthly-slide { margin: 0; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm); }
+    .monthly-slide { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
     .monthly-slide-link { display: block; background: #F1F5F9; line-height: 0; overflow: hidden; }
     .monthly-slide-link img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .2s var(--ease); }
     .monthly-slide-link:hover img { transform: scale(1.015); }
-    .monthly-slide figcaption { display: flex; align-items: center; gap: 8px; padding: 10px 13px; font-size: 13.5px; font-weight: 700; letter-spacing: -0.015em; color: var(--ink-2); border-top: 1px solid var(--line); }
-    .monthly-slide figcaption b { flex: none; display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding: 0 6px; border-radius: 6px; background: #E8EEF6; color: #1E3A5F; font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .monthly-slide figcaption { display: flex; align-items: center; gap: 8px; padding: 10px 13px; font-size: 13.5px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink-2); border-top: 1px solid var(--line); }
+    .monthly-slide figcaption b { flex: none; display: inline-grid; place-items: center; min-width: 24px; height: 20px; padding: 0 5px; border-radius: 2px; background: #E8EEF6; color: #1E3A5F; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
     .monthly-note { margin-top: 20px; font-size: 12.5px; line-height: 1.65; color: var(--ink-3); word-break: keep-all; }
 
     /* --- 글로벌 5대 종돈·육종사 시리즈 로드맵 --- */
-    .monthly-series { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 7px; margin-top: 18px; padding: 12px 14px; border-radius: 14px; background: #E8EEF6; font-size: 13px; font-weight: 800; letter-spacing: -0.015em; color: #1E3A5F; }
+    .monthly-series { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 7px; margin-top: 18px; padding: 12px 14px; border-radius: var(--r-sm); background: #F1F5F9; font-size: 13px; font-weight: 600; letter-spacing: -0.015em; color: #1E3A5F; }
     .monthly-series b { flex: none; margin-right: 2px; }
-    .monthly-series span { padding: 3px 9px; border-radius: 999px; background: #FFFFFF; color: #334155; font-size: 12.5px; font-weight: 700; }
-    .monthly-series span.on { background: #1E3A5F; color: #FFFFFF; font-weight: 800; }
+    .monthly-series span { padding: 2px 7px; border-radius: 2px; background: #FFFFFF; color: #334155; font-size: 12.5px; font-weight: 500; }
+    .monthly-series span.on { background: #1E3A5F; color: #FFFFFF; font-weight: 600; }
 
     /* --- 이미지 확대 보기 (라이트박스) --- */
     .monthly-modal { position: fixed; inset: 0; z-index: 400; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, .92); }
     .monthly-modal[hidden] { display: none; }
-    .monthly-modal-img { display: block; max-width: min(1400px, 100%); max-height: calc(100vh - 120px); width: auto; height: auto; border-radius: 8px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); background: #FFFFFF; }
+    .monthly-modal-img { display: block; max-width: min(1400px, 100%); max-height: calc(100vh - 120px); width: auto; height: auto; border-radius: 4px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); background: #FFFFFF; }
     .monthly-modal-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: min(1400px, 100%); margin-top: 12px; color: #E2E8F0; font-size: 13.5px; font-weight: 600; }
-    .monthly-modal-close { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px; border-radius: 999px; background: rgba(255, 255, 255, .14); color: #FFFFFF; font-size: 14px; font-weight: 800; }
+    .monthly-modal-close { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px; border-radius: 3px; background: rgba(255, 255, 255, .14); color: #FFFFFF; font-size: 14px; font-weight: 600; }
     .monthly-modal-close:hover { background: rgba(255, 255, 255, .24); }
 
     /* --- 데스크톱 --- */
@@ -146,7 +144,7 @@
       </div>
       <nav class="topbar-links" aria-label="안내 링크">
         <a href="index.html">홈</a>
-        <a href="monthly.html" aria-current="page">📊 월간 리포트</a>
+        <a href="monthly.html" aria-current="page">월간 리포트</a>
         <a href="about.html">소개</a>
         <a href="contact.html">문의</a>
       </nav>
@@ -162,8 +160,8 @@
       <div class="mast-tools">
         <nav class="page-nav" aria-label="사이트 안내">
           <a href="index.html">최신 기사</a>
-          <a href="monthly.html" aria-current="page">📊 월간 리포트</a>
-          <a href="brag.html">🐷 전국 돼지 자랑</a>
+          <a href="monthly.html" aria-current="page">월간 리포트</a>
+          <a href="brag.html">전국 돼지 자랑</a>
           <a href="about.html">소개</a>
           <a href="privacy.html">개인정보처리방침</a>
           <a href="contact.html">문의</a>
@@ -300,7 +298,7 @@
     <img class="monthly-modal-img" id="monthly-modal-img" alt="">
     <div class="monthly-modal-bar">
       <span id="monthly-modal-cap"></span>
-      <button type="button" class="monthly-modal-close" id="monthly-modal-close">닫기 ✕</button>
+      <button type="button" class="monthly-modal-close" id="monthly-modal-close">닫기</button>
     </div>
   </div>
 
@@ -327,8 +325,8 @@
         <div class="footer-col">
           <p class="footer-title">안내</p>
           <ul>
-            <li><a href="monthly.html">📊 월간 시장 상황 리포트</a></li>
-            <li><a href="brag.html">🐷 전국 돼지 자랑</a></li>
+            <li><a href="monthly.html">월간 시장 상황 리포트</a></li>
+            <li><a href="brag.html">전국 돼지 자랑</a></li>
             <li><a href="about.html">소개</a></li>
             <li><a href="privacy.html">개인정보처리방침</a></li>
             <li><a href="contact.html">문의·제보</a></li>

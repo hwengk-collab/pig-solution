@@ -151,7 +151,7 @@ body.brag-page {
 .brag-page .sec-head {
   /* styles.css .sec-head 의 두꺼운 밑줄·아래 여백을 덮어쓰고 시안대로 되돌림 */
   display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
-  gap: 4px 14px; margin: 24px 0 14px; padding-bottom: 0; border-bottom: 0;
+  gap: 4px 14px; margin: 24px 0 14px; padding-top: 0; padding-bottom: 0; border-top: 0; border-bottom: 0;
 }
 .brag-page .sec-title {
   display: flex; align-items: center; gap: 9px; font-size: 22px; font-weight: 900;
