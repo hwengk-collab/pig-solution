@@ -815,8 +815,8 @@
     } else {
       var cards = list.map(function (a) { return cardHTML(a, a.id === featuredId); });
       if (cards.length >= 3) {
-        /* 히어로 다음 첫 카드가 2칸을 차지하므로, 그 뒤 짝을 맞춰 광고를 끼워 넣는다 */
-        cards.splice(featuredId ? 3 : 2, 0, adHTML('feed', 'ad-feed'));
+        /* 2026-12-24 컴팩트 리스트(PC 2열·모바일 1열): 첫 2줄(4건) 뒤에 피드 광고를 끼워 넣어 양쪽 열이 빈칸 없이 채워지게 한다 */
+        cards.splice(Math.min(4, cards.length), 0, adHTML('feed', 'ad-feed'));
       }
       feed.innerHTML = cards.join('');
     }

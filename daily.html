@@ -34,6 +34,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="canonical" href="https://dongalab.kr/daily.html">
   <meta property="og:url" content="https://dongalab.kr/daily.html">
@@ -47,6 +50,8 @@
   </script>
   <style>
     /* ===== daily.html 전용 : 모바일 고시인성 아침 시황 브리핑 (styles.css 미수정, 2026-12-24) ===== */
+    /* 2026-12-24 IBM Plex Sans KR 전면 적용 : 이 페이지 기본 폰트 스택 */
+    body { font-family: "IBM Plex Sans KR", var(--font-sans); }
     .daily-doc { padding-bottom: clamp(24px, 4vw, 40px); }
     .daily-head { padding-bottom: 4px; }
     .daily-title {
@@ -57,7 +62,7 @@
       text-wrap: balance;
     }
     .daily-title .daily-date { color: var(--brand); }
-    .daily-desc { margin-top: 10px; font-size: 16px; line-height: 1.6; font-weight: 500; color: var(--ink-2); word-break: keep-all; }
+    .daily-desc { margin-top: 10px; font-size: 16px; line-height: 1.65; font-weight: 500; color: var(--ink-2); word-break: keep-all; }
     .daily-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; }
     .daily-price {
       display: inline-flex; align-items: center; gap: 6px;
@@ -146,7 +151,7 @@
     .dd-fmd-tag::before { display: none; }
     .dd-fmd-title { margin-top: 10px; font-family: var(--font-serif); font-size: 19px; font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; color: #7F1D12; }
     .dd-fmd-list { margin-top: 8px; display: grid; gap: 5px; }
-    .dd-fmd-list li { position: relative; padding-left: 14px; font-size: 15px; font-weight: 500; line-height: 1.55; color: #3F1D17; letter-spacing: -0.015em; }
+    .dd-fmd-list li { position: relative; padding-left: 14px; font-size: 15px; font-weight: 500; line-height: 1.62; color: #3F1D17; letter-spacing: -0.015em; }
     .dd-fmd-list li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
     .dd-fmd-list strong { font-weight: 700; color: #7F1D12; }
 
@@ -266,7 +271,7 @@
   <!-- 제호 -->
   <header class="masthead">
     <a class="brand mast-banner" href="index.html" aria-label="돈가랩 홈">
-      <img class="brand-logo" src="images/banner-dongalab.png?v=11" alt="돈가랩 DongaLab" width="1382" height="459" decoding="async" fetchpriority="high">
+      <img class="brand-logo" src="images/banner-dongalab-v12.png" alt="돈가랩 DongaLab" width="1198" height="334" decoding="async" fetchpriority="high">
     </a>
     <div class="wrap masthead-inner">
       <div class="mast-tools">
