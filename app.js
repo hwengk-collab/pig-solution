@@ -820,10 +820,49 @@
     '</article>';
   }
 
+  /* 겨울 현장 방한 추천템 (쿠팡 파트너스) — data.js → affiliatePicks */
+  function pickCardHTML(p, ctaLabel) {
+    var cta = ctaLabel || '쿠팡에서 보기';
+    return '<article class="wp-card reveal">' +
+      '<div class="wp-card-top">' +
+        '<span class="wp-icon" aria-hidden="true">' + esc(p.emoji || '❄️') + '</span>' +
+        '<span class="wp-badge">' + esc(p.badge || '겨울 현장 필수') + '</span>' +
+      '</div>' +
+      '<h3 class="wp-name">' + esc(p.name) + '</h3>' +
+      '<p class="wp-sum">' + esc(p.summary) + '</p>' +
+      '<div class="wp-foot">' +
+        '<a class="wp-cta" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer sponsored" data-pick="' + esc(p.id || '') + '">' +
+          '<span>' + esc(cta) + '</span><span class="wp-arrow" aria-hidden="true">→</span>' +
+        '</a>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function winterPicksHTML() {
+    var w = DATA.affiliatePicks;
+    if (!w || w.enabled === false || !(w.items || []).length) { return ''; }
+    return '<div class="winter-picks" id="winter-picks" role="region" aria-labelledby="wp-title">' +
+      '<div class="wp-head">' +
+        '<div>' +
+          '<p class="eyebrow">' + esc(w.eyebrow || '겨울 현장') + '</p>' +
+          '<h2 class="wp-title" id="wp-title">' + esc(w.title || '겨울 현장 방한 추천템') + '</h2>' +
+          (w.subtitle ? '<p class="wp-sub">' + esc(w.subtitle) + '</p>' : '') +
+        '</div>' +
+        '<span class="wp-count">방한용품 ' + w.items.length + '종</span>' +
+      '</div>' +
+      '<div class="wp-disclosure" role="note">' + icon('info') +
+        '<div><strong>대가성 고지</strong> — ' + esc(w.disclosure || '') + '</div>' +
+      '</div>' +
+      '<div class="wp-grid">' + w.items.map(function (p) { return pickCardHTML(p, w.ctaLabel); }).join('') + '</div>' +
+      (w.note ? '<p class="wp-note">' + esc(w.note) + '</p>' : '') +
+    '</div>';
+  }
+
   function renderTools() {
     var el = $('#tools');
     if (!el) { return; }
     el.innerHTML = '<div class="wrap">' +
+      winterPicksHTML() +
       '<div class="tools-head">' +
         '<div>' +
           '<p class="eyebrow">현장의 도구</p>' +
