@@ -2309,7 +2309,7 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   .catnav-inner .cat-btn-auc .auc-tab-arrow { display: inline-block; flex: none; font-size: 1.05rem; font-weight: 600; line-height: 1; color: #A9D9C0; transition: transform .15s var(--ease); }
   .catnav-inner .cat-btn-auc:hover { background: #0F3B28; border-color: #0F3B28; }
   .catnav-inner .cat-btn-auc:hover .auc-tab-arrow { transform: translateX(3px); }
-  .catnav-inner .cat-btn-auc.is-active { background: var(--brand-deep); border-color: var(--brand-deep); }
+  .catnav-inner .cat-btn-auc.is-active { background: var(--brand-deep); border-color: var(--brand-deep); box-shadow: inset 0 -3px 0 #A9D9C0; }
 }
 /* 모바일(≤1023px): 현재 보고 있는 시설·자산 동향 탭이면 밝은 밑줄로 활성 표시 */
 @media (max-width: 1023px) {
