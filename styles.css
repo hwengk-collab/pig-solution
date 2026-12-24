@@ -270,7 +270,6 @@ strong { font-weight: 700; }
 
   /* 컴팩트 CTA */
   .wing-cta { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 2px; white-space: nowrap; line-height: 1; }
-  .wing-cta-arrow { display: inline-block; transition: transform .18s var(--ease); }
 
   /* 좌측 윙 — 전국 돼지 자랑 (플랫 크림 + 1px 실선 + 직각 2px, 신문 광고 스타일) */
   .wing-brag {
@@ -287,22 +286,16 @@ strong { font-weight: 700; }
     box-shadow: none;
   }
   .wing-brag .wing-thumb img { object-position: 55% 55%; border-radius: 2px; }
-  .wing-brag .wing-label { color: #B45309; }
-  .wing-brag .wing-title { color: #7C2D12; }
-  .wing-brag .wing-cta {
-    padding: 5px 7px;
-    border: 1px solid #C2552D;
-    border-radius: 2px;
-    background: transparent; color: #C2552D;
-    font-size: 11px; font-weight: 700; letter-spacing: -.01em;
-    box-shadow: none;
-    transition: color .15s var(--ease), border-color .15s var(--ease);
+  .wing-brag .wing-copy { gap: 2px; }
+  .wing-brag .wing-label { color: #B45309; line-height: 1.3; }
+  .wing-brag .wing-title {
+    color: #7C2D12;
+    font-size: 21px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15;
   }
   .wing-brag:hover { border-color: #C2552D; box-shadow: none; }
   .wing-brag:hover .wing-title {
     text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
   }
-  .wing-brag:hover .wing-cta { border-color: #A9451F; color: #A9451F; }
 
   /* 우측 윙 — 월간 리포트 (딥 네이비 그라데이션 + 스카이) */
   .wing-monthly {
