@@ -97,18 +97,31 @@
    → Kindel Media / Pexels · https://www.pexels.com/photo/drone-shot-of-stacks-of-cargo-containers-9716365/
 
 
-## 겨울 현장 방한 추천템 (affiliatePicks) 이미지 출처
+## 현장 추천 장비·용품 (products) · 겨울 현장 방한 추천템 (affiliatePicks) 제품 사진 출처
 
-메인 `겨울 현장 방한 추천템` 카드 3종의 상단 사진은 아래 Pexels 사진을 내려받아 16:10 비율(880×550px)로 크롭·리사이즈하고 JPEG로 최적화한 것입니다. 기사 이미지와 동일하게 **Pexels License**(무료 상업적 이용 가능)를 따르며, 외부 핫링크 없이 사이트의 `images/pick-*.jpg`로 직접 호스팅합니다.
+메인 `현장의 도구`(products 5종)와 `겨울 현장 방한 추천템`(affiliatePicks 3종) 카드 상단 사진 8장은 각 품목의 실물 제품 사진을 국내외 판매처의 상품 상세 이미지에서 내려받아, **880×550(16:10) 순백 배경**에 제품 전체가 잘리지 않도록 비율을 유지해 중앙 배치(`object-fit: contain`)하고 JPEG로 최적화한 것입니다. 외부 핫링크 없이 사이트의 `images/tool-*.jpg`·`images/pick-*.jpg`로 직접 호스팅합니다.
 
 - 수집일: 2026-12-24
-- 가공: 원본 비율에서 16:10 크롭 → 880×550 리사이즈 → JPEG(progressive, 품질 86) → 50~123KB
+- 가공: 흰 여백 자동 크롭 → 826×496 박스 안에 비율 유지 리사이즈 → 880×550 흰 배경 캔버스 중앙 배치 → JPEG(progressive, 품질 88) → 15~91KB
+- 저작물: 아래 각 제품 사진은 해당 판매처·제조사가 공개한 상품 상세 이미지입니다(상품 소개 목적). 판매처가 사진 사용을 제한하거나 실제 링크 상품과 다른 모델이면 교체해 주세요.
 
-| # | 품목 | 파일 | 사진 내용 | 촬영자 | 원본 페이지 | 라이선스 | 원본 해상도 |
-|---|------|------|-----------|--------|-------------|----------|-------------|
-| A1 | 밴드형 기모 귀마개 (`winter-earmuffs`) | `images/pick-earmuffs.jpg` | 눈 내리는 야외에서 밴드형 기모 귀마개를 낀 여성 | freestocks.org | https://www.pexels.com/photo/woman-blowing-snow-from-hand-293029/ | Pexels License | 5472×3648 |
-| A2 | 기모 넥워머 (`winter-neckwarmer`) | `images/pick-neckwarmer.jpg` | 턱까지 올린 검은색 넥워머와 비니를 착용한 남성 | Nicolò Pais | https://www.pexels.com/photo/man-in-a-winter-hat-and-gloves-15268638/ | Pexels License | 6000×4000 |
-| A3 | 핫팩 (`winter-hotpack`) | `images/pick-hotpack.jpg` | 겨울 외투 속 손에 쥔 휴대용 손난로 | Daniil Kondrashin | https://www.pexels.com/photo/woman-holding-warm-light-device-in-winter-41754911/ | Pexels License | 4000×6000 |
+### 현장 추천 장비·용품 (products)
 
-- 참고(A3): Pexels·Unsplash에 일회용 파우치형 핫팩 실사 사진이 없어, 손에 쥔 휴대용 손난로 사진으로 대체했습니다(카드 문구의 "손난로"에 맞는 사진).
+| # | 품목 | 파일 | 사진 내용 | 원본 페이지 | 원본 이미지 URL |
+|---|------|------|-----------|-------------|------------------|
+| T1 | 툴앤툴 피톤치드 연무기 케어로 S-40G (`sprayer`) | `images/tool-sprayer.jpg` | S-40G 본체와 피톤치드 연무액 500ml 병 | https://item.gmarket.co.kr/Item?goodsCode=1608960625 | https://gdimg.gmarket.co.kr/1608960625/still/1000 |
+| T2 | 축산용 미끄럼방지 방역장화 (`boots`) | `images/tool-boots.jpg` | 보생 EVA 논슬립 장화 한 켤레(남색) | https://www.kindworkman.com/goods/goods_view.php?goodsNo=8610 | https://godomall-storage.cdn-nhncommerce.com/103a1fba348e99e71414bcb027dbcd10/goods/8610/image/detail/8610_detail_030.jpg |
+| T3 | 돼지 몰이채 (`paddle`) | `images/tool-paddle.jpg` | 빨간색 돼지 몰이 패들(손잡이 포함) | https://www.kerbl.com/en/product/pig-herding-paddle-1054508 | https://www.kerbl.com/_ipx/f_jpeg&q_80&fit_contain&b_%23fff&s_1200x630/dam/v/17GNTQpb/%3Fv=016CCB00CC3AE044C11B29F5A3423806C3884A5C |
+| T4 | 축사용 온습도계 (`hygro`) | `images/tool-hygro.jpg` | 카스 디지털 온습도계 T025 | https://item.gmarket.co.kr/Item?goodsCode=1548745397 | https://gdimg.gmarket.co.kr/1548745397/still/1000 |
+| T5 | 가드맨 PP 원피스 작업복 (`coverall`) | `images/tool-coverall.jpg` | 가드맨 PP 원피스 작업복 4색(회색·파랑·흰색·분홍) | https://item.gmarket.co.kr/Item?goodsCode=4694544805 | https://gdimg.gmarket.co.kr/4694544805/still/1000 |
+
+### 겨울 현장 방한 추천템 (affiliatePicks)
+
+| # | 품목 | 파일 | 사진 내용 | 원본 페이지 | 원본 이미지 URL |
+|---|------|------|-----------|-------------|------------------|
+| A1 | 밴드형 기모 귀마개 (`earmuffs`) | `images/pick-earmuffs.jpg` | 밴드형 기모 귀마개(검정색) 단품 | https://m.gsshop.com/prd/prd.gs?prdid=1054076041 | https://asset.m-gs.kr/prod/1054076041/1/550 |
+| A2 | 기모 넥워머 (`neckwarmer`) | `images/pick-neckwarmer.jpg` | 밍크 기모 안감 넥워머 두 벌(회색·네이비) | https://www.designever.co.kr/goods/goods_view.php?goodsNo=1210754801 | https://godomall.speedycdn.net/70e8c239542260c561de5ac3dff60b29/goods/1210754801/image/detail/1210754801_detail_034.jpg |
+| A3 | 핫팩 (`hotpack`) | `images/pick-hotpack.jpg` | 일회용 파우치 핫팩(HOT PACK) | https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1395018 | https://image3.compuzone.co.kr/img/product_img/2026/1102/1395018/1395018_600.jpg |
+
+- 이전 Pexels 연출 사진(인물 착용 컷·휴대용 손난로 대체 컷)은 2026-12-24에 위 제품 실물 사진으로 모두 교체했습니다.
 - OG 공유 썸네일 `images/og-dongalab-v11.jpg`(1200×630)는 확정 배너 `downloads/dongalab_banner_v11_tail_only.png`를 순백 배경에 중앙 배치해 제작했습니다.

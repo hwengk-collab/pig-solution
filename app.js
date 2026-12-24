@@ -103,7 +103,8 @@
     'ico-spray': SVG_OPEN + '<path d="M8.5 8.5h6V19a1.2 1.2 0 0 1-1.2 1.2H9.7A1.2 1.2 0 0 1 8.5 19z"/><path d="M10.2 8.5V5.2h2.6v3.3"/><path d="M16.2 5.5h3.3M16.2 8.5h3.3M17.2 11.5h2.3"/><path d="M11 12.5h1"/></svg>',
     'ico-boot': SVG_OPEN + '<path d="M8 4.2v8.3l-3 3.8a1.9 1.9 0 0 0 1.4 3.2h9.9a1.8 1.8 0 0 0 1.8-1.8v-2.1l-4.6-2.1V4.2z"/><path d="M8 16.2h11"/><path d="M8 9.6h4.5"/></svg>',
     'ico-shield': SVG_OPEN + '<path d="M12 3l7 2.8v5.1c0 4.4-2.8 7.9-7 9.9-4.2-2-7-5.5-7-9.9V5.8z"/><path d="M9 11.8l2.1 2.1 4-4"/></svg>',
-    'ico-coverall': SVG_OPEN + '<path d="M8.2 4.3 12 6.2l3.8-1.9 3 2.9-2 2.8v9.7H7.2V10L5.2 7.2z"/><path d="M12 6.4v13.3"/><path d="M9.3 12.8h1.4M13.3 12.8h1.4"/></svg>'
+    'ico-coverall': SVG_OPEN + '<path d="M8.2 4.3 12 6.2l3.8-1.9 3 2.9-2 2.8v9.7H7.2V10L5.2 7.2z"/><path d="M12 6.4v13.3"/><path d="M9.3 12.8h1.4M13.3 12.8h1.4"/></svg>',
+    'ico-paddle': SVG_OPEN + '<path d="M3.5 20.5 13.5 10.5"/><rect x="13" y="4" width="10" height="7" rx="1.8" transform="rotate(-45 18 7.5)"/><path d="M15.6 10.6h3.1"/></svg>'
   };
   function icon(name) { return ICONS[name] || ''; }
 
@@ -620,11 +621,70 @@
   }
 
   /* ------------------------------------------------------------------ ads */
+  /* 쿠팡 파트너스 임시 광고 배너 (data.js → ads.mode:'coupang' / adSlots[].type:'coupang')
+     애드센스 코드가 생기면 ads.enabled=true + slot.html(또는 adSlots[].html)만 넣으면 그쪽이 우선 렌더된다. */
+  function adProductList(ids) {
+    var out = [];
+    (ids || []).forEach(function (id) {
+      var i, p = null;
+      var ps = DATA.products || [];
+      for (i = 0; i < ps.length && !p; i++) { if (ps[i].id === id) { p = ps[i]; } }
+      if (!p) {
+        var picks = (DATA.affiliatePicks && DATA.affiliatePicks.items) || [];
+        for (i = 0; i < picks.length && !p; i++) { if (picks[i].id === id) { p = picks[i]; } }
+      }
+      if (p && !p.placeholder && p.url) { out.push(p); }
+    });
+    return out;
+  }
+  function coupangDisclosureLine() {
+    var a = DATA.ads || {};
+    var d = DATA.disclosure || {};
+    var text = a.coupangDisclosure || d.text || '';
+    if (!text) { return ''; }
+    return '<p class="cp-disclosure">' + icon('info') + '<span>' + esc(text) + '</span></p>';
+  }
+  function coupangBannerHTML(c, variant) {
+    if (!c) { return ''; }
+    var list = adProductList(c.items);
+    if (!list.length) { return ''; }
+    var items = list.map(function (p) {
+      return '<a class="cp-ad-item" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer sponsored" data-ad-product="' + esc(p.id) + '">' +
+        (p.image ? '<span class="cp-ad-thumb"><img src="' + esc(p.image) + '" alt="' + esc(p.alt || p.name) + '" width="880" height="550" loading="lazy" decoding="async"></span>' : '') +
+        '<span class="cp-ad-info">' +
+          '<span class="cp-ad-name">' + esc(p.name) + '</span>' +
+          '<span class="cp-ad-meta">' + esc(p.tag || p.badge || '') + '</span>' +
+        '</span>' +
+        (variant === 'feed' ? '<span class="cp-ad-go">보러 가기 →</span>' : '') +
+      '</a>';
+    }).join('');
+    var cta = '';
+    if (variant === 'side' && c.ctaLabel) {
+      cta = '<a class="cp-ad-cta" href="' + esc(c.ctaHref || list[0].url) + '" target="_blank" rel="noopener noreferrer sponsored"><span>' + esc(c.ctaLabel) + '</span><span class="cp-ad-arrow" aria-hidden="true">→</span></a>';
+    }
+    return '<div class="cp-ad-head">' +
+        '<div class="cp-ad-head-copy">' +
+          (c.eyebrow ? '<p class="cp-ad-eyebrow">' + esc(c.eyebrow) + '</p>' : '') +
+          (c.title ? '<p class="cp-ad-title">' + esc(c.title) + '</p>' : '') +
+        '</div>' +
+        '<span class="cp-ad-tag">' + esc(c.label || 'AD') + '</span>' +
+      '</div>' +
+      '<div class="cp-ad-list">' + items + '</div>' +
+      cta +
+      coupangDisclosureLine();
+  }
+
   function adHTML(name, extraClass) {
     var cfg = DATA.ads || {};
     var slot = cfg[name] || {};
     if (cfg.enabled && slot.html) {
       return '<div class="ad is-live ' + extraClass + '" role="complementary" aria-label="광고">' + slot.html + '</div>';
+    }
+    if (cfg.mode === 'coupang' && slot.coupang) {
+      var cp = coupangBannerHTML(slot.coupang, name === 'sidebar' ? 'side' : 'feed');
+      if (cp) {
+        return '<div class="cp-ad ' + extraClass + '" role="complementary" aria-label="쿠팡 파트너스 추천 광고">' + cp + '</div>';
+      }
     }
     return '<div class="ad ' + extraClass + '" role="complementary" aria-label="광고 영역">' +
       '<span class="ad-tag">AD</span>' +
@@ -638,6 +698,12 @@
     var slots = DATA.adSlots || {};
     var s = slots[name];
     if (!s || s.enabled !== true) { return ''; }
+    if (!s.html && s.type === 'coupang' && s.coupang) {
+      var cp = coupangBannerHTML(s.coupang, 'slot');
+      return cp
+        ? '<aside class="cp-ad ' + (extraClass || '') + '" role="complementary" aria-label="쿠팡 파트너스 추천 광고">' + cp + '</aside>'
+        : '';
+    }
     var body = '';
     if (s.html) {
       body = s.html;
@@ -796,7 +862,7 @@
         '<ol class="timeline">' + timelineHTML() + '</ol>' +
       '</section>' +
 
-      adHTML('sidebar', 'ad ad-side reveal') +
+      adHTML('sidebar', 'ad-side reveal') +
 
       '<section class="widget newsletter reveal" id="newsletter" aria-labelledby="nl-title">' +
         '<h2 class="widget-title" id="nl-title">' + esc(nl.title) + ' <span>' + esc(nl.badge || '') + '</span></h2>' +
@@ -829,7 +895,11 @@
   function productCardHTML(p) {
     var points = (p.points || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var linkAttrs = p.placeholder ? '' : ' target="_blank" rel="sponsored noopener"';
-    return '<article class="product reveal">' +
+    var media = p.image
+      ? '<div class="product-media"><img class="product-photo" src="' + esc(p.image) + '" alt="' + esc(p.alt || p.name) + '" width="880" height="550" loading="lazy" decoding="async"></div>'
+      : '';
+    return '<article class="product' + (p.image ? ' has-media' : '') + ' reveal">' +
+      media +
       '<div class="product-top">' +
         '<span class="product-icon">' + icon(p.icon) + '</span>' +
         '<span class="product-tag">' + esc(p.tag) + '</span>' +

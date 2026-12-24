@@ -274,7 +274,7 @@ window.PIG_SOLUTION = {
         { label: '2월 저점', value: '4,950~5,150원' },
         { label: '9월 고점', value: '6,700~6,900원' }
       ],
-      related: ['sensor', 'irthermo'],
+      related: ['sensor', 'hygro'],
       body: [
         { type: 'p', text: '한국농촌경제연구원(KREI) 농업관측센터가 12월 2일 내놓은 <strong>돼지 2026년 12월호</strong>의 2027년 연평균 도매가격 전망은 kg당 <strong>5,750~5,950원</strong>이다. 탕박 기준, 제주와 등외를 제외한 수치로, 2026년 추정치(5,900원)와 사실상 같은 수준에서 출발한다.' },
         {
@@ -332,9 +332,9 @@ window.PIG_SOLUTION = {
         },
         {
           type: 'affiliate',
-          products: ['sensor', 'irthermo'],
+          products: ['sensor', 'hygro'],
           title: '이 기사와 함께 보는 현장 용품',
-          desc: '돈사 온·습도와 바닥·돈체 표면 온도를 숫자로 확인하는 계측 장비입니다.'
+          desc: '돈사 온·습도와 돈방 환경을 숫자로 확인하는 계측 장비입니다.'
         },
         { type: 'h2', text: '1분기 기본 시나리오: 전망 하단을 먼저 본다' },
         { type: 'p', text: 'KREI와 정P&C의 연평균 전망은 5,750~5,950원, 5,900원선으로 모인다. 문제는 그 전망을 만든 시점이다. 10월 이후 확인된 재고와 수입 지표는 모두 9월보다 하방 압력이 커진 방향으로 움직였다.' },
@@ -378,7 +378,7 @@ window.PIG_SOLUTION = {
         { label: '전월 대비', value: '+19.6%' },
         { label: '평년 대비', value: '+67%' }
       ],
-      related: ['sensor', 'disinfectant'],
+      related: ['sensor', 'sprayer'],
       body: [
         { type: 'p', text: '한국육류유통수출협회가 12월 10일 공개한 10월 기준 국내산 돼지고기 전체 재고 추정량은 <strong>43,600톤</strong>이다. 9월의 36,451톤에서 7,149톤(19.6%) 늘었다. 9월에는 전월 대비 6.1% 줄어든 36,451톤이 재고 완화의 근거로 제시됐지만, 한 달 만에 방향이 뒤집혔다.' },
         {
@@ -417,9 +417,9 @@ window.PIG_SOLUTION = {
         { type: 'p', text: '<strong>셋째, 받아 줄 가공 공장의 가동이 줄었다.</strong> 롯데웰푸드의 1~9월 육가공 생산량은 4만5,667톤으로 전년 같은 기간보다 9.6% 감소했고, 생산설비 가동률은 38.6%에서 34.8%로 떨어졌다(CEO스코어데일리 12월 1일). 원료육을 사서 가공품으로 바꿀 라인이 덜 돌면 재고는 농가와 육가공업체 사이에 남는다.' },
         {
           type: 'affiliate',
-          products: ['sensor', 'disinfectant'],
+          products: ['sensor', 'sprayer'],
           title: '이 기사와 함께 보는 현장 용품',
-          desc: '출하 전 돈사 환경과 차단방역 준비를 확인할 때 쓰는 장비·소독제입니다.'
+          desc: '출하 전 돈사 환경과 차단방역 준비를 확인할 때 쓰는 장비·소독기입니다.'
         },
         { type: 'h2', text: '1분기 돈가에 미칠 영향' },
         { type: 'p', text: 'KREI 12월 관측이 사용한 9월 재고(36,451톤)를 넘어선 10월 재고는 KREI가 제시한 저점(2월 4,950~5,150원)에 하방 압력을 더한다. 재고가 많은 부위가 가공 원료 시장의 가격을 끌어내리고, 가공 수요 자체가 줄어든 상황이기 때문이다. 반대로 구제역 확산이나 수입 오퍼가격 반등은 반대 방향으로 작용할 수 있다.' },
@@ -461,7 +461,7 @@ window.PIG_SOLUTION = {
         { label: '1~11월 검사실적', value: '478,794톤' },
         { label: '1~10월 신고수리', value: '530,784톤' }
       ],
-      related: ['coverall', 'disinfectant'],
+      related: ['coverall', 'sprayer'],
       body: [
         { type: 'p', text: '한국이 한 해에 수입하는 돼지고기가 처음으로 <strong>50만 톤</strong>을 넘어섰다. 올해 수입량은 12월 15일 50만 톤을 돌파했다. 1997년 돼지고기 수입이 전면 개방된 뒤 29년 만이다. 식품의약품안전처 집계로 12월 8일까지 48만9,829톤이었던 수입량은 일주일 만에 50만 톤 고지를 밟았다.' },
         { type: 'p', text: '식약처 검사실적 기준 1~11월 누적 수입량은 47만8,794톤으로 전년 동기 대비 16.6% 늘었다. 이미 지난해 연간 수입량(44만9,889톤)과 2018년의 역대 최대치(46만3,501톤)를 모두 넘어선 숫자다. 12월 들어서도 하루 평균 1,600톤 안팎이 들어오면서 새 기록을 썼다.' },
@@ -504,7 +504,7 @@ window.PIG_SOLUTION = {
         { type: 'p', text: '내년 수입이 올해처럼 늘 것으로 단정하기는 이르다. 국내 공급은 올해와 비슷할 전망이지만(도축 1,859만~1,907만두), 환율 1,400원대, EU 오퍼가 하락세의 지속 여부, 메르코수르 협상 결과가 방향을 가른다. 다만 1분기에는 이미 들어온 물량과 재고가 먼저 시장에 작용한다.' },
         {
           type: 'affiliate',
-          products: ['coverall', 'disinfectant'],
+          products: ['coverall', 'sprayer'],
           title: '이 기사와 함께 보는 현장 용품',
           desc: '수입 물량이 늘수록 방역과 시설 청결 관리의 기본이 중요해집니다.'
         },
@@ -547,7 +547,7 @@ window.PIG_SOLUTION = {
         { label: '육가공 가동률', value: '34.8%' },
         { label: '소다육가공', value: '12/11 파산종결' }
       ],
-      related: ['irthermo', 'sensor'],
+      related: ['hygro', 'sensor'],
       body: [
         { type: 'p', text: '서울회생법원 제17부는 10월 20일 주식회사 정육각(2026하합 1839)에 파산을 선고했다. 2025년 7월 회생절차에 들어간 지 1년 3개월, 회생절차가 폐지된 8월 21일 이후 두 달 만이다. 정육각은 회생계획 인가 전 인수·합병(M&amp;A)을 추진했지만 회사 전체를 인수할 원매자를 찾지 못했다.' },
         { type: 'p', text: '회사가 남긴 숫자는 짧다. 2022년 282억원, 2023년 67억원, 2024년 57억원의 영업손실을 기록했다. 2022년 900억원을 들여 인수한 초록마을의 실적 부진과 차입 부담이 겹쳤다. 누적 투자금은 약 1,500억원으로 알려졌다. 상표권과 온라인 주문·배송 플랫폼은 파산 전에 신설법인 JYG프레시가 영업양수도 방식으로 넘겨받아 ‘정육각’ 이름의 서비스는 이어지고 있다. 같은 법원은 11월 2일 회생절차에 들어갔던 초록마을의 회생절차 종결을 결정했다.' },
@@ -580,9 +580,9 @@ window.PIG_SOLUTION = {
         },
         {
           type: 'affiliate',
-          products: ['irthermo', 'sensor'],
+          products: ['hygro', 'sensor'],
           title: '이 기사와 함께 보는 현장 용품',
-          desc: '출하 전 돈체·바닥 온도와 돈사 환경을 점검하는 계측 장비입니다.'
+          desc: '출하 전 돈사 환경과 온·습도를 점검하는 계측 장비입니다.'
         },
         {
           type: 'callout',
@@ -623,7 +623,7 @@ window.PIG_SOLUTION = {
         { label: '올해 누적', value: '26건' },
         { label: '집중소독 주간', value: '~12/24' }
       ],
-      related: ['sprayer', 'boots', 'disinfectant', 'coverall'],
+      related: ['sprayer', 'boots', 'coverall'],
       body: [
         { type: 'p', text: '구제역 중앙사고수습본부(이하 중수본)는 12월 20일 경기 용인시 처인구 백암면의 돼지농장(약 5,000두 규모)에서 구제역 양성 개체 110마리를 확인했다. 충북 충주 발생농장과 역학 관계가 있는 농장을 예찰 검사하는 과정에서 나온 결과다. 용인에서 구제역이 확인된 것은 2015년 이후 11년 만이며, 올해 전국 발생은 <strong>26건</strong>으로 늘었다.' },
         { type: 'p', text: '올해 26건을 지역별로 보면 예천 10건, 강화 8건, 안성 3건, 고양 2건, 용인·청주·충주가 각 1건이다. 방역당국은 발생농장의 위험 평가를 거쳐 농장 전체가 아닌 양성 개체만 선별 살처분하고, 매주 검사를 반복해 추가 양성이 나오면 처분 범위를 넓히기로 했다. 용인시의 위기단계는 ‘심각’으로 상향됐다.' },
@@ -666,9 +666,9 @@ window.PIG_SOLUTION = {
         { type: 'p', text: '집중소독 주간은 일시이동중지와 성격이 다르다. 사람과 차량의 이동을 막는 조치가 아니라, 농장 안팎의 오염원을 줄이는 기간이다. 기간이 끝난 뒤에도 발생농장 반경 3km 이동제한과 긴급 백신 접종은 유지된다. 최근 한파가 이어지는 만큼 소독조 결빙과 장화 교체 같은 기본 수칙이 느슨해지지 않도록 매일 같은 시간에 점검하는 것이 좋다.' },
         {
           type: 'affiliate',
-          products: ['sprayer', 'boots', 'disinfectant', 'coverall'],
+          products: ['sprayer', 'boots', 'coverall'],
           title: '이 기사와 함께 보는 방역 용품',
-          desc: '집중소독 주간에 매일 쓰는 분무기, 장화, 소독제, 방호복입니다. 제품명을 누르면 연결 예정 안내가 나옵니다.'
+          desc: '집중소독 주간에 매일 쓰는 연무 소독기, 장화, 방호복입니다. 제품명을 누르면 쿠팡 상품으로 연결됩니다.'
         }
       ],
       sources: [
@@ -702,7 +702,7 @@ window.PIG_SOLUTION = {
         { label: '1+ 등급 (12/21)', value: '5,796원' },
         { label: '2등급 (12/21)', value: '5,372원' }
       ],
-      related: ['sensor', 'irthermo', 'boots'],
+      related: ['sensor', 'hygro', 'boots'],
       body: [
         { type: 'p', text: '겨울철 비수기는 해마다 온다. KREI는 2027년 도매가격이 1월 5,200~5,400원, 2월 4,950~5,150원까지 내려간 뒤 4월부터 회복하는 흐름을 제시했다. 같은 값을 받으려면 같은 무게를 같은 사료로 만들어야 하는 구간이다. 현장에서 원가를 지키는 순서는 단순하다. 온도, 공기, 물, 사료, 출하 체중이다.' },
         { type: 'h2', text: '1. 온습도: 한 지점이 아니라 세 지점을 본다' },
@@ -732,9 +732,9 @@ window.PIG_SOLUTION = {
         },
         {
           type: 'affiliate',
-          products: ['sensor', 'irthermo'],
+          products: ['sensor', 'hygro'],
           title: '이 기사와 함께 보는 현장 용품',
-          desc: '온·습도 기록과 바닥·돈체 표면 온도 점검에 쓰는 계측 장비입니다.'
+          desc: '온·습도 기록과 돈사 환경 점검에 쓰는 계측 장비입니다.'
         },
         {
           type: 'callout',
@@ -3096,12 +3096,14 @@ window.PIG_SOLUTION = {
       id: 'sprayer',
       icon: 'ico-spray',
       tag: '소독·방역',
-      name: '방역용 분무 소독기',
-      summary: '전실 발판, 차량 바퀴, 기구 주변을 소독할 때 쓰는 충전식 분무기. 집중소독 주간에 매일 손이 가는 장비.',
-      points: ['탱크 용량과 분사량', '배터리 사용 시간', '노즐 교체와 세척 편의성'],
-      url: '#affiliate-link-placeholder',
-      placeholder: true,
-      note: '가격·재고는 제휴 링크 연결 시 표시'
+      name: '툴앤툴 피톤치드 연무기 케어로 S-40G',
+      summary: '피톤치드 연무액(500ml)과 함께 쓰는 휴대용 연무 소독기. 전실·축사 내부 공간을 연무 입자로 소독할 때 씁니다.',
+      points: ['본체 S-40G + 피톤치드 연무액 500ml 구성', '연무 입자 크기와 분사 시간', '전원·배터리 방식과 세척·보관 편의성'],
+      image: 'images/tool-sprayer.jpg',
+      alt: '툴앤툴 피톤치드 연무기 케어로 S-40G 본체와 연무액 500ml 병',
+      url: 'https://link.coupang.com/a/jJWgYY3tam',
+      placeholder: false,
+      note: '가격·재고·배송 조건은 쿠팡 판매처 정보를 따릅니다'
     },
     {
       id: 'boots',
@@ -3110,42 +3112,50 @@ window.PIG_SOLUTION = {
       name: '축산용 미끄럼방지 방역장화',
       summary: '전실과 축사를 오갈 때 미끄럼과 오염 확산을 줄이는 장화. 축사별로 구분해 사용하기 좋습니다.',
       points: ['발바닥 미끄럼 방지 패턴', '세척·소독이 쉬운 소재', '사이즈와 통 길이'],
-      url: '#affiliate-link-placeholder',
-      placeholder: true,
-      note: '가격·재고는 제휴 링크 연결 시 표시'
+      image: 'images/tool-boots.jpg',
+      alt: '축산용 미끄럼방지 방역장화 한 켤레(남색)',
+      url: 'https://link.coupang.com/a/jJWQc3anzo',
+      placeholder: false,
+      note: '가격·재고·배송 조건은 쿠팡 판매처 정보를 따릅니다'
     },
     {
-      id: 'disinfectant',
-      icon: 'ico-shield',
-      tag: '소독·방역',
-      name: '고농도 광범위 소독제',
-      summary: '축사 바닥, 차량, 기구 소독에 쓰는 가축용 소독제. 희석 배율과 허가 성분을 먼저 확인해야 합니다.',
-      points: ['가축용 소독제 허가 품목 여부', '희석 배율과 사용 방법', '사용 시기와 잔류 주의 사항'],
-      url: '#affiliate-link-placeholder',
-      placeholder: true,
-      note: '가격·재고는 제휴 링크 연결 시 표시'
+      id: 'paddle',
+      icon: 'ico-paddle',
+      tag: '사양·출하 관리',
+      name: '돼지 몰이채',
+      summary: '돼지 사양·출하·이동 때 원하는 방향으로 유도하는 몰이용 패들. 좁은 통로와 계근대 주변에서 돼지 동선을 잡을 때 씁니다.',
+      points: ['채 길이와 판 크기·무게', '판·손잡이 소재와 휘어짐 강도', '세척·소독하기 쉬운 마감'],
+      image: 'images/tool-paddle.jpg',
+      alt: '빨간색 돼지 몰이채(가축 몰이 패들)',
+      url: 'https://link.coupang.com/a/jJWjeOcCIK',
+      placeholder: false,
+      note: '가격·재고·배송 조건은 쿠팡 판매처 정보를 따릅니다'
     },
     {
-      id: 'irthermo',
-      icon: 'ico-temp',
+      id: 'hygro',
+      icon: 'ico-thermo',
       tag: '환경 계측',
-      name: '적외선 온도계 (돼지 체온·바닥 온도 점검용)',
-      summary: '비접촉으로 돈체 표면 온도와 바닥·음수 온도를 확인하는 계측기. 겨울철 돈방 온도 편차 점검에 씁니다.',
-      points: ['측정 범위와 정확도', '발열 알림 표시', '산업용·체온용 측정 모드'],
-      url: '#affiliate-link-placeholder',
-      placeholder: true,
-      note: '가격·재고는 제휴 링크 연결 시 표시'
+      name: '축사용 온습도계',
+      summary: '돈사와 전실의 온도·습도를 수시로 확인하는 디지털 온습도계. 겨울철 일교차와 결로 위험, 환기 상태를 점검할 때 씁니다.',
+      points: ['온도·습도 측정 범위와 정확도', '최고·최저값 표시와 알림 기능', '설치 방식(거치·벽걸이)과 전원'],
+      image: 'images/tool-hygro.jpg',
+      alt: 'CAS 디지털 온습도계 T025 제품 사진',
+      url: 'https://link.coupang.com/a/jJWG3gSEsm',
+      placeholder: false,
+      note: '가격·재고·배송 조건은 쿠팡 판매처 정보를 따릅니다'
     },
     {
       id: 'coverall',
       icon: 'ico-coverall',
       tag: '개인 보호',
-      name: '방역용 일회용 방호복',
-      summary: '외부 방문객·수리 기사·차량 기사가 농장에 들어올 때 착용하고 폐기하는 일회용 방호복.',
-      points: ['부직포 투습·방수 등급', '지퍼·후드·발목 마감', '사이즈와 포장 단위'],
-      url: '#affiliate-link-placeholder',
-      placeholder: true,
-      note: '가격·재고는 제휴 링크 연결 시 표시'
+      name: '가드맨 PP 원피스 작업복 (일회용 방호복)',
+      summary: '외부 방문객·수리 기사·차량 기사가 농장에 들어올 때 착용하고 폐기하는 가드맨 PP 부직포 원피스형 일회용 방호복.',
+      points: ['PP 부직포 소재와 투습성', '지퍼·후드·발목 마감', '색상·사이즈와 포장 수량'],
+      image: 'images/tool-coverall.jpg',
+      alt: '가드맨 PP 원피스 작업복 4색(회색·파랑·흰색·분홍)',
+      url: 'https://link.coupang.com/a/jJWyrEkW9k',
+      placeholder: false,
+      note: '가격·재고·배송 조건은 쿠팡 판매처 정보를 따릅니다'
     }
   ],
 
@@ -3171,7 +3181,7 @@ window.PIG_SOLUTION = {
         name: '밴드형 기모 귀마개',
         summary: '모자·안전모 착용 시 걸리지 않는 밴드형 귀마개. 돈사 안팎을 오가는 겨울 점검 동선에서 귀를 보온해 줍니다.',
         image: 'images/pick-earmuffs.jpg',
-        alt: '눈 내리는 야외에서 밴드형 기모 귀마개를 낀 모습',
+        alt: '밴드형 기모 귀마개(검정색) 제품 사진',
         url: 'https://link.coupang.com/a/jJrI52I5h6'
       },
       {
@@ -3181,7 +3191,7 @@ window.PIG_SOLUTION = {
         name: '기모 넥워머',
         summary: '목과 턱을 감싸 찬 바람을 막아 주는 기모 넥워머. 방한모·귀마개와 함께 쓰면 좋습니다.',
         image: 'images/pick-neckwarmer.jpg',
-        alt: '겨울 야외에서 턱까지 올린 검은색 기모 넥워머를 착용한 모습',
+        alt: '기모 넥워머 두 벌(회색·네이비) 제품 사진',
         url: 'https://link.coupang.com/a/jJrLHCA7Ns'
       },
       {
@@ -3191,7 +3201,7 @@ window.PIG_SOLUTION = {
         name: '핫팩',
         summary: '주머니에 넣어 쓰는 간편 핫팩. 이른 아침 돈사 점검과 출하 작업 때 체온 유지에 도움이 됩니다.',
         image: 'images/pick-hotpack.jpg',
-        alt: '겨울 외투 속에서 손에 쥔 휴대용 손난로',
+        alt: '일회용 파우치 핫팩(HOT PACK) 제품 사진',
         url: 'https://link.coupang.com/a/jJrO1jdBMj'
       }
     ]
@@ -3205,7 +3215,7 @@ window.PIG_SOLUTION = {
   disclosure: {
     enabled: true,
     text: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.',
-    placeholderNote: '현재는 샘플 화면으로 제휴 링크가 연결되지 않았습니다. 링크 연결 시 이 고지 문구를 그대로 노출합니다.'
+    placeholderNote: ''
   },
 
   /* ------------------------------------------------------------------------
@@ -3214,16 +3224,31 @@ window.PIG_SOLUTION = {
          미리보기 프레임 대신 실제 광고 코드가 출력됩니다.
      ------------------------------------------------------------------------ */
   ads: {
-    enabled: false,
+    enabled: false,        // 애드센스 코드(sidebar.html·feed.html)를 넣고 true로 바꾸면 아래 자리가 애드센스로 교체됩니다.
+    mode: 'coupang',       // 'coupang' = 애드센스 승인 전까지 쿠팡 파트너스 추천 배너 노출 / '' 또는 'off' = 기존 AD 자리 표시
+    coupangDisclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     sidebar: {
       size: '300 × 250',
       note: '사이드바 광고 영역 · 애드센스 코드 삽입 자리',
-      html: ''
+      html: '',
+      coupang: {
+        label: 'AD',
+        eyebrow: '쿠팡 파트너스 · 현장 추천',
+        title: '현장에서 자주 찾는 용품',
+        items: ['hotpack', 'earmuffs', 'sprayer'],
+        ctaLabel: '쿠팡에서 보기'
+      }
     },
     feed: {
       size: '가로 배너 (반응형)',
       note: '피드 중간 광고 영역 · 애드센스 코드 삽입 자리',
-      html: ''
+      html: '',
+      coupang: {
+        label: 'AD',
+        eyebrow: '쿠팡 파트너스',
+        title: '겨울 현장 준비, 지금 많이 찾는 용품',
+        items: ['earmuffs', 'neckwarmer', 'hotpack']
+      }
     }
   },
 
@@ -3247,13 +3272,19 @@ window.PIG_SOLUTION = {
       html: ''
     },
     articleBottom: {
-      enabled: false,
+      enabled: true,
+      type: 'coupang',     // 'coupang' = 쿠팡 파트너스 추천 박스 / html을 채우면 애드센스 코드가 우선 노출됩니다.
       label: 'AD',
       title: '',
       subtitle: '',
       image: '',
       href: '',
-      html: ''
+      html: '',
+      coupang: {
+        eyebrow: '쿠팡 파트너스 · 현장 추천',
+        title: '이 기사와 함께 보는 현장 용품',
+        items: ['sprayer', 'paddle']
+      }
     },
     dailySponsor: {
       enabled: false,
