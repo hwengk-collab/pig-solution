@@ -3104,6 +3104,7 @@ window.PIG_SOLUTION = {
       tag: '환경 계측',
       name: '무선 온습도 데이터로거',
       summary: '돈사 여러 지점의 온·습도를 일정 간격으로 기록하는 장비.',
+      short: '돈사 온·습도 자동 기록 장비',
       image: 'images/tool-sensor.jpg',
       alt: '축사 무선 온습도 데이터로거',
       url: 'https://link.coupang.com/a/jJX15t1MYK',
@@ -3115,6 +3116,7 @@ window.PIG_SOLUTION = {
       tag: '소독·방역',
       name: '피톤치드 연무기 S-40G',
       summary: '피톤치드 연무액과 함께 쓰는 휴대용 연무 소독기.',
+      short: '휴대용 연무 소독기',
       image: 'images/tool-sprayer.jpg',
       alt: '툴앤툴 피톤치드 연무기 케어로 S-40G 본체와 연무액 500ml 병',
       url: 'https://link.coupang.com/a/jJWgYY3tam',
@@ -3126,6 +3128,7 @@ window.PIG_SOLUTION = {
       tag: '개인 보호',
       name: '축산용 방역장화',
       summary: '전실과 축사를 오갈 때 미끄럼과 오염을 줄이는 장화.',
+      short: '축사 출입용 미끄럼방지 장화',
       image: 'images/tool-boots.jpg',
       alt: '축산용 미끄럼방지 방역장화 한 켤레(남색)',
       url: 'https://link.coupang.com/a/jJWQc3anzo',
@@ -3137,6 +3140,7 @@ window.PIG_SOLUTION = {
       tag: '사양·출하 관리',
       name: '돼지 몰이채',
       summary: '사양·출하·이동 때 돼지 동선을 잡는 몰이용 패들.',
+      short: '돼지 동선 잡는 몰이 패들',
       image: 'images/tool-paddle.jpg',
       alt: '빨간색 돼지 몰이채(가축 몰이 패들)',
       url: 'https://link.coupang.com/a/jJWjeOcCIK',
@@ -3148,6 +3152,7 @@ window.PIG_SOLUTION = {
       tag: '환경 계측',
       name: '아날로그 온습도계',
       summary: '벽에 걸어 두고 한눈에 읽는 바늘식 온습도계.',
+      short: '벽걸이 바늘식 온습도계',
       image: 'images/tool-hygro.jpg',
       alt: '아날로그 온습도계(원형 바늘식) 제품 사진',
       url: 'https://link.coupang.com/a/jJWG3gSEsm',
@@ -3159,6 +3164,7 @@ window.PIG_SOLUTION = {
       tag: '개인 보호',
       name: '가드맨 PP 방호복',
       summary: '농장에 들어오는 외부인용 일회용 PP 원피스 방호복.',
+      short: '외부인용 일회용 방호복',
       image: 'images/tool-coverall.jpg',
       alt: '가드맨 PP 원피스 작업복 4색(회색·파랑·흰색·분홍)',
       url: 'https://link.coupang.com/a/jJWyrEkW9k',
@@ -3213,6 +3219,27 @@ window.PIG_SOLUTION = {
         alt: '일회용 파우치 핫팩(HOT PACK) 제품 사진',
         url: 'https://link.coupang.com/a/jJrO1jdBMj'
       }
+    ]
+  },
+
+  /* ------------------------------------------------------------------------
+     8c. 함께 보는 참고 사이트 (공식·실무 바로가기 · 광고·제휴 아님)
+        · 2026-12-24 추가: 푸터 바로 위 슬림 바로가기 바
+        · 링크는 공식 도메인만 넣습니다(제휴·추적 파라미터 없음).
+     ------------------------------------------------------------------------ */
+  referenceSites: {
+    eyebrow: '바로가기',
+    title: '함께 보는 참고 사이트',
+    note: '새 창으로 열립니다.',
+    items: [
+      { id: 'eKape', name: '축산물품질평가원 다봄', desc: '일일 경락단가', url: 'https://www.ekapepia.com' },
+      { id: 'krei', name: '한국농촌경제연구원', desc: '돼지 관측보', url: 'https://aglook.krei.re.kr' },
+      { id: 'mafra', name: '농림축산식품부', desc: '방역 공고', url: 'https://www.mafra.go.kr' },
+      { id: 'koreapork', name: '대한한돈협회', desc: '협회 소식', url: 'https://www.koreapork.or.kr' },
+      { id: 'pigpeople', name: '돼지와사람', desc: '국내 양돈 뉴스', url: 'https://www.pigpeople.net' },
+      { id: 'courtauction', name: '대법원 법원경매정보', desc: '원문 조회', url: 'https://www.courtauction.go.kr' },
+      { id: 'eum', name: '토지이음', desc: '용도지역·규제', url: 'https://www.eum.go.kr' },
+      { id: 'weather', name: '기상청 날씨누리', desc: '현장 기상·특보', url: 'https://www.weather.go.kr' }
     ]
   },
 

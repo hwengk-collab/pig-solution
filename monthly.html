@@ -158,21 +158,51 @@
     </div>
   </div>
 
-  <!-- 제호 -->
+  <!-- 제호: PC(1024px 이상)는 [전국 돼지 자랑] 돈가랩 v12 로고 [월간 리포트] 3열 윙 배너, 검색은 아래 슬림 줄.
+       모바일(1023px 이하)은 윙을 숨기고 기존처럼 슬림 로고 → 검색 → 카테고리 바 3탭을 유지한다.
+       (2026-12-24: index.html 마스트헤드·카테고리 바와 구조·스타일·높이 100% 통일) -->
   <header class="masthead">
-    <a class="brand mast-banner" href="index.html" aria-label="돈가랩 홈">
-      <img class="brand-logo" src="images/banner-dongalab-v12.png" alt="돈가랩 DongaLab" width="1198" height="334" decoding="async" fetchpriority="high">
-    </a>
+    <div class="wrap mast-wings">
+      <a class="wing wing-brag" href="brag.html">
+        <span class="wing-thumb wing-thumb-first">
+          <img src="images/art-october-average-5860.jpg" alt="" width="56" height="56" decoding="async">
+        </span>
+        <span class="wing-copy">
+          <span class="wing-label">우리 농장 에이스 한 컷</span>
+          <span class="wing-title">전국 돼지 자랑</span>
+        </span>
+        <span class="wing-thumb wing-thumb-second">
+          <img src="images/art-winter-farm-checklist.jpg" alt="" width="56" height="56" decoding="async">
+        </span>
+      </a>
+      <a class="brand mast-banner" href="index.html" aria-label="돈가랩 홈">
+        <img class="brand-logo" src="images/banner-dongalab-v12.png" alt="돈가랩 DongaLab" width="1198" height="334" decoding="async" fetchpriority="high">
+      </a>
+      <a class="wing wing-monthly" href="monthly.html" aria-current="page">
+        <span class="wing-thumb wing-thumb-report">
+          <img src="images/monthly-2026-12-s1.png" alt="" width="66" height="37" loading="lazy" decoding="async">
+        </span>
+        <span class="wing-copy">
+          <span class="wing-label">2026.12호 · 5장 구성</span>
+          <span class="wing-title">월간 시장 리포트</span>
+        </span>
+        <span class="wing-cta wing-cta-monthly">PDF·PPT</span>
+      </a>
+    </div>
+
     <div class="wrap masthead-inner">
       <div class="mast-tools">
-        <nav class="page-nav" aria-label="사이트 안내">
-          <a href="index.html">최신 기사</a>
-          <a href="monthly.html" aria-current="page">월간 리포트</a>
-          <a href="brag.html">전국 돼지 자랑</a>
-          <a href="about.html">소개</a>
-          <a href="privacy.html">개인정보처리방침</a>
-          <a href="contact.html">문의</a>
-        </nav>
+        <form class="search" id="search-form" role="search" autocomplete="off" action="index.html" method="get">
+          <label class="sr-only" for="search-input">기사 검색</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>
+          </svg>
+          <input class="search-input" id="search-input" name="q" type="search" placeholder="기사 검색 — 예: 재고, 구제역, 2027" aria-describedby="search-hint" enterkeyhint="search">
+          <span class="sr-only" id="search-hint">제목, 요약, 본문, 태그에서 검색합니다.</span>
+          <button class="search-clear" id="search-clear" type="button" aria-label="검색어 지우기" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </form>
       </div>
     </div>
   </header>

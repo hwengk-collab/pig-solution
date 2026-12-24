@@ -1050,6 +1050,75 @@
     '</div>';
   }
 
+  /* PC 메인 컬럼(방한 추천템 아래) 컴팩트 방역 용품 6종 카드 — 1024px+에서만 표시, 1023px 이하는 #tools 전체폭 섹션 */
+  function productCompactHTML(p) {
+    var linkAttrs = p.placeholder ? '' : ' target="_blank" rel="sponsored noopener"';
+    var media = p.image
+      ? '<a class="pt-media" href="' + esc(p.url) + '" data-product="' + esc(p.id) + '"' + linkAttrs + ' aria-label="' + esc(p.name) + ' 쿠팡에서 보기">' +
+          '<img class="pt-photo" src="' + esc(p.image) + '" alt="' + esc(p.alt || p.name) + '" width="880" height="550" loading="lazy" decoding="async">' +
+        '</a>'
+      : '';
+    return '<article class="pt-card reveal">' +
+      media +
+      '<div class="pt-body">' +
+        '<h3 class="pt-name"><a href="' + esc(p.url) + '"' + linkAttrs + ' data-product="' + esc(p.id) + '">' + esc(p.name) + '</a></h3>' +
+        '<p class="pt-sum">' + esc(p.short || p.summary) + '</p>' +
+        '<div class="pt-foot">' +
+          '<a class="pt-cta" href="' + esc(p.url) + '" data-product="' + esc(p.id) + '"' + linkAttrs + '>쿠팡에서 보기</a>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderContentTools() {
+    var el = $('#content-tools');
+    if (!el) { return; }
+    var items = DATA.products || [];
+    if (!items.length) { el.innerHTML = ''; return; }
+    el.innerHTML = '<div class="tools-compact" role="region" aria-labelledby="ct-title">' +
+      '<div class="ct-head">' +
+        '<div>' +
+          '<p class="eyebrow">현장의 도구</p>' +
+          '<h2 class="ct-title" id="ct-title">축사 환경 점검과 방역 용품</h2>' +
+        '</div>' +
+        '<span class="ct-count">용품 ' + items.length + '종</span>' +
+      '</div>' +
+      disclosureHTML(false) +
+      '<div class="ct-grid">' + items.map(productCompactHTML).join('') + '</div>' +
+      (DATA.productsNote ? '<p class="ct-note">' + esc(DATA.productsNote) + '</p>' : '') +
+    '</div>';
+  }
+
+  /* 함께 보는 참고 사이트 — 푸터 바로 위 전체 폭 슬림 바로가기 (광고·제휴 아님) */
+  function renderRefs() {
+    var el = $('#refs');
+    var r = DATA.referenceSites;
+    if (!el) { return; }
+    if (!r || !(r.items || []).length) { el.hidden = true; return; }
+    el.innerHTML = '<div class="wrap">' +
+      '<div class="refs-head">' +
+        '<div>' +
+          '<p class="eyebrow">' + esc(r.eyebrow || '바로가기') + '</p>' +
+          '<h2 class="refs-title" id="refs-title">' + esc(r.title || '함께 보는 참고 사이트') + '</h2>' +
+        '</div>' +
+        (r.note ? '<span class="refs-note">' + esc(r.note) + '</span>' : '') +
+      '</div>' +
+      '<ul class="refs-grid" aria-labelledby="refs-title">' + r.items.map(function (s) {
+        return '<li><a class="ref-link" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" data-ref="' + esc(s.id || '') + '">' +
+          '<span class="ref-name">' + esc(s.name) + '<span class="ref-go" aria-hidden="true">↗</span></span>' +
+          '<span class="ref-desc">' + esc(s.desc) + '</span>' +
+        '</a></li>';
+      }).join('') + '</ul>' +
+    '</div>';
+  }
+
+  /* #tools 앵커: PC(1024px+)에서는 좌측 컴팩트 블록(#content-tools)으로, 이하에서는 하단 #tools 섹션으로 */
+  function toolsAnchorTarget() {
+    var ct = $('#content-tools');
+    if (ct && ct.offsetHeight > 0) { return ct; }
+    return $('#tools');
+  }
+
   /* ------------------------------------------------------------------ footer */
   function renderFooter() {
     var el = $('#footer');
@@ -1431,6 +1500,16 @@
       state.issue = issue;
       renderNav();
       renderFeed();
+    }
+
+    /* 일반 앵커(#tools·#newsletter·#editor-note)로 들어온 경우 렌더가 끝난 뒤 그 위치로 이동
+       — PC에서 #tools 섹션은 숨김 대상이고 좌측 컴팩트 블록(#content-tools)이 그 자리를 대신한다. */
+    if (!fm && hash) {
+      var aid = hash.replace(/^#/, '');
+      var anchorEl = aid === 'tools' ? toolsAnchorTarget() : document.getElementById(aid);
+      if (anchorEl) {
+        try { anchorEl.scrollIntoView(); } catch (err) { anchorEl.scrollIntoView(true); }
+      }
     }
   }
 
@@ -2000,7 +2079,7 @@
       /* #tools·#newsletter 같은 일반 앵커로 돌아온 경우에는 그 위치로, 그 밖에는 맨 위로 */
       var h = location.hash || '';
       var anchorId = (h && !/^#(?:feed|auctions)(?:[?]|$)/.test(h) && !/^#article\//.test(h)) ? h.replace(/^#/, '') : '';
-      var target = anchorId ? document.getElementById(anchorId) : null;
+      var target = anchorId ? (anchorId === 'tools' ? toolsAnchorTarget() : document.getElementById(anchorId)) : null;
       if (target) {
         try { target.scrollIntoView(); } catch (e) { target.scrollIntoView(true); }
       } else if (!anchorId) {
@@ -2044,6 +2123,17 @@
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.closest) { return; }
+
+      /* #tools 앵커: PC에서는 숨긴 #tools 대신 좌측 컴팩트 블록으로 이동 */
+      if (t.closest('a[href="#tools"]')) {
+        var toolsEl = toolsAnchorTarget();
+        if (toolsEl && toolsEl.id === 'content-tools') {
+          e.preventDefault();
+          try { toolsEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { toolsEl.scrollIntoView(); }
+          if (window.history && window.history.replaceState) { window.history.replaceState(null, '', '#tools'); }
+          return;
+        }
+      }
 
       if (t.closest('[data-reset]')) {
         if (input) { input.value = ''; }
@@ -2293,11 +2383,26 @@
     }
     renderFeed();
     renderContentWinter();
+    renderContentTools();
     renderSidebar();
     renderTools();
+    renderRefs();
     renderFooter();
     renderAuctionEntry();
     bindEvents();
+    /* 다른 페이지(brag.html·monthly.html) 마스트헤드 검색창에서 넘어온 ?q= 검색어 처리 */
+    if (location.search) {
+      var qm = /[?&]q=([^&]*)/.exec(location.search);
+      var q0 = qm ? decodeURIComponent(qm[1].replace(/\+/g, ' ')).trim() : '';
+      if (q0) {
+        var qInput = $('#search-input');
+        if (qInput) { qInput.value = q0; }
+        applySearch(q0);
+        if (window.history && window.history.replaceState) {
+          try { window.history.replaceState(null, '', baseUrl() + '#feed'); } catch (err) {}
+        }
+      }
+    }
     observeReveal();
     syncFromHash();
   }
