@@ -2229,3 +2229,23 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
 @media (max-width: 720px) {
   .catnav-inner .cat-btn-brag { padding: 6px 9px 6px 8px; font-size: 12.5px; margin: 5px 0; }
 }
+
+/* 상단 내비 우측 고정 '📊 월간 리포트' 진입 탭 (2026-12-24) */
+.catnav-inner .cat-btn-monthly {
+  flex: none; margin: 6px 0; padding: 8px 14px 8px 10px;
+  border: 1px solid #BFD0E4; border-radius: 999px;
+  background: #E8EEF6; color: #1E3A5F;
+  font-size: 14px; font-weight: 800; letter-spacing: -.01em;
+}
+.catnav-inner .cat-btn-monthly::before { display: none; }
+.catnav-inner .cat-btn-monthly::after { display: none; }
+.catnav-inner .cat-btn-monthly:hover { background: #D8E4F2; }
+@media (max-width: 720px) {
+  .catnav-inner .cat-btn-monthly { padding: 6px 9px 6px 8px; font-size: 12.5px; margin: 5px 0; }
+}
+/* 좁은 화면에서는 섹션 목록을 한 줄 전체로 두고 진입 탭 3개(자랑·월간 리포트·시설·자산)를 아래 줄에 정렬 */
+@media (max-width: 560px) {
+  .catnav-inner { flex-wrap: wrap; justify-content: flex-end; row-gap: 0; column-gap: 6px; padding-top: 2px; padding-bottom: 6px; }
+  .cat-list { flex: 1 1 100%; }
+  .catnav-inner .cat-btn-brag, .catnav-inner .cat-btn-monthly, .catnav-inner .cat-btn-auc { margin: 2px 0 0; }
+}
