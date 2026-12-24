@@ -616,6 +616,12 @@
         '<p class="snap-k">' + esc(s.label) + '</p>' +
         '<p class="snap-v">' + esc(s.value) + '</p>' +
         '<p class="snap-sub">' + s.sub + '</p>' +
+        /* 모바일 전용 1×4 미니 카드 (데스크톱에서는 숨김) */
+        '<div class="snap-mini">' +
+          '<p class="sm-k">' + esc(s.shortLabel || s.label) + '</p>' +
+          '<p class="sm-v">' + esc(s.shortValue || s.value) + '</p>' +
+          (s.shortSub ? '<p class="sm-s">' + esc(s.shortSub) + '</p>' : '') +
+        '</div>' +
       '</div>';
     }).join('');
   }
@@ -841,9 +847,18 @@
       var cls = 'timeline-item' + (t.state ? ' is-' + t.state : '');
       var cat = t.cat || '';
       var tag = cat ? '<span class="tl-cat cat-tag" data-cat="' + esc(cat) + '">' + esc(catLabel(cat)) + '</span>' : '';
-      return '<li class="' + cls + '"' + (cat ? ' data-cat="' + esc(cat) + '"' : '') + '>' +
-        '<span class="timeline-date">' + esc(t.date) + '</span>' +
-        '<span class="timeline-text">' + tag + esc(t.text) + (t.sub ? '<small>' + esc(t.sub) + '</small>' : '') + '</span>' +
+      var href = t.href || t.url || (t.articleId && getArticle(t.articleId) ? '#article/' + encodeURIComponent(t.articleId) : '');
+      var ext = /^https?:/i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+      var catAttr = cat ? ' data-cat="' + esc(cat) + '"' : '';
+      var inner = '<span class="timeline-date">' + esc(t.date) + '</span>' +
+        '<span class="timeline-text">' + tag + esc(t.text) + '</span>';
+      if (href) {
+        return '<li class="' + cls + '"' + catAttr + '>' +
+          '<a class="tl-link" href="' + esc(href) + '"' + ext + '>' + inner + '<span class="tl-arrow" aria-hidden="true">→</span></a>' +
+        '</li>';
+      }
+      return '<li class="' + cls + '"' + catAttr + '>' +
+        '<span class="tl-row">' + inner + '</span>' +
       '</li>';
     }).join('');
   }
@@ -893,26 +908,22 @@
   }
 
   function productCardHTML(p) {
-    var points = (p.points || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var linkAttrs = p.placeholder ? '' : ' target="_blank" rel="sponsored noopener"';
     var media = p.image
-      ? '<div class="product-media"><img class="product-photo" src="' + esc(p.image) + '" alt="' + esc(p.alt || p.name) + '" width="880" height="550" loading="lazy" decoding="async"></div>'
+      ? '<a class="product-media" href="' + esc(p.url) + '" data-product="' + esc(p.id) + '"' + linkAttrs + ' aria-label="' + esc(p.name) + ' 쿠팡에서 보기">' +
+          '<img class="product-photo" src="' + esc(p.image) + '" alt="' + esc(p.alt || p.name) + '" width="880" height="550" loading="lazy" decoding="async">' +
+        '</a>'
       : '';
     return '<article class="product' + (p.image ? ' has-media' : '') + ' reveal">' +
       media +
-      '<div class="product-top">' +
-        '<span class="product-icon">' + icon(p.icon) + '</span>' +
-        '<span class="product-tag">' + esc(p.tag) + '</span>' +
-      '</div>' +
-      '<h3 class="product-name">' + esc(p.name) + '</h3>' +
+      '<h3 class="product-name"><a href="' + esc(p.url) + '"' + linkAttrs + ' data-product="' + esc(p.id) + '">' + esc(p.name) + '</a></h3>' +
       '<p class="product-sum">' + esc(p.summary) + '</p>' +
-      '<ul class="product-points">' + points + '</ul>' +
       '<div class="product-foot">' +
         '<span class="product-note">' +
           (p.placeholder ? '<span class="chip">' + icon('tag') + '제휴 링크 연결 예정</span><br>' : '') +
           esc(p.note || '') +
         '</span>' +
-        '<a class="btn btn-outline" href="' + esc(p.url) + '" data-product="' + esc(p.id) + '"' + linkAttrs + '>제품 정보 보기</a>' +
+        '<a class="btn btn-outline" href="' + esc(p.url) + '" data-product="' + esc(p.id) + '"' + linkAttrs + '>쿠팡에서 보기</a>' +
       '</div>' +
     '</article>';
   }
@@ -921,17 +932,17 @@
   function pickCardHTML(p, ctaLabel) {
     var cta = ctaLabel || '쿠팡에서 보기';
     var media = p.image
-      ? '<div class="wp-media">' +
+      ? '<a class="wp-media" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer sponsored" data-pick="' + esc(p.id || '') + '" aria-label="' + esc(p.name) + ' 쿠팡에서 보기">' +
           '<img class="wp-photo" src="' + esc(p.image) + '" alt="' + esc(p.alt || p.name) + '" width="880" height="550" loading="lazy" decoding="async">' +
           '<span class="wp-badge">' + esc(p.badge || '겨울 현장 필수') + '</span>' +
-        '</div>'
+        '</a>'
       : '<div class="wp-card-top">' +
           '<span class="wp-icon" aria-hidden="true">' + esc(p.emoji || '❄️') + '</span>' +
           '<span class="wp-badge">' + esc(p.badge || '겨울 현장 필수') + '</span>' +
         '</div>';
     return '<article class="wp-card reveal">' +
       media +
-      '<h3 class="wp-name">' + esc(p.name) + '</h3>' +
+      '<h3 class="wp-name"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer sponsored" data-pick="' + esc(p.id || '') + '">' + esc(p.name) + '</a></h3>' +
       '<p class="wp-sum">' + esc(p.summary) + '</p>' +
       '<div class="wp-foot">' +
         '<a class="wp-cta" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer sponsored" data-pick="' + esc(p.id || '') + '">' +
@@ -970,7 +981,7 @@
         '<div>' +
           '<p class="eyebrow">현장의 도구</p>' +
           '<h2 class="tools-title">축사 환경 점검과 방역 준비를 위한 용품</h2>' +
-          '<p class="tools-sub">현장에서 자주 쓰는 계측·소독·보호 장비를 모았습니다. 제품을 누르면 쿠팡 파트너스 등 제휴 링크로 연결되며, 링크를 통한 구매 시 일정액의 수수료를 받을 수 있습니다. 가격과 재고는 연결 시점의 판매처 정보를 따릅니다.</p>' +
+          '<p class="tools-sub">현장에서 자주 쓰는 계측·소독·보호 용품입니다. 사진이나 버튼을 누르면 쿠팡으로 이동합니다(제휴 링크).</p>' +
         '</div>' +
         '<span class="tools-count">제휴 후보 ' + (DATA.products || []).length + '종</span>' +
       '</div>' +

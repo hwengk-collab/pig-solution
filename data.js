@@ -187,22 +187,34 @@ window.PIG_SOLUTION = {
       label: '전국 평균 경락단가',
       value: '5,500원/kg',
       sub: '12월 23일 · 탕박, 등외·제주 제외. 전일 대비 <span class="down">-135원 (-2.4%)</span> · 잠정치',
+      shortLabel: '경락단가',
+      shortValue: '5,500',
+      shortSub: '원/kg (-135)',
       accent: true
     },
     {
       label: '2027년 연평균 전망',
       value: '5,750~5,950원',
-      sub: 'KREI 12월호 · 2026년 추정 5,900원과 같은 수준'
+      sub: 'KREI 12월호 · 2026년 추정 5,900원과 같은 수준',
+      shortLabel: '27년 전망',
+      shortValue: '5,750~',
+      shortSub: '5,950원'
     },
     {
       label: '돼지고기 수입 (12/15)',
       value: '50만 톤 돌파',
-      sub: '1997년 전면 개방 이후 최초 · 1~11월 478,794톤 (+16.6%)'
+      sub: '1997년 전면 개방 이후 최초 · 1~11월 478,794톤 (+16.6%)',
+      shortLabel: '수입 누계',
+      shortValue: '50만톤+',
+      shortSub: '12/15 돌파'
     },
     {
       label: '국내산 재고 (10월 추정)',
       value: '43,600톤',
-      sub: '한국육류유통수출협회 · 평년 대비 +67%, 전월 대비 +19.6%'
+      sub: '한국육류유통수출협회 · 평년 대비 +67%, 전월 대비 +19.6%',
+      shortLabel: '국내 재고',
+      shortValue: '43,600',
+      shortSub: '톤 (10월)'
     }
   ],
 
@@ -240,11 +252,11 @@ window.PIG_SOLUTION = {
         state: 'now'(강조) | 'next'(예정) | ''(지난 일)
      ------------------------------------------------------------------------ */
   timeline: [
-    { date: '12.15', text: '돼지고기 수입 사상 첫 50만 톤 돌파', sub: '1997년 수입 전면 개방 이후 29년 만', state: '', cat: 'imports' },
-    { date: '12.20', text: '용인 돼지농장 구제역 확진, 올해 26건째', sub: '양성 110두 · 충주 발생농장 위탁농장', state: 'now', cat: 'disease' },
-    { date: '12.21', text: '8개 시 일시이동중지 21시 종료', sub: '용인·이천·안성·평택·화성·수원·성남·광주', state: '', cat: 'disease' },
-    { date: '12.24', text: '전국 일제 집중소독 주간 종료', sub: '반경 3km 이동제한·긴급 백신은 계속', state: 'next', cat: 'disease' },
-    { date: '2027.02', text: 'KREI 전망 저점 구간 (4,950~5,150원)', sub: '10월 재고 급증은 하방 요인', state: 'next', cat: 'market' }
+    { date: '12.15', text: '돼지고기 수입 50만 톤 돌파', state: '', cat: 'imports', articleId: 'pork-imports-500k' },
+    { date: '12.20', text: '용인 구제역 확진', state: 'now', cat: 'disease', articleId: 'yongin-fmd-disinfection-week' },
+    { date: '12.21', text: '8개 시 일시이동중지 종료', state: '', cat: 'disease', articleId: 'yongin-fmd-disinfection-week' },
+    { date: '12.24', text: '전국 일제 집중소독 주간 종료', state: 'next', cat: 'disease', articleId: 'yongin-fmd-disinfection-week' },
+    { date: '2027.02', text: 'KREI 전망 저점 4,950~5,150원', state: 'next', cat: 'market', articleId: '2027-donga-outlook' }
   ],
 
   /* ------------------------------------------------------------------------
@@ -3085,20 +3097,20 @@ window.PIG_SOLUTION = {
       id: 'sensor',
       icon: 'ico-thermo',
       tag: '환경 계측',
-      name: '축사 무선 온습도 데이터로거',
-      summary: '돈사 안쪽 여러 지점의 온도와 습도를 일정 간격으로 기록해 일교차와 결로 위험을 숫자로 확인하는 장비.',
-      points: ['설치 지점별 최고·최저값 기록 확인', '기록 주기와 알림 기능 여부', '방수·방진 등급과 배터리 수명'],
-      url: '#affiliate-link-placeholder',
-      placeholder: true,
-      note: '가격·재고는 제휴 링크 연결 시 표시'
+      name: '무선 온습도 데이터로거',
+      summary: '돈사 여러 지점의 온·습도를 일정 간격으로 기록하는 장비.',
+      image: 'images/tool-sensor.jpg',
+      alt: '축사 무선 온습도 데이터로거',
+      url: 'https://link.coupang.com/a/jJX15t1MYK',
+      placeholder: false,
+      note: '가격·재고·배송 조건은 쿠팡 판매처 정보를 따릅니다'
     },
     {
       id: 'sprayer',
       icon: 'ico-spray',
       tag: '소독·방역',
-      name: '툴앤툴 피톤치드 연무기 케어로 S-40G',
-      summary: '피톤치드 연무액(500ml)과 함께 쓰는 휴대용 연무 소독기. 전실·축사 내부 공간을 연무 입자로 소독할 때 씁니다.',
-      points: ['본체 S-40G + 피톤치드 연무액 500ml 구성', '연무 입자 크기와 분사 시간', '전원·배터리 방식과 세척·보관 편의성'],
+      name: '피톤치드 연무기 S-40G',
+      summary: '피톤치드 연무액과 함께 쓰는 휴대용 연무 소독기.',
       image: 'images/tool-sprayer.jpg',
       alt: '툴앤툴 피톤치드 연무기 케어로 S-40G 본체와 연무액 500ml 병',
       url: 'https://link.coupang.com/a/jJWgYY3tam',
@@ -3109,9 +3121,8 @@ window.PIG_SOLUTION = {
       id: 'boots',
       icon: 'ico-boot',
       tag: '개인 보호',
-      name: '축산용 미끄럼방지 방역장화',
-      summary: '전실과 축사를 오갈 때 미끄럼과 오염 확산을 줄이는 장화. 축사별로 구분해 사용하기 좋습니다.',
-      points: ['발바닥 미끄럼 방지 패턴', '세척·소독이 쉬운 소재', '사이즈와 통 길이'],
+      name: '축산용 방역장화',
+      summary: '전실과 축사를 오갈 때 미끄럼과 오염을 줄이는 장화.',
       image: 'images/tool-boots.jpg',
       alt: '축산용 미끄럼방지 방역장화 한 켤레(남색)',
       url: 'https://link.coupang.com/a/jJWQc3anzo',
@@ -3123,8 +3134,7 @@ window.PIG_SOLUTION = {
       icon: 'ico-paddle',
       tag: '사양·출하 관리',
       name: '돼지 몰이채',
-      summary: '돼지 사양·출하·이동 때 원하는 방향으로 유도하는 몰이용 패들. 좁은 통로와 계근대 주변에서 돼지 동선을 잡을 때 씁니다.',
-      points: ['채 길이와 판 크기·무게', '판·손잡이 소재와 휘어짐 강도', '세척·소독하기 쉬운 마감'],
+      summary: '사양·출하·이동 때 돼지 동선을 잡는 몰이용 패들.',
       image: 'images/tool-paddle.jpg',
       alt: '빨간색 돼지 몰이채(가축 몰이 패들)',
       url: 'https://link.coupang.com/a/jJWjeOcCIK',
@@ -3135,11 +3145,10 @@ window.PIG_SOLUTION = {
       id: 'hygro',
       icon: 'ico-thermo',
       tag: '환경 계측',
-      name: '축사용 온습도계',
-      summary: '돈사와 전실의 온도·습도를 수시로 확인하는 디지털 온습도계. 겨울철 일교차와 결로 위험, 환기 상태를 점검할 때 씁니다.',
-      points: ['온도·습도 측정 범위와 정확도', '최고·최저값 표시와 알림 기능', '설치 방식(거치·벽걸이)과 전원'],
+      name: '아날로그 온습도계',
+      summary: '벽에 걸어 두고 한눈에 읽는 바늘식 온습도계.',
       image: 'images/tool-hygro.jpg',
-      alt: 'CAS 디지털 온습도계 T025 제품 사진',
+      alt: '아날로그 온습도계(원형 바늘식) 제품 사진',
       url: 'https://link.coupang.com/a/jJWG3gSEsm',
       placeholder: false,
       note: '가격·재고·배송 조건은 쿠팡 판매처 정보를 따릅니다'
@@ -3148,9 +3157,8 @@ window.PIG_SOLUTION = {
       id: 'coverall',
       icon: 'ico-coverall',
       tag: '개인 보호',
-      name: '가드맨 PP 원피스 작업복 (일회용 방호복)',
-      summary: '외부 방문객·수리 기사·차량 기사가 농장에 들어올 때 착용하고 폐기하는 가드맨 PP 부직포 원피스형 일회용 방호복.',
-      points: ['PP 부직포 소재와 투습성', '지퍼·후드·발목 마감', '색상·사이즈와 포장 수량'],
+      name: '가드맨 PP 방호복',
+      summary: '농장에 들어오는 외부인용 일회용 PP 원피스 방호복.',
       image: 'images/tool-coverall.jpg',
       alt: '가드맨 PP 원피스 작업복 4색(회색·파랑·흰색·분홍)',
       url: 'https://link.coupang.com/a/jJWyrEkW9k',
@@ -3169,7 +3177,7 @@ window.PIG_SOLUTION = {
     enabled: true,
     eyebrow: '겨울 현장 · 쿠팡 파트너스',
     title: '겨울 현장 방한 추천템',
-    subtitle: '이른 아침 돈사 점검과 출하·방역 동선에서 체감 온도를 지켜 주는 방한용품 3가지를 모았습니다. 버튼을 누르면 쿠팡 특가·검색 페이지로 이동합니다.',
+    subtitle: '이른 아침 돈사 점검과 출하·방역 동선을 지켜 주는 방한용품 3가지. 사진이나 버튼을 누르면 쿠팡으로 이동합니다.',
     ctaLabel: '쿠팡에서 보기',
     note: '가격·재고·배송 조건은 쿠팡 판매처 정보를 따릅니다.',
     disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
@@ -3179,7 +3187,7 @@ window.PIG_SOLUTION = {
         emoji: '🎧',
         badge: '겨울 현장 필수',
         name: '밴드형 기모 귀마개',
-        summary: '모자·안전모 착용 시 걸리지 않는 밴드형 귀마개. 돈사 안팎을 오가는 겨울 점검 동선에서 귀를 보온해 줍니다.',
+        summary: '모자·안전모에 걸리지 않는 밴드형 귀마개.',
         image: 'images/pick-earmuffs.jpg',
         alt: '밴드형 기모 귀마개(검정색) 제품 사진',
         url: 'https://link.coupang.com/a/jJrI52I5h6'
@@ -3189,7 +3197,7 @@ window.PIG_SOLUTION = {
         emoji: '🧣',
         badge: '겨울 현장 필수',
         name: '기모 넥워머',
-        summary: '목과 턱을 감싸 찬 바람을 막아 주는 기모 넥워머. 방한모·귀마개와 함께 쓰면 좋습니다.',
+        summary: '목과 턱을 감싸 찬 바람을 막아 주는 기모 넥워머.',
         image: 'images/pick-neckwarmer.jpg',
         alt: '기모 넥워머 두 벌(회색·네이비) 제품 사진',
         url: 'https://link.coupang.com/a/jJrLHCA7Ns'
@@ -3199,7 +3207,7 @@ window.PIG_SOLUTION = {
         emoji: '🔥',
         badge: '겨울 현장 필수',
         name: '핫팩',
-        summary: '주머니에 넣어 쓰는 간편 핫팩. 이른 아침 돈사 점검과 출하 작업 때 체온 유지에 도움이 됩니다.',
+        summary: '주머니에 넣어 쓰는 간편 핫팩.',
         image: 'images/pick-hotpack.jpg',
         alt: '일회용 파우치 핫팩(HOT PACK) 제품 사진',
         url: 'https://link.coupang.com/a/jJrO1jdBMj'

@@ -589,6 +589,7 @@ a.breaking-main:focus-visible { outline-offset: -3px; }
 }
 .snap-sub { margin-top: 6px; font-size: .72rem; color: var(--ink-3); line-height: 1.5; }
 .snap-sub .up { color: var(--accent); font-weight: 600; }
+.snap-mini { display: none; }
 
 /* ---------- 9. Main layout ---------- */
 .layout {
@@ -805,8 +806,6 @@ a.breaking-main:focus-visible { outline-offset: -3px; }
 .timeline { display: grid; gap: 0; }
 .timeline-item {
   position: relative;
-  display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 10px;
-  padding: 9px 0 9px 16px;
   border-left: 1px solid var(--line);
   margin-left: 4px;
 }
@@ -815,7 +814,19 @@ a.breaking-main:focus-visible { outline-offset: -3px; }
   width: 7px; height: 7px; border-radius: 50%;
   background: var(--line-strong);
   box-shadow: 0 0 0 3px var(--surface);
+  z-index: 1;
 }
+.tl-link, .tl-row {
+  display: grid; grid-template-columns: 46px minmax(0, 1fr) 16px; gap: 8px; align-items: center;
+  padding: 8px 4px 8px 14px;
+  color: inherit; text-decoration: none;
+}
+.tl-row { grid-template-columns: 46px minmax(0, 1fr); }
+.tl-link { border-radius: 0 var(--r-sm) var(--r-sm) 0; transition: background .15s; }
+.tl-link:hover { background: var(--surface-2); }
+.tl-link:hover .timeline-text { color: var(--brand-deep); }
+.tl-arrow { font-size: .8rem; line-height: 1; color: var(--ink-3); text-align: right; transition: color .15s, transform .15s; }
+.tl-link:hover .tl-arrow { color: var(--brand); transform: translateX(2px); }
 .timeline-item.is-now::before { background: var(--accent); }
 .timeline-item.is-next::before { background: var(--brand); }
 .timeline-date { font-size: .72rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; padding-top: 1px; }
@@ -903,59 +914,64 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
 
 /* ---------- 13. Tools (affiliate) ---------- */
 .tools {
-  margin-top: clamp(44px, 6vw, 72px);
-  padding-top: clamp(28px, 4vw, 40px);
+  margin-top: clamp(28px, 4vw, 48px);
+  padding-top: clamp(18px, 2.6vw, 28px);
+  padding-bottom: clamp(14px, 2vw, 24px);
   border-top: 2px solid var(--ink);
 }
 .tools-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 .tools-head .eyebrow { color: var(--brand); }
 .tools-head .eyebrow::before { background: var(--brand); }
 .tools-title {
-  margin-top: 10px;
+  margin-top: 6px;
   font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 2.6vw, 2rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.3;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.3;
 }
-.tools-sub { margin-top: 10px; max-width: 46em; font-size: .9rem; line-height: 1.7; color: var(--ink-2); }
+.tools-sub { margin-top: 6px; max-width: 46em; font-size: .84rem; line-height: 1.6; color: var(--ink-2); }
 .tools-count { font-size: .76rem; color: var(--ink-3); white-space: nowrap; }
 
 .disclosure {
-  display: flex; gap: 12px; align-items: flex-start;
-  margin-top: 18px; padding: 12px 16px;
+  display: flex; gap: 10px; align-items: flex-start;
+  margin-top: 10px; padding: 9px 14px;
   background: var(--sand);
   border-radius: var(--r-md);
-  font-size: .76rem; line-height: 1.6; color: var(--ink-2);
+  font-size: .74rem; line-height: 1.55; color: var(--ink-2);
 }
-.disclosure svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--ink-2); }
+.disclosure svg { flex: none; width: 15px; height: 15px; margin-top: 2px; color: var(--ink-2); }
 .disclosure strong { color: var(--ink); }
 .disclosure .note { display: block; margin-top: 2px; color: var(--ink-3); font-size: .7rem; }
-.disclosure.is-bottom { margin-top: 14px; background: transparent; border: 1px solid var(--line); }
+.disclosure.is-bottom { margin-top: 10px; background: transparent; border: 1px solid var(--line); }
 
 .tools-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 22px;
+  gap: 12px;
+  margin-top: 12px;
 }
 .product {
   display: flex; flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  padding: 20px 20px 18px;
+  padding: 12px 12px 10px;
   transition: transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s;
 }
 .product:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
 .product-media {
   position: relative;
-  margin: -20px -20px 0;
-  aspect-ratio: 16 / 10;
+  display: block;
+  margin: -12px -12px 0;
+  aspect-ratio: 5 / 2;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0;
   background: #FFFFFF;
+  cursor: pointer;
 }
-.product-photo { display: block; width: 100%; height: 100%; object-fit: contain; background: #FFFFFF; }
-.product-media + .product-top { margin-top: 14px; }
+.product-photo { display: block; width: 100%; height: 100%; object-fit: contain; background: #FFFFFF; transition: transform .2s var(--ease); }
+.product-media:hover .product-photo { transform: scale(1.035); }
+.product-media:focus-visible, .wp-media:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.product-media + .product-top { margin-top: 10px; }
 .product-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .product-icon {
   width: 42px; height: 42px; border-radius: 10px;
@@ -972,12 +988,14 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   white-space: nowrap;
 }
 .product-name {
-  margin-top: 14px;
+  margin-top: 10px;
   font-family: var(--font-serif);
-  font-size: 1.1rem; font-weight: 700; line-height: 1.42; letter-spacing: -0.025em;
+  font-size: 1.04rem; font-weight: 700; line-height: 1.38; letter-spacing: -0.025em;
 }
-.product-sum { margin-top: 8px; font-size: .83rem; line-height: 1.65; color: var(--ink-2); }
-.product-points { margin-top: 12px; display: grid; gap: 5px; }
+.product-name a, .wp-name a { color: inherit; text-decoration: none; }
+.product-name a:hover, .wp-name a:hover { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 3px; }
+.product-sum { margin-top: 4px; font-size: .8rem; line-height: 1.5; color: var(--ink-2); }
+.product-points { display: none; }
 .product-points li {
   position: relative; padding-left: 15px;
   font-size: .77rem; line-height: 1.55; color: var(--ink-2);
@@ -987,10 +1005,11 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid var(--brand);
 }
 .product-foot {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-  margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line);
 }
-.product-note { font-size: .69rem; color: var(--ink-3); line-height: 1.45; }
+.product-note { font-size: .66rem; color: var(--ink-3); line-height: 1.4; }
+.product .btn-outline { min-height: 32px; padding: 0 12px; font-size: .78rem; }
 .chip {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 4px 9px; border-radius: 999px;
@@ -1001,35 +1020,35 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
 .chip.is-live { background: var(--brand-tint); color: var(--brand); }
 
 /* ---------- 13a. 겨울 현장 방한 추천템 (쿠팡 파트너스) ---------- */
-.winter-picks { padding-bottom: clamp(26px, 3.4vw, 38px); }
+.winter-picks { padding-bottom: clamp(14px, 2vw, 22px); }
 .wp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 .wp-head .eyebrow { color: var(--brand); }
 .wp-head .eyebrow::before { background: var(--brand); }
 .wp-title {
-  margin-top: 10px;
+  margin-top: 6px;
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.7vw, 2.05rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.3;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.3;
 }
-.wp-sub { margin-top: 10px; max-width: 46em; font-size: .9rem; line-height: 1.7; color: var(--ink-2); }
+.wp-sub { margin-top: 6px; max-width: 46em; font-size: .84rem; line-height: 1.55; color: var(--ink-2); }
 .wp-count { font-size: .76rem; color: var(--ink-3); white-space: nowrap; }
 
 .wp-disclosure {
   display: flex; gap: 10px; align-items: flex-start;
-  margin-top: 16px; padding: 12px 16px;
+  margin-top: 10px; padding: 9px 14px;
   background: var(--accent-tint);
   border-left: 4px solid var(--accent);
   border-radius: 0 var(--r-md) var(--r-md) 0;
-  font-size: .82rem; line-height: 1.62; color: var(--ink);
+  font-size: .78rem; line-height: 1.55; color: var(--ink);
   word-break: keep-all; overflow-wrap: anywhere;
 }
-.wp-disclosure svg { flex: none; width: 17px; height: 17px; margin-top: 2px; color: var(--accent-deep); }
+.wp-disclosure svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--accent-deep); }
 .wp-disclosure strong { color: var(--accent-deep); font-weight: 800; }
 
 .wp-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 18px;
+  gap: 12px;
+  margin-top: 12px;
 }
 .wp-card {
   display: flex; flex-direction: column;
@@ -1038,20 +1057,23 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   border: 1px solid var(--line);
   border-top: 3px solid var(--brand);
   border-radius: var(--r-lg);
-  padding: 18px 18px 16px;
+  padding: 12px 12px 10px;
   transition: transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s;
 }
 .wp-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--line-strong); border-top-color: var(--brand); }
 .wp-media {
   position: relative;
-  margin: -18px -18px 0;
-  aspect-ratio: 16 / 10;
+  display: block;
+  margin: -12px -12px 0;
+  aspect-ratio: 5 / 2;
   overflow: hidden;
   border-radius: calc(var(--r-lg) - 3px) calc(var(--r-lg) - 3px) 0 0;
   background: #FFFFFF;
   border-bottom: 1px solid var(--line);
+  cursor: pointer;
 }
-.wp-photo { display: block; width: 100%; height: 100%; object-fit: contain; background: #FFFFFF; }
+.wp-photo { display: block; width: 100%; height: 100%; object-fit: contain; background: #FFFFFF; transition: transform .2s var(--ease); }
+.wp-media:hover .wp-photo { transform: scale(1.035); }
 .wp-media .wp-badge {
   position: absolute; top: 10px; right: 10px;
   box-shadow: 0 2px 10px rgba(17, 24, 39, .16);
@@ -1072,33 +1094,33 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   white-space: nowrap;
 }
 .wp-name {
-  margin-top: 13px;
+  margin-top: 10px;
   font-family: var(--font-serif);
-  font-size: 1.12rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.025em;
+  font-size: 1.04rem; font-weight: 700; line-height: 1.38; letter-spacing: -0.025em;
   color: var(--ink);
 }
 .wp-sum {
-  margin-top: 7px; flex: 1 1 auto;
-  font-size: .84rem; line-height: 1.65; color: var(--ink-2);
+  margin-top: 4px; flex: 1 1 auto;
+  font-size: .8rem; line-height: 1.5; color: var(--ink-2);
   word-break: keep-all;
 }
-.wp-foot { margin-top: 15px; padding-top: 13px; border-top: 1px dashed var(--line); }
+.wp-foot { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .wp-cta {
-  display: flex; align-items: center; justify-content: center; gap: 6px;
-  width: 100%; min-height: 44px; padding: 0 16px;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  width: 100%; min-height: 32px; padding: 0 12px;
   border-radius: 999px;
   background: var(--brand); color: #FFFFFF;
-  font-size: .88rem; font-weight: 700; letter-spacing: -0.01em;
+  font-size: .8rem; font-weight: 700; letter-spacing: -0.01em;
   text-align: center; white-space: nowrap;
   transition: background .15s, transform .15s, box-shadow .15s;
 }
 .wp-cta:hover { background: var(--brand-deep); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(11, 93, 59, .22); }
-.wp-arrow { font-size: .98rem; line-height: 1; }
-.wp-note { margin-top: 12px; font-size: .72rem; color: var(--ink-3); line-height: 1.5; }
+.wp-arrow { font-size: .9rem; line-height: 1; }
+.wp-note { margin-top: 8px; font-size: .7rem; color: var(--ink-3); line-height: 1.45; }
 
 .winter-picks + .tools-head {
-  margin-top: clamp(28px, 3.6vw, 40px);
-  padding-top: clamp(24px, 3vw, 32px);
+  margin-top: clamp(18px, 2.4vw, 28px);
+  padding-top: clamp(14px, 2vw, 22px);
   border-top: 1px solid var(--line);
 }
 
@@ -1900,11 +1922,11 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   .sec-note { white-space: normal; }
   .ad-feed { min-height: 84px; }
   .sidebar { grid-template-columns: minmax(0, 1fr); }
-  .tools-grid { grid-template-columns: minmax(0, 1fr); }
-  .wp-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .wp-card { padding: 16px 16px 14px; }
-  .wp-media { margin: -16px -16px 0; }
-  .wp-sub { font-size: .86rem; }
+  .tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
+  .wp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
+  .wp-card { padding: 6px 6px 7px; border-radius: 10px; border-top-width: 2px; }
+  .wp-media { margin: -6px -6px 0; aspect-ratio: 4 / 3; border-radius: 8px 8px 0 0; }
+  .wp-sub { font-size: .82rem; }
   .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .reader-bar { padding: 8px 8px; }
   .reader-brand span { display: none; }
@@ -1939,10 +1961,71 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
 }
 
 @media (max-width: 420px) {
-  .snapshot { grid-template-columns: minmax(0, 1fr); }
   .brand-mark { width: 40px; height: 40px; }
   .hero-actions .btn { flex: 1 1 auto; }
   .chart-card { padding: 18px 14px 14px; }
+}
+
+/* ---------- 18b. 모바일 컴팩트: 현장의 도구·방한 추천템 3열 / 시장지표 1×4 ---------- */
+@media (max-width: 720px) {
+  /* 섹션 헤더·패딩을 슬림하게 */
+  .tools { margin-top: 22px; padding-top: 16px; padding-bottom: 16px; }
+  .tools-title, .wp-title { margin-top: 4px; font-size: 1.25rem; }
+  .tools-sub, .wp-sub { margin-top: 4px; font-size: .8rem; line-height: 1.5; }
+  .winter-picks { padding-bottom: 8px; }
+  .winter-picks + .tools-head { margin-top: 14px; padding-top: 12px; }
+  .wp-disclosure, .disclosure { margin-top: 8px; padding: 8px 10px; font-size: .7rem; line-height: 1.5; }
+  .wp-disclosure svg, .disclosure svg { width: 14px; height: 14px; }
+  .wp-note { margin-top: 6px; font-size: .66rem; }
+
+  /* 도구 6종 카드: 사진(클릭→쿠팡) + 짧은 이름(2줄) + 작은 버튼 */
+  .product { padding: 6px 6px 7px; border-radius: 10px; }
+  .product-media { margin: -6px -6px 0; aspect-ratio: 4 / 3; border-radius: 8px 8px 0 0; }
+  .product-name, .wp-name {
+    margin-top: 6px; text-align: center;
+    font-size: clamp(.68rem, 2.9vw, .8rem); line-height: 1.3; letter-spacing: -.02em;
+    word-break: keep-all;
+  }
+  .product-name a, .wp-name a {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    min-height: 2.6em;
+  }
+  .product-sum, .product-note, .wp-sum, .wp-badge { display: none; }
+  .product-foot, .wp-foot {
+    margin-top: 5px; padding-top: 0; border-top: 0; justify-content: center;
+  }
+  .product .btn-outline {
+    min-height: 24px; padding: 0 4px; width: 100%; border-radius: 999px;
+    font-size: clamp(.58rem, 2.5vw, .72rem); letter-spacing: -.02em;
+  }
+  .wp-cta {
+    min-height: 24px; padding: 0 4px; gap: 2px;
+    font-size: clamp(.58rem, 2.5vw, .72rem); letter-spacing: -.02em;
+  }
+  .wp-arrow { font-size: .72rem; }
+}
+
+/* 시장지표 4장: 모바일 1행 × 4열 미니 카드 */
+@media (max-width: 520px) {
+  .snapshot { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 16px; }
+  .snap-card { padding: 8px 4px 7px; border-radius: 10px; text-align: center; }
+  .snap-card::before { width: 2px; }
+  .snap-k, .snap-v, .snap-sub { display: none; }
+  .snap-mini { display: block; min-width: 0; }
+  .sm-k {
+    font-size: clamp(.56rem, 2.5vw, .68rem); font-weight: 600; color: var(--ink-2); line-height: 1.25;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sm-v {
+    margin-top: 3px; font-family: var(--font-serif); font-weight: 700; letter-spacing: -.03em;
+    font-size: clamp(.82rem, 4vw, 1.02rem); line-height: 1.15; color: var(--ink);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .sm-s {
+    margin-top: 2px; font-size: clamp(.54rem, 2.35vw, .64rem); color: var(--ink-3); line-height: 1.25;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .snap-card.is-accent .sm-s { color: var(--down); font-weight: 700; }
 }
 
 /* ---------- 19. Reduced motion / print ---------- */
@@ -2104,8 +2187,13 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   .auc-facts { grid-template-columns: minmax(0, 1fr); }
   .auc-card { padding: 13px 13px 12px; }
   .auc-detail-card { padding: 14px 14px 13px; }
-  .auc-entry { padding: 12px 14px; }
-  .auc-entry-meta { font-size: .76rem; }
+  .auc-entry { margin-top: 10px; padding: 9px 12px; gap: 3px 10px; flex-wrap: nowrap; align-items: center; }
+  .auc-entry-kicker, .auc-entry-main span { display: none; }
+  .auc-entry-main { flex: 1 1 0; min-width: 0; gap: 0; }
+  .auc-entry-main strong { font-size: .95rem; }
+  .auc-entry-meta { font-size: .7rem; }
+  .auc-entry-go { font-size: .78rem; }
+  .auc-entry-go svg { width: 13px; height: 13px; }
   .auc-list-head .sec-note { white-space: normal; }
 }
 @media (max-width: 420px) {

@@ -99,7 +99,7 @@
 
 ## 현장 추천 장비·용품 (products) · 겨울 현장 방한 추천템 (affiliatePicks) 제품 사진 출처
 
-메인 `현장의 도구`(products 5종)와 `겨울 현장 방한 추천템`(affiliatePicks 3종) 카드 상단 사진 8장은 각 품목의 실물 제품 사진을 국내외 판매처의 상품 상세 이미지에서 내려받아, **880×550(16:10) 순백 배경**에 제품 전체가 잘리지 않도록 비율을 유지해 중앙 배치(`object-fit: contain`)하고 JPEG로 최적화한 것입니다. 외부 핫링크 없이 사이트의 `images/tool-*.jpg`·`images/pick-*.jpg`로 직접 호스팅합니다.
+메인 `현장의 도구`(products 6종)와 `겨울 현장 방한 추천템`(affiliatePicks 3종) 카드 상단 사진 9장은 각 품목의 실물 제품 사진을 국내외 판매처의 상품 상세 이미지에서 내려받아, **880×550(16:10) 순백 배경**에 제품 전체가 잘리지 않도록 비율을 유지해 중앙 배치(`object-fit: contain`)하고 JPEG로 최적화한 것입니다. 외부 핫링크 없이 사이트의 `images/tool-*.jpg`·`images/pick-*.jpg`로 직접 호스팅합니다.
 
 - 수집일: 2026-12-24
 - 가공: 흰 여백 자동 크롭 → 826×496 박스 안에 비율 유지 리사이즈 → 880×550 흰 배경 캔버스 중앙 배치 → JPEG(progressive, 품질 88) → 15~91KB
@@ -109,11 +109,12 @@
 
 | # | 품목 | 파일 | 사진 내용 | 원본 페이지 | 원본 이미지 URL |
 |---|------|------|-----------|-------------|------------------|
-| T1 | 툴앤툴 피톤치드 연무기 케어로 S-40G (`sprayer`) | `images/tool-sprayer.jpg` | S-40G 본체와 피톤치드 연무액 500ml 병 | https://item.gmarket.co.kr/Item?goodsCode=1608960625 | https://gdimg.gmarket.co.kr/1608960625/still/1000 |
-| T2 | 축산용 미끄럼방지 방역장화 (`boots`) | `images/tool-boots.jpg` | 보생 EVA 논슬립 장화 한 켤레(남색) | https://www.kindworkman.com/goods/goods_view.php?goodsNo=8610 | https://godomall-storage.cdn-nhncommerce.com/103a1fba348e99e71414bcb027dbcd10/goods/8610/image/detail/8610_detail_030.jpg |
-| T3 | 돼지 몰이채 (`paddle`) | `images/tool-paddle.jpg` | 빨간색 돼지 몰이 패들(손잡이 포함) | https://www.kerbl.com/en/product/pig-herding-paddle-1054508 | https://www.kerbl.com/_ipx/f_jpeg&q_80&fit_contain&b_%23fff&s_1200x630/dam/v/17GNTQpb/%3Fv=016CCB00CC3AE044C11B29F5A3423806C3884A5C |
-| T4 | 축사용 온습도계 (`hygro`) | `images/tool-hygro.jpg` | 카스 디지털 온습도계 T025 | https://item.gmarket.co.kr/Item?goodsCode=1548745397 | https://gdimg.gmarket.co.kr/1548745397/still/1000 |
-| T5 | 가드맨 PP 원피스 작업복 (`coverall`) | `images/tool-coverall.jpg` | 가드맨 PP 원피스 작업복 4색(회색·파랑·흰색·분홍) | https://item.gmarket.co.kr/Item?goodsCode=4694544805 | https://gdimg.gmarket.co.kr/4694544805/still/1000 |
+| T1 | 무선 온습도 데이터로거 (`sensor`) | `images/tool-sensor.jpg` | 티앤디(T&D) Thermo Recorder TR-72nw(LCD 표시부)와 외장 온습도 센서 프로브 | https://item.gmarket.co.kr/Item?goodsCode=3985392693 | https://gdimg.gmarket.co.kr/3985392693/still/1000 |
+| T2 | 툴앤툴 피톤치드 연무기 케어로 S-40G (`sprayer`) | `images/tool-sprayer.jpg` | S-40G 본체와 피톤치드 연무액 500ml 병 | https://item.gmarket.co.kr/Item?goodsCode=1608960625 | https://gdimg.gmarket.co.kr/1608960625/still/1000 |
+| T3 | 축산용 미끄럼방지 방역장화 (`boots`) | `images/tool-boots.jpg` | 보생 EVA 논슬립 장화 한 켤레(남색) | https://www.kindworkman.com/goods/goods_view.php?goodsNo=8610 | https://godomall-storage.cdn-nhncommerce.com/103a1fba348e99e71414bcb027dbcd10/goods/8610/image/detail/8610_detail_030.jpg |
+| T4 | 돼지 몰이채 (`paddle`) | `images/tool-paddle.jpg` | 빨간색 돼지 몰이 패들(손잡이 포함) | https://www.kerbl.com/en/product/pig-herding-paddle-1054508 | https://www.kerbl.com/_ipx/f_jpeg&q_80&fit_contain&b_%23fff&s_1200x630/dam/v/17GNTQpb/%3Fv=016CCB00CC3AE044C11B29F5A3423806C3884A5C |
+| T5 | 축사용 온습도계 (`hygro`) | `images/tool-hygro.jpg` | 판다고(PANDAGO) DBO-502 원형 아날로그 온습도계(바늘식, 벽걸이) | https://item.gmarket.co.kr/Item?goodsCode=4724357833 | https://gdimg.gmarket.co.kr/4724357833/still/1000 |
+| T6 | 가드맨 PP 원피스 작업복 (`coverall`) | `images/tool-coverall.jpg` | 가드맨 PP 원피스 작업복 4색(회색·파랑·흰색·분홍) | https://item.gmarket.co.kr/Item?goodsCode=4694544805 | https://gdimg.gmarket.co.kr/4694544805/still/1000 |
 
 ### 겨울 현장 방한 추천템 (affiliatePicks)
 
@@ -124,4 +125,6 @@
 | A3 | 핫팩 (`hotpack`) | `images/pick-hotpack.jpg` | 일회용 파우치 핫팩(HOT PACK) | https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1395018 | https://image3.compuzone.co.kr/img/product_img/2026/1102/1395018/1395018_600.jpg |
 
 - 이전 Pexels 연출 사진(인물 착용 컷·휴대용 손난로 대체 컷)은 2026-12-24에 위 제품 실물 사진으로 모두 교체했습니다.
+- T1 `sensor`(무선 온습도 데이터로거): 연결한 쿠팡 파트너스 상품(상품번호 6439423644, `https://link.coupang.com/a/jJX15t1MYK`)은 쿠팡 페이지가 자동 접근을 403으로 차단해 상품 사진을 확인할 수 없었습니다. 그래서 같은 품목(무선 온습도 데이터로거)의 대표 실물 제품 컷으로 대체해 두었습니다. 실제 링크 상품의 사진을 확인하면 교체해 주세요.
+- T5 `hygro`(축사용 온습도계): 2026-12-24에 카스 디지털 온습도계 T025 사진을 판다고 DBO-502 **아날로그(원형 바늘식) 온습도계** 실물 사진으로 교체하고 카드 문구도 아날로그 기준으로 고쳤습니다.
 - OG 공유 썸네일 `images/og-dongalab-v11.jpg`(1200×630)는 확정 배너 `downloads/dongalab_banner_v11_tail_only.png`를 순백 배경에 중앙 배치해 제작했습니다.
