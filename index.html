@@ -208,17 +208,15 @@
             <div id="result-bar"></div>
             <div class="feed-grid" id="feed"></div>
           </section>
-          <!-- PC(1024px+): 뉴스 피드 바로 아래 컴팩트 겨울 방한 추천템 3종 (app.js renderContentWinter) -->
-          <div class="content-winter" id="content-winter" aria-label="겨울 현장 방한 추천템"></div>
-          <!-- PC(1024px+): 방한 추천템 바로 아래 컴팩트 방역 용품 6종 (app.js renderContentTools) — 1023px 이하는 #tools 전체폭 섹션 사용 -->
-          <div class="content-tools" id="content-tools" aria-label="축사 환경 점검과 방역 용품"></div>
+          <!-- PC(1024px+): 뉴스 피드 아래 통합 섹션 '현장의 도구 · 추천 용품' 9종 3열×3줄 (app.js renderToolsUnified) — 1023px 이하는 #tools 전체폭 섹션 사용 -->
+          <div class="content-tools" id="content-tools" aria-label="현장의 도구 · 추천 용품"></div>
         </div>
         <aside class="sidebar" id="sidebar" aria-label="시장 일정과 구독"></aside>
       </div>
     </div>
 
-    <!-- 현장 추천: 겨울 방한 추천템(쿠팡 파트너스) + 장비·용품 (제휴) — app.js renderTools 가 그림 -->
-    <section class="tools" id="tools" aria-label="겨울 현장 방한 추천템과 현장 추천 장비·용품"></section>
+    <!-- 현장의 도구 · 추천 용품 9종 통합 섹션(쿠팡 파트너스) — PC는 좌측 #content-tools, 1023px 이하는 이 #tools 자리 — app.js renderToolsUnified 가 그림 -->
+    <section class="tools" id="tools" aria-label="현장의 도구 · 추천 용품"></section>
 
     <!-- 함께 보는 참고 사이트: 공식·실무 바로가기 8곳 (app.js renderRefs) — 푸터 바로 위 전체 폭 슬림 섹션 -->
     <section class="refs" id="refs" aria-label="함께 보는 참고 사이트"></section>

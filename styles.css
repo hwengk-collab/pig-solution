@@ -1013,18 +1013,6 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   padding-bottom: clamp(14px, 2vw, 24px);
   border-top: 2px solid var(--ink);
 }
-.tools-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-.tools-head .eyebrow { color: var(--brand); }
-.tools-head .eyebrow::before { background: var(--brand); }
-.tools-title {
-  margin-top: 6px;
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2.2vw, 1.7rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3;
-}
-.tools-sub { margin-top: 6px; max-width: 46em; font-size: .84rem; line-height: 1.6; color: var(--ink-2); }
-.tools-count { font-size: .76rem; color: var(--ink-3); white-space: nowrap; }
-.tools-note { margin-top: 10px; font-size: .7rem; color: var(--ink-3); line-height: 1.45; }
-
 .disclosure {
   display: flex; gap: 10px; align-items: flex-start;
   margin-top: 10px; padding: 9px 14px;
@@ -1037,75 +1025,6 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
 .disclosure .note { display: block; margin-top: 2px; color: var(--ink-3); font-size: .7rem; }
 .disclosure.is-bottom { margin-top: 10px; background: transparent; border: 1px solid var(--line); }
 
-.tools-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 12px;
-}
-.product {
-  display: flex; flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  padding: 12px 12px 10px;
-  transition: border-color .18s;
-}
-.product:hover { border-color: var(--line-strong); }
-.product-media {
-  position: relative;
-  display: block;
-  margin: -12px -12px 0;
-  aspect-ratio: 5 / 2;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-  border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0;
-  background: #FFFFFF;
-  cursor: pointer;
-}
-.product-photo { display: block; width: 100%; height: 100%; object-fit: contain; background: #FFFFFF; transition: transform .2s var(--ease); }
-.product-media:hover .product-photo { transform: scale(1.035); }
-.product-media:focus-visible, .wp-media:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
-.product-media + .product-top { margin-top: 10px; }
-.product-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.product-icon {
-  width: 42px; height: 42px; border-radius: 4px;
-  display: grid; place-items: center;
-  background: var(--brand-tint);
-  color: var(--brand);
-}
-.product-icon svg { width: 22px; height: 22px; }
-.product-tag {
-  font-size: .68rem; font-weight: 600; letter-spacing: 0.04em;
-  color: var(--ink-2);
-  padding: 2px 6px; border: 1px solid var(--line); border-radius: 2px;
-  background: transparent;
-  white-space: nowrap;
-}
-.product-name {
-  margin-top: 10px;
-  font-family: var(--font-serif);
-  font-size: 1.04rem; font-weight: 500; line-height: 1.38; letter-spacing: -0.02em;
-}
-.product-name a, .wp-name a { color: inherit; text-decoration: none; }
-.product-name a:hover, .wp-name a:hover { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 3px; }
-.product-sum { margin-top: 4px; font-size: .8rem; line-height: 1.5; color: var(--ink-2); }
-.product-points { display: none; }
-.product-points li {
-  position: relative; padding-left: 15px;
-  font-size: .77rem; line-height: 1.55; color: var(--ink-2);
-}
-.product-points li::before {
-  content: ""; position: absolute; left: 0; top: .52em;
-  width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid var(--brand);
-}
-.product-foot {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-  margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line);
-}
-.product-note { font-size: .66rem; color: var(--ink-3); line-height: 1.4; }
-.product .btn-outline { min-height: 32px; padding: 0 12px; font-size: .78rem; }
-.product-foot .btn-outline { margin-left: auto; }
 .chip {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 2px 6px; border-radius: 2px;
@@ -1115,167 +1034,51 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
 .chip svg { width: 11px; height: 11px; }
 .chip.is-live { background: var(--brand-tint); color: var(--brand); }
 
-/* ---------- 13a. 겨울 현장 방한 추천템 (쿠팡 파트너스) ---------- */
-.winter-picks { padding-bottom: clamp(14px, 2vw, 22px); }
-.wp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-.wp-head .eyebrow { color: var(--brand); }
-.wp-head .eyebrow::before { background: var(--brand); }
-.wp-title {
-  margin-top: 6px;
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2.2vw, 1.7rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3;
-}
-.wp-sub { margin-top: 6px; max-width: 46em; font-size: .84rem; line-height: 1.55; color: var(--ink-2); }
-.wp-count { font-size: .76rem; color: var(--ink-3); white-space: nowrap; }
-
-.wp-disclosure {
-  display: flex; gap: 10px; align-items: flex-start;
-  margin-top: 10px; padding: 9px 14px;
-  background: var(--accent-tint);
-  border-left: 4px solid var(--accent);
-  border-radius: 0 var(--r-md) var(--r-md) 0;
-  font-size: .78rem; line-height: 1.55; color: var(--ink);
+/* ---------- 13a. 현장의 도구 · 추천 용품 9종 통합 섹션 (2026-12-25)
+   방한 추천템 3종 + 방역·점검 용품 6종을 같은 크기 슬림 카드 3열 × 3줄로 통합.
+   PC(1024px+): 뉴스 피드 아래 좌측 메인 컬럼(#content-tools)에 표시하고 하단 #tools 는 숨김(중복 0).
+   1023px 이하: 하단 #tools 섹션에서 3열 × 3줄 컴팩트로 표시(≤720px 세로 슬림 카드). */
+.content-tools { display: none; }
+.tools-compact .ut-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.tools-compact .eyebrow { font-size: .68rem; letter-spacing: .1em; line-height: 1.3; color: var(--brand); }
+.tools-compact .eyebrow::before { background: var(--brand); width: 12px; }
+.ut-title { margin-top: 2px; font-family: var(--font-serif); font-size: 1.14rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
+.ut-count { font-size: .7rem; color: var(--ink-3); white-space: nowrap; }
+.tools-compact .disclosure {
+  margin-top: 6px; padding: 5px 10px;
+  background: var(--accent-tint); border-left: 4px solid var(--accent); border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: .68rem; line-height: 1.45; color: var(--ink);
   word-break: keep-all; overflow-wrap: anywhere;
 }
-.wp-disclosure svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--accent-deep); }
-.wp-disclosure strong { color: var(--accent-deep); font-weight: 800; }
+.tools-compact .disclosure svg { width: 12px; height: 12px; margin-top: 2px; color: var(--accent-deep); }
+.tools-compact .disclosure strong { color: var(--accent-deep); font-weight: 800; }
+.ut-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 7px; }
+.pt-card {
+  display: grid; grid-template-columns: 58px minmax(0, 1fr); column-gap: 8px; align-items: center;
+  min-width: 0; padding: 5px 7px;
+  background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--brand); border-radius: var(--r-sm);
+  transition: border-color .15s;
+}
+.pt-card:hover { border-color: var(--line-strong); border-top-color: var(--brand); }
+.pt-media { display: block; width: 58px; height: 46px; overflow: hidden; background: #FFFFFF; border: 1px solid var(--line); border-radius: 2px; cursor: pointer; }
+.pt-photo { display: block; width: 100%; height: 100%; object-fit: contain; background: #FFFFFF; transition: transform .2s var(--ease); }
+.pt-media:hover .pt-photo { transform: scale(1.04); }
+.pt-media:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.pt-body { min-width: 0; }
+.pt-name { margin: 0; font-family: var(--font-serif); font-size: .8rem; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pt-name a { color: inherit; text-decoration: none; }
+.pt-name a:hover { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 2px; }
+.pt-sum { margin-top: 1px; font-size: .68rem; line-height: 1.35; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pt-foot { margin-top: 3px; }
+.pt-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 20px; padding: 0 8px; border-radius: 2px; background: var(--brand); color: #FFFFFF; font-size: .66rem; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; transition: background .15s; }
+.pt-cta:hover { background: var(--brand-deep); }
+.ut-note { margin-top: 5px; font-size: .64rem; color: var(--ink-3); line-height: 1.4; }
 
-.wp-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 12px;
-}
-.wp-card {
-  display: flex; flex-direction: column;
-  min-width: 0;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--brand);
-  border-radius: var(--r-lg);
-  padding: 12px 12px 10px;
-  transition: border-color .18s;
-}
-.wp-card:hover { border-color: var(--line-strong); border-top-color: var(--brand); }
-.wp-media {
-  position: relative;
-  display: block;
-  margin: -12px -12px 0;
-  aspect-ratio: 5 / 2;
-  overflow: hidden;
-  border-radius: calc(var(--r-lg) - 3px) calc(var(--r-lg) - 3px) 0 0;
-  background: #FFFFFF;
-  border-bottom: 1px solid var(--line);
-  cursor: pointer;
-}
-.wp-photo { display: block; width: 100%; height: 100%; object-fit: contain; background: #FFFFFF; transition: transform .2s var(--ease); }
-.wp-media:hover .wp-photo { transform: scale(1.035); }
-.wp-media .wp-badge {
-  position: absolute; top: 10px; right: 10px;
-}
-.wp-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.wp-icon {
-  flex: none; width: 46px; height: 46px; border-radius: 4px;
-  display: grid; place-items: center;
-  background: var(--brand-tint);
-  font-size: 1.4rem; line-height: 1;
-}
-.wp-badge {
-  display: inline-flex; align-items: center;
-  min-width: 0;
-  padding: 2px 6px; border-radius: 2px;
-  background: #FFFFFF; color: var(--accent-deep); border: 1px solid #F3C1B8;
-  font-size: .7rem; font-weight: 600; letter-spacing: 0.01em; line-height: 1.4;
-  white-space: nowrap;
-}
-.wp-name {
-  margin-top: 10px;
-  font-family: var(--font-serif);
-  font-size: 1.04rem; font-weight: 500; line-height: 1.38; letter-spacing: -0.02em;
-  color: var(--ink);
-}
-.wp-sum {
-  margin-top: 4px; flex: 1 1 auto;
-  font-size: .8rem; line-height: 1.5; color: var(--ink-2);
-  word-break: keep-all;
-}
-.wp-foot { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
-.wp-cta {
-  display: flex; align-items: center; justify-content: center; gap: 5px;
-  width: 100%; min-height: 32px; padding: 0 12px;
-  border-radius: 3px;
-  background: var(--brand); color: #FFFFFF;
-  font-size: .8rem; font-weight: 600; letter-spacing: -0.01em;
-  text-align: center; white-space: nowrap;
-  transition: background .15s;
-}
-.wp-cta:hover { background: var(--brand-deep); }
-.wp-arrow { font-size: .9rem; line-height: 1; }
-.wp-note { margin-top: 8px; font-size: .7rem; color: var(--ink-3); line-height: 1.45; }
-
-.winter-picks + .tools-head {
-  margin-top: clamp(18px, 2.4vw, 28px);
-  padding-top: clamp(14px, 2vw, 22px);
-  border-top: 1px solid var(--line);
-}
-
-/* ---------- 13a-1. PC 메인 컬럼 컴팩트 방한 추천템 (2026-12-24)
-   PC(1024px+): 뉴스 피드 바로 아래 #content-winter 에 3열 슬림 카드로 배치하고,
-   #tools 안의 복사본(.winter-picks-fallback)은 숨긴다. 1023px 이하는 복사본을 그대로 사용(모바일 3열 유지). */
-.content-winter { display: none; }
-@media (min-width: 1024px) {
-  .content-winter { display: block; }
-  .content-winter .winter-picks { margin-top: 30px; padding-top: 18px; padding-bottom: 0; border-top: 2px solid var(--ink); }
-  .content-winter .wp-head { align-items: baseline; gap: 10px; }
-  .content-winter .wp-title { margin-top: 3px; font-size: 1.2rem; }
-  .content-winter .wp-sub { margin-top: 3px; font-size: .78rem; }
-  .content-winter .wp-disclosure { margin-top: 8px; padding: 7px 12px; font-size: .72rem; }
-  .content-winter .wp-grid { gap: 10px; margin-top: 10px; }
-  .content-winter .wp-card { padding: 10px 10px 9px; }
-  .content-winter .wp-media { margin: -10px -10px 0; }
-  .content-winter .wp-name { margin-top: 7px; font-size: .95rem; }
-  .content-winter .wp-sum { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .76rem; line-height: 1.45; }
-  .content-winter .wp-cta { min-height: 30px; font-size: .76rem; }
-  .content-winter .wp-note { margin-top: 7px; font-size: .66rem; }
-  .winter-picks-fallback { display: none !important; }
-}
-
-/* ---------- 13a-2. PC 메인 컬럼 컴팩트 방역 용품 6종 (2026-12-24)
-   PC(1024px+): 뉴스 피드 → 방한 추천템 바로 아래에 3×2 슬림 카드로 배치해 오른쪽 사이드바와 하단 높이를 맞추고,
-   하단 전체 폭 #tools 섹션은 숨긴다(중복 노출 0). 1023px 이하는 #tools 섹션(3열 컴팩트)을 그대로 사용. */
-.content-tools { display: none; }
 @media (min-width: 1024px) {
   .content-tools { display: block; }
   #tools { display: none; }
-  .content-tools .tools-compact { margin-top: 16px; padding-top: 11px; border-top: 2px solid var(--ink); }
-  .ct-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-  .ct-head .eyebrow { font-size: .68rem; letter-spacing: .1em; line-height: 1.3; color: var(--brand); }
-  .ct-head .eyebrow::before { background: var(--brand); width: 12px; }
-  .ct-title { margin-top: 2px; font-family: var(--font-serif); font-size: 1.08rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
-  .ct-count { font-size: .7rem; color: var(--ink-3); white-space: nowrap; }
-  .content-tools .disclosure { margin-top: 6px; padding: 5px 10px; font-size: .68rem; line-height: 1.45; border-radius: 0 var(--r-sm) var(--r-sm) 0; }
-  .content-tools .disclosure svg { width: 12px; height: 12px; margin-top: 2px; }
-  .ct-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 7px; }
-  .pt-card {
-    display: grid; grid-template-columns: 58px minmax(0, 1fr); column-gap: 8px; align-items: center;
-    min-width: 0; padding: 5px 7px;
-    background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--brand); border-radius: var(--r-sm);
-    transition: border-color .15s;
-  }
-  .pt-card:hover { border-color: var(--line-strong); border-top-color: var(--brand); }
-  .pt-media { display: block; width: 58px; height: 46px; overflow: hidden; background: #FFFFFF; border: 1px solid var(--line); border-radius: 2px; cursor: pointer; }
-  .pt-photo { display: block; width: 100%; height: 100%; object-fit: contain; background: #FFFFFF; transition: transform .2s var(--ease); }
-  .pt-media:hover .pt-photo { transform: scale(1.04); }
-  .pt-media:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
-  .pt-body { min-width: 0; }
-  .pt-name { margin: 0; font-family: var(--font-serif); font-size: .8rem; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pt-name a { color: inherit; }
-  .pt-name a:hover { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 2px; }
-  .pt-sum { margin-top: 1px; font-size: .68rem; line-height: 1.35; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pt-foot { margin-top: 3px; }
-  .pt-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 20px; padding: 0 8px; border-radius: 2px; background: var(--brand); color: #FFFFFF; font-size: .66rem; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; transition: background .15s; }
-  .pt-cta:hover { background: var(--brand-deep); }
-  .ct-note { margin-top: 5px; font-size: .64rem; color: var(--ink-3); line-height: 1.4; }
+  .content-tools .tools-compact { margin-top: 30px; padding-top: 18px; border-top: 2px solid var(--ink); }
+  .content-tools .ut-title { font-size: 1.2rem; }
 }
 /* 좁은 PC(1024~1160px): 3열이 좁아지므로 썸네일·글자를 한 단계 줄여 제목 잘림을 막는다 */
 @media (min-width: 1024px) and (max-width: 1160px) {
@@ -1284,6 +1087,30 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   .pt-name { font-size: .74rem; }
   .pt-sum { font-size: .64rem; }
   .pt-cta { min-height: 19px; padding: 0 6px; font-size: .62rem; }
+}
+/* 1023px 이하(태블릿·모바일): #tools 섹션 안 통합 섹션 — 3열 그리드 유지(721~1023px은 가로 슬림 카드) */
+@media (max-width: 1023px) {
+  #tools .tools-compact { margin: 0; }
+  #tools .tools-compact .ut-title { font-size: 1.25rem; }
+}
+/* 모바일(≤720px): 3열 × 3줄 세로 슬림 카드 — 사진(클릭→쿠팡) + 이름 2줄 + short 1줄 + 작은 버튼 */
+@media (max-width: 720px) {
+  .tools-compact .ut-title { margin-top: 3px; font-size: 1.2rem; }
+  .tools-compact .disclosure { margin-top: 8px; padding: 6px 9px; font-size: .66rem; line-height: 1.45; }
+  .tools-compact .disclosure svg { width: 13px; height: 13px; }
+  .ut-grid { gap: 6px; margin-top: 8px; }
+  .pt-card { display: flex; flex-direction: column; align-items: stretch; padding: 5px 5px 6px; border-radius: 4px; }
+  .pt-media { width: 100%; height: auto; aspect-ratio: 4 / 3; margin: 0 0 5px; border-radius: 2px; }
+  .pt-body { width: 100%; text-align: center; }
+  .pt-name {
+    margin-top: 0; font-size: clamp(.68rem, 2.9vw, .8rem); line-height: 1.3; letter-spacing: -.02em;
+    white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    min-height: 2.6em; word-break: keep-all;
+  }
+  .pt-sum { margin-top: 2px; font-size: clamp(.54rem, 2.2vw, .64rem); line-height: 1.3; }
+  .pt-foot { margin-top: 4px; }
+  .pt-cta { display: flex; width: 100%; min-height: 24px; padding: 0 4px; font-size: clamp(.58rem, 2.5vw, .72rem); letter-spacing: -.02em; }
+  .ut-note { margin-top: 6px; font-size: .64rem; }
 }
 /* 2열 피드에서 기사 수가 홀수일 때 마지막 기사 1건이 2열 전체를 쓰도록 (app.js renderFeed 가 .is-last-odd 부여) */
 @media (min-width: 721px) {
@@ -2054,7 +1881,6 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   .snapshot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .snap-card:nth-child(3), .snap-card:nth-child(4) { border-top: 1px solid var(--line); }
   .snap-card:nth-child(3) { border-left: 0; }
-  .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; }
 }
@@ -2092,11 +1918,6 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   .sec-note { white-space: normal; }
   .ad-feed { min-height: 84px; }
   .sidebar { grid-template-columns: minmax(0, 1fr); }
-  .tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
-  .wp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
-  .wp-card { padding: 6px 6px 7px; border-radius: 4px; border-top-width: 2px; }
-  .wp-media { margin: -6px -6px 0; aspect-ratio: 4 / 3; border-radius: 2px 2px 0 0; }
-  .wp-sub { font-size: .82rem; }
   .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .reader-bar { padding: 8px 8px; }
   .reader-brand span { display: none; }
@@ -2136,44 +1957,10 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   .chart-card { padding: 18px 14px 14px; }
 }
 
-/* ---------- 18b. 모바일 컴팩트: 현장의 도구·방한 추천템 3열 / 시장지표 1×4 ---------- */
+/* ---------- 18b. 모바일 컴팩트: 현장의 도구 · 추천 용품 / 시장지표 1×4 ---------- */
 @media (max-width: 720px) {
-  /* 섹션 헤더·패딩을 슬림하게 */
+  /* #tools 섹션 여백만 슬림하게 (통합 섹션 헤더·카드 규격은 13a 모바일 규칙) */
   .tools { margin-top: 22px; padding-top: 16px; padding-bottom: 16px; }
-  .tools-title, .wp-title { margin-top: 4px; font-size: 1.25rem; }
-  .tools-sub, .wp-sub { margin-top: 4px; font-size: .8rem; line-height: 1.5; }
-  .winter-picks { padding-bottom: 8px; }
-  .winter-picks + .tools-head { margin-top: 14px; padding-top: 12px; }
-  .wp-disclosure, .disclosure { margin-top: 8px; padding: 8px 10px; font-size: .7rem; line-height: 1.5; }
-  .wp-disclosure svg, .disclosure svg { width: 14px; height: 14px; }
-  .wp-note, .tools-note { margin-top: 6px; font-size: .66rem; }
-  .wp-count, .tools-count { display: none; }
-
-  /* 도구 6종 카드: 사진(클릭→쿠팡) + 짧은 이름(2줄) + 작은 버튼 */
-  .product { padding: 6px 6px 7px; border-radius: 4px; }
-  .product-media { margin: -6px -6px 0; aspect-ratio: 4 / 3; border-radius: 2px 2px 0 0; }
-  .product-name, .wp-name {
-    margin-top: 6px; text-align: center;
-    font-size: clamp(.68rem, 2.9vw, .8rem); line-height: 1.3; letter-spacing: -.02em;
-    word-break: keep-all;
-  }
-  .product-name a, .wp-name a {
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    min-height: 2.6em;
-  }
-  .product-sum, .product-note, .wp-sum, .wp-badge { display: none; }
-  .product-foot, .wp-foot {
-    margin-top: 5px; padding-top: 0; border-top: 0; justify-content: center;
-  }
-  .product .btn-outline {
-    min-height: 24px; padding: 0 4px; width: 100%; border-radius: 3px;
-    font-size: clamp(.58rem, 2.5vw, .72rem); letter-spacing: -.02em;
-  }
-  .wp-cta {
-    min-height: 24px; padding: 0 4px; gap: 2px;
-    font-size: clamp(.58rem, 2.5vw, .72rem); letter-spacing: -.02em;
-  }
-  .wp-arrow { font-size: .72rem; }
 }
 
 /* 시장지표 4장: 모바일 1행 × 4열 미니 카드 */

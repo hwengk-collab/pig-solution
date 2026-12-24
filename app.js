@@ -131,6 +131,10 @@
     for (var i = 0; i < (DATA.products || []).length; i++) {
       if (DATA.products[i].id === id) { return DATA.products[i]; }
     }
+    var picks = (DATA.affiliatePicks && DATA.affiliatePicks.items) || [];
+    for (var j = 0; j < picks.length; j++) {
+      if (picks[j].id === id) { return picks[j]; }
+    }
     return null;
   }
   function blockText(b) {
@@ -242,25 +246,44 @@
   }
 
   /* ------------------------------------------------------------------ breaking (속보)
-     data.js → site.breaking : active:true 항목만 상단 속보 바에 게재 (0개면 바 숨김).
-     여러 건이 active 이면 날짜 최신순으로 1건씩 넘겨 봅니다 (1 / N). */
+     data.js → site.breaking : 최근 7일(168시간, KST) 이내 · 방역 관련 · active !== false 항목만
+     상단 속보 바에 게재한다. 0개면 바 자체를 숨긴다(hidden + 내용 비움 → 여백 0).
+     여러 건이면 날짜 최신순으로 1건씩 넘겨 봅니다 (1 / N). */
   var breakingIndex = 0;
+  var BREAKING_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 
   function breakingDateMs(s) {
     if (!s) { return 0; }
     var str = String(s).trim();
-    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})$/.exec(str);
-    if (m) { return Date.parse(m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':00+09:00'); }
+    /* 날짜만 있으면 한국시간(KST) 00:00 으로 해석 */
+    var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+    if (dm) { return Date.parse(dm[1] + '-' + dm[2] + '-' + dm[3] + 'T00:00:00+09:00'); }
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/.exec(str);
+    if (m) { return Date.parse(m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':' + (m[6] || '00') + '+09:00'); }
     var t = Date.parse(str);
     return isNaN(t) ? 0 : t;
+  }
+  /* 방역 관련 속보인지 — badge·id·title 에 방역/질병 키워드가 있는지 */
+  function breakingIsQuarantine(b) {
+    var s = [b.badge || '', b.id || '', b.title || ''].join(' ');
+    return /방역|구제역|아프리카돼지열병|ASF|CSF|PRRS|돼지열병|이동\s*(?:제한|중지)|집중\s*소독|소독|백신|격리|살처분|위기경보|질병/.test(s);
+  }
+  /* 상단 속보 바 게재 조건: active !== false · 최근 7일(168시간) 이내 · 방역 관련 */
+  function breakingIsLive(b, nowMs) {
+    if (!b || !b.title || b.active === false) { return false; }
+    var t = breakingDateMs(b.date || b.publishedAt || b.at);
+    if (!t) { return false; }
+    var now = (typeof nowMs === 'number') ? nowMs : Date.now();
+    var age = now - t;
+    return age >= 0 && age <= BREAKING_WINDOW_MS && breakingIsQuarantine(b);
   }
   function breakingAll() {
     return (DATA.site.breaking || []).filter(function (b) { return b && b.title; })
       .slice()
       .sort(function (a, b) { return breakingDateMs(b.date) - breakingDateMs(a.date); });
   }
-  function breakingActive() {
-    return breakingAll().filter(function (b) { return b.active === true; });
+  function breakingActive(nowMs) {
+    return breakingAll().filter(function (b) { return breakingIsLive(b, nowMs); });
   }
   function fmtBreakingDate(s) {
     var t = breakingDateMs(s);
@@ -315,7 +338,7 @@
     if (!list.length) { return ''; }
     var rows = list.map(function (b) {
       var href = breakingHref(b);
-      var live = b.active === true;
+      var live = breakingIsLive(b);
       var head = '<span class="bh-top">' +
           '<span class="bh-badge' + (live ? '' : ' is-past') + '">' + esc(b.badge || '속보') + '</span>' +
           (live ? '<span class="bh-live">게재 중</span>' : '') +
@@ -953,105 +976,17 @@
       '</div></div>';
   }
 
-  function productCardHTML(p) {
-    var linkAttrs = p.placeholder ? '' : ' target="_blank" rel="sponsored noopener"';
-    var media = p.image
-      ? '<a class="product-media" href="' + esc(p.url) + '" data-product="' + esc(p.id) + '"' + linkAttrs + ' aria-label="' + esc(p.name) + ' 쿠팡에서 보기">' +
-          '<img class="product-photo" src="' + esc(p.image) + '" alt="' + esc(p.alt || p.name) + '" width="880" height="550" loading="lazy" decoding="async">' +
-        '</a>'
-      : '';
-    var note = (p.placeholder || p.note)
-      ? '<span class="product-note">' +
-          (p.placeholder ? '<span class="chip">' + icon('tag') + '제휴 링크 연결 예정</span><br>' : '') +
-          esc(p.note || '') +
-        '</span>'
-      : '';
-    return '<article class="product' + (p.image ? ' has-media' : '') + ' reveal">' +
-      media +
-      '<h3 class="product-name"><a href="' + esc(p.url) + '"' + linkAttrs + ' data-product="' + esc(p.id) + '">' + esc(p.name) + '</a></h3>' +
-      '<p class="product-sum">' + esc(p.summary) + '</p>' +
-      '<div class="product-foot">' +
-        note +
-        '<a class="btn btn-outline" href="' + esc(p.url) + '" data-product="' + esc(p.id) + '"' + linkAttrs + '>쿠팡에서 보기</a>' +
-      '</div>' +
-    '</article>';
+  /* 현장의 도구 · 추천 용품 (2026-12-25 통합) — 방한 추천템 3종 + 방역·점검 용품 6종 = 9종
+     같은 크기 슬림 카드 3열 × 3줄. PC(1024px+)는 #content-tools, 1023px 이하는 #tools 섹션에만 렌더한다. */
+  function unifiedToolsItems() {
+    var w = DATA.affiliatePicks || {};
+    var items = [];
+    (w.enabled === false ? [] : (w.items || [])).forEach(function (p) { items.push(p); });
+    (DATA.products || []).forEach(function (p) { items.push(p); });
+    return items;
   }
 
-  /* 겨울 현장 방한 추천템 (쿠팡 파트너스) — data.js → affiliatePicks */
-  function pickCardHTML(p, ctaLabel) {
-    var cta = ctaLabel || '쿠팡에서 보기';
-    var media = p.image
-      ? '<a class="wp-media" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer sponsored" data-pick="' + esc(p.id || '') + '" aria-label="' + esc(p.name) + ' 쿠팡에서 보기">' +
-          '<img class="wp-photo" src="' + esc(p.image) + '" alt="' + esc(p.alt || p.name) + '" width="880" height="550" loading="lazy" decoding="async">' +
-          '<span class="wp-badge">' + esc(p.badge || '겨울 현장 필수') + '</span>' +
-        '</a>'
-      : '<div class="wp-card-top">' +
-          '<span class="wp-icon" aria-hidden="true">' + esc(p.emoji || '❄️') + '</span>' +
-          '<span class="wp-badge">' + esc(p.badge || '겨울 현장 필수') + '</span>' +
-        '</div>';
-    return '<article class="wp-card reveal">' +
-      media +
-      '<h3 class="wp-name"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer sponsored" data-pick="' + esc(p.id || '') + '">' + esc(p.name) + '</a></h3>' +
-      '<p class="wp-sum">' + esc(p.summary) + '</p>' +
-      '<div class="wp-foot">' +
-        '<a class="wp-cta" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer sponsored" data-pick="' + esc(p.id || '') + '">' +
-          '<span>' + esc(cta) + '</span><span class="wp-arrow" aria-hidden="true">→</span>' +
-        '</a>' +
-      '</div>' +
-    '</article>';
-  }
-
-  function winterPicksHTML(idSuffix, extraClass) {
-    var w = DATA.affiliatePicks;
-    if (!w || w.enabled === false || !(w.items || []).length) { return ''; }
-    var sfx = idSuffix || '';
-    var cls = 'winter-picks' + (extraClass ? ' ' + extraClass : '');
-    var idAttr = sfx ? '' : ' id="winter-picks"';
-    return '<div class="' + cls + '"' + idAttr + ' role="region" aria-labelledby="wp-title' + sfx + '">' +
-      '<div class="wp-head">' +
-        '<div>' +
-          '<p class="eyebrow">' + esc(w.eyebrow || '겨울 현장') + '</p>' +
-          '<h2 class="wp-title" id="wp-title' + sfx + '">' + esc(w.title || '겨울 현장 방한 추천템') + '</h2>' +
-          (w.subtitle ? '<p class="wp-sub">' + esc(w.subtitle) + '</p>' : '') +
-        '</div>' +
-        '<span class="wp-count">방한용품 ' + w.items.length + '종</span>' +
-      '</div>' +
-      '<div class="wp-disclosure" role="note">' + icon('info') +
-        '<div><strong>대가성 고지</strong> — ' + esc(w.disclosure || '') + '</div>' +
-      '</div>' +
-      '<div class="wp-grid">' + w.items.map(function (p) { return pickCardHTML(p, w.ctaLabel); }).join('') + '</div>' +
-      (w.note ? '<p class="wp-note">' + esc(w.note) + '</p>' : '') +
-    '</div>';
-  }
-
-  /* PC 메인 컬럼(뉴스 피드 아래) 컴팩트 방한 추천템 — 1024px+에서만 표시, 1023px 이하는 #tools 안 복사본 */
-  function renderContentWinter() {
-    var el = $('#content-winter');
-    if (!el) { return; }
-    el.innerHTML = winterPicksHTML('', 'winter-picks-compact');
-  }
-
-  function renderTools() {
-    var el = $('#tools');
-    if (!el) { return; }
-    el.innerHTML = '<div class="wrap">' +
-      winterPicksHTML('-tools', 'winter-picks-fallback') +
-      '<div class="tools-head">' +
-        '<div>' +
-          '<p class="eyebrow">현장의 도구</p>' +
-          '<h2 class="tools-title">축사 환경 점검과 방역 용품</h2>' +
-          '<p class="tools-sub">현장에서 자주 쓰는 계측·소독·보호 용품.</p>' +
-        '</div>' +
-        '<span class="tools-count">용품 ' + (DATA.products || []).length + '종</span>' +
-      '</div>' +
-      disclosureHTML(false) +
-      '<div class="tools-grid">' + (DATA.products || []).map(productCardHTML).join('') + '</div>' +
-      (DATA.productsNote ? '<p class="tools-note">' + esc(DATA.productsNote) + '</p>' : '') +
-    '</div>';
-  }
-
-  /* PC 메인 컬럼(방한 추천템 아래) 컴팩트 방역 용품 6종 카드 — 1024px+에서만 표시, 1023px 이하는 #tools 전체폭 섹션 */
-  function productCompactHTML(p) {
+  function unifiedCardHTML(p, ctaLabel) {
     var linkAttrs = p.placeholder ? '' : ' target="_blank" rel="sponsored noopener"';
     var media = p.image
       ? '<a class="pt-media" href="' + esc(p.url) + '" data-product="' + esc(p.id) + '"' + linkAttrs + ' aria-label="' + esc(p.name) + ' 쿠팡에서 보기">' +
@@ -1064,29 +999,40 @@
         '<h3 class="pt-name"><a href="' + esc(p.url) + '"' + linkAttrs + ' data-product="' + esc(p.id) + '">' + esc(p.name) + '</a></h3>' +
         '<p class="pt-sum">' + esc(p.short || p.summary) + '</p>' +
         '<div class="pt-foot">' +
-          '<a class="pt-cta" href="' + esc(p.url) + '" data-product="' + esc(p.id) + '"' + linkAttrs + '>쿠팡에서 보기</a>' +
+          '<a class="pt-cta" href="' + esc(p.url) + '" data-product="' + esc(p.id) + '"' + linkAttrs + '>' + esc(ctaLabel || '쿠팡에서 보기') + '</a>' +
         '</div>' +
       '</div>' +
     '</article>';
   }
 
-  function renderContentTools() {
-    var el = $('#content-tools');
-    if (!el) { return; }
-    var items = DATA.products || [];
-    if (!items.length) { el.innerHTML = ''; return; }
-    el.innerHTML = '<div class="tools-compact" role="region" aria-labelledby="ct-title">' +
-      '<div class="ct-head">' +
+  function unifiedToolsHTML(idSuffix) {
+    var items = unifiedToolsItems();
+    if (!items.length) { return ''; }
+    var sec = DATA.toolsSection || {};
+    var sfx = idSuffix || '';
+    var ctaLabel = sec.ctaLabel || '쿠팡에서 보기';
+    var countPrefix = sec.countPrefix || '용품';
+    var note = sec.note || DATA.productsNote || '';
+    return '<div class="tools-compact"' + (sfx ? '' : ' id="winter-picks"') + ' role="region" aria-labelledby="ut-title' + esc(sfx) + '">' +
+      '<div class="ut-head">' +
         '<div>' +
-          '<p class="eyebrow">현장의 도구</p>' +
-          '<h2 class="ct-title" id="ct-title">축사 환경 점검과 방역 용품</h2>' +
+          '<p class="eyebrow">' + esc(sec.eyebrow || '현장의 도구 · 쿠팡 파트너스') + '</p>' +
+          '<h2 class="ut-title" id="ut-title' + esc(sfx) + '">' + esc(sec.title || '현장의 도구 · 추천 용품') + '</h2>' +
         '</div>' +
-        '<span class="ct-count">용품 ' + items.length + '종</span>' +
+        '<span class="ut-count">' + esc(countPrefix) + ' ' + items.length + '종</span>' +
       '</div>' +
       disclosureHTML(false) +
-      '<div class="ct-grid">' + items.map(productCompactHTML).join('') + '</div>' +
-      (DATA.productsNote ? '<p class="ct-note">' + esc(DATA.productsNote) + '</p>' : '') +
+      '<div class="ut-grid">' + items.map(function (p) { return unifiedCardHTML(p, ctaLabel); }).join('') + '</div>' +
+      (note ? '<p class="ut-note">' + esc(note) + '</p>' : '') +
     '</div>';
+  }
+
+  /* PC(1024px+): 좌측 메인 컬럼(#content-tools) · 1023px 이하: 하단 #tools 전체폭 섹션 (한 곳만 표시) */
+  function renderToolsUnified() {
+    var pc = $('#content-tools');
+    if (pc) { pc.innerHTML = unifiedToolsHTML(''); }
+    var mo = $('#tools');
+    if (mo) { mo.innerHTML = '<div class="wrap">' + unifiedToolsHTML('-tools') + '</div>'; }
   }
 
   /* 함께 보는 참고 사이트 — 푸터 바로 위 전체 폭 슬림 바로가기 (광고·제휴 아님) */
@@ -1112,11 +1058,13 @@
     '</div>';
   }
 
-  /* #tools 앵커: PC(1024px+)에서는 좌측 컴팩트 블록(#content-tools)으로, 이하에서는 하단 #tools 섹션으로 */
+  /* #tools·#winter-picks 앵커: PC(1024px+)에서는 좌측 통합 블록(#content-tools)으로, 이하에서는 하단 #tools 섹션으로 */
   function toolsAnchorTarget() {
     var ct = $('#content-tools');
     if (ct && ct.offsetHeight > 0) { return ct; }
-    return $('#tools');
+    var t = $('#tools');
+    if (t && t.offsetHeight > 0) { return t; }
+    return ct || t;
   }
 
   /* ------------------------------------------------------------------ footer */
@@ -1506,7 +1454,7 @@
        — PC에서 #tools 섹션은 숨김 대상이고 좌측 컴팩트 블록(#content-tools)이 그 자리를 대신한다. */
     if (!fm && hash) {
       var aid = hash.replace(/^#/, '');
-      var anchorEl = aid === 'tools' ? toolsAnchorTarget() : document.getElementById(aid);
+      var anchorEl = (aid === 'tools' || aid === 'winter-picks') ? toolsAnchorTarget() : document.getElementById(aid);
       if (anchorEl) {
         try { anchorEl.scrollIntoView(); } catch (err) { anchorEl.scrollIntoView(true); }
       }
@@ -2079,7 +2027,7 @@
       /* #tools·#newsletter 같은 일반 앵커로 돌아온 경우에는 그 위치로, 그 밖에는 맨 위로 */
       var h = location.hash || '';
       var anchorId = (h && !/^#(?:feed|auctions)(?:[?]|$)/.test(h) && !/^#article\//.test(h)) ? h.replace(/^#/, '') : '';
-      var target = anchorId ? (anchorId === 'tools' ? toolsAnchorTarget() : document.getElementById(anchorId)) : null;
+      var target = anchorId ? ((anchorId === 'tools' || anchorId === 'winter-picks') ? toolsAnchorTarget() : document.getElementById(anchorId)) : null;
       if (target) {
         try { target.scrollIntoView(); } catch (e) { target.scrollIntoView(true); }
       } else if (!anchorId) {
@@ -2124,13 +2072,14 @@
       var t = e.target;
       if (!t || !t.closest) { return; }
 
-      /* #tools 앵커: PC에서는 숨긴 #tools 대신 좌측 컴팩트 블록으로 이동 */
-      if (t.closest('a[href="#tools"]')) {
+      /* #tools·#winter-picks 앵커: 화면 폭에 따라 보이는 통합 섹션(PC=#content-tools, 모바일=#tools)으로 이동 */
+      var anchorLink = t.closest('a[href="#tools"], a[href="#winter-picks"]');
+      if (anchorLink) {
         var toolsEl = toolsAnchorTarget();
-        if (toolsEl && toolsEl.id === 'content-tools') {
+        if (toolsEl) {
           e.preventDefault();
           try { toolsEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { toolsEl.scrollIntoView(); }
-          if (window.history && window.history.replaceState) { window.history.replaceState(null, '', '#tools'); }
+          if (window.history && window.history.replaceState) { window.history.replaceState(null, '', anchorLink.getAttribute('href')); }
           return;
         }
       }
@@ -2382,10 +2331,8 @@
       if (stripHTML) { homeStrip.innerHTML = stripHTML; } else { homeStrip.parentNode.removeChild(homeStrip); }
     }
     renderFeed();
-    renderContentWinter();
-    renderContentTools();
+    renderToolsUnified();
     renderSidebar();
-    renderTools();
     renderRefs();
     renderFooter();
     renderAuctionEntry();
