@@ -78,6 +78,13 @@ window.PIG_SOLUTION = {
        ---------------------------------------------------------------------- */
     breaking: [
       {
+        id: 'brk-20261225-cheongju-chungju-fmd',
+        active: true,
+        badge: '구제역',
+        date: '2026-12-25 19:47',
+        title: '충북 청주·충주 방역지역 농장 5곳(돼지 1·염소 4) 구제역 추가 발생…양성 151마리 확인(올해 누적 32건), 전국 집중소독 12/30까지 연장'
+      },
+      {
         id: 'brk-20261224-jecheon-asf',
         active: true,
         badge: 'ASF',
