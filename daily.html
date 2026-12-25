@@ -181,6 +181,19 @@
     .daily-go:hover { background: var(--brand-deep); }
     .daily-copy.is-done { background: var(--brand-tint); color: var(--brand-deep); border-color: var(--brand); }
 
+    /* --- 유튜브 쇼츠 링크 1줄 (2026-12-25 · @dongalab) --- */
+    .daily-yt { margin: 12px auto 0; max-width: 720px; }
+    .daily-yt a {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 0 14px;
+      background: var(--surface); color: var(--ink);
+      border: 1px solid var(--line-strong); border-radius: 0;
+      font-size: 15px; font-weight: 600; letter-spacing: -0.02em; text-align: center; line-height: 1.35;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .daily-yt a:hover { border-color: #CC0000; color: #CC0000; background: #FFF7F6; }
+    .daily-yt-ico { flex: none; width: 22px; height: 22px; }
+
     /* --- 카드뉴스 이미지 보기 / 저장 (접이식) --- */
     .dd-cardnews { margin-top: 22px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg); overflow: hidden; }
     .dd-cardnews summary {
@@ -385,6 +398,14 @@
           <a class="btn daily-go" href="https://dongalab.kr/">전체 시황·기사 보러 가기 →</a>
         </div>
 
+        <!-- 유튜브 쇼츠 링크 1줄 (2026-12-25 · @dongalab) -->
+        <p class="daily-yt">
+          <a href="https://www.youtube.com/@dongalab/shorts" target="_blank" rel="noopener noreferrer">
+            <svg class="daily-yt-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8z" fill="#CC0000"/><path d="M9.6 15.6V8.4L15.8 12z" fill="#FFFFFF"/></svg>
+            <span>유튜브에서 쇼츠로 보기 (@dongalab) <span aria-hidden="true">↗</span></span>
+          </a>
+        </p>
+
         <!-- 카드뉴스 원본 이미지 (접이식) -->
         <details class="dd-cardnews" id="daily-cardnews">
           <summary>
@@ -446,6 +467,7 @@
           <p class="footer-title">편집국</p>
           <ul>
             <li><a href="mailto:contact@dongalab.kr">contact@dongalab.kr</a></li>
+            <li><a class="footer-yt" href="https://www.youtube.com/@dongalab" target="_blank" rel="noopener noreferrer">유튜브 · @dongalab <span aria-hidden="true">↗</span></a></li>
             <li class="muted">숫자와 현장으로 읽는 한돈 시황 · 수급 · 방역</li>
           </ul>
         </div>

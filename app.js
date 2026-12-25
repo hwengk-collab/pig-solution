@@ -937,6 +937,7 @@
     if (!el) { return; }
     var nl = DATA.newsletter;
     var en = DATA.editorNote;
+    var site = DATA.site || {};
 
     el.innerHTML =
       breakingHistoryHTML() +
@@ -959,6 +960,15 @@
         '<p class="nl-msg" id="nl-msg" role="status" aria-live="polite" hidden></p>' +
         '<p class="nl-note">' + esc(nl.note) + '</p>' +
       '</section>' +
+
+      /* 유튜브 슬림 배너 (2026-12-25): 마감 시황 메일 카드 바로 아래 — 1줄 신문형 실선 카드 */
+      (site.youtubeUrl
+        ? '<a class="yt-slim reveal" href="' + esc(site.youtubeUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="돈가랩 유튜브 채널(' + esc(site.youtubeHandle || '@dongalab') + ') 새 창에서 열기">' +
+            '<svg class="yt-slim-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8z" fill="#CC0000"/><path d="M9.6 15.6V8.4L15.8 12z" fill="#FFFFFF"/></svg>' +
+            '<span class="yt-slim-title">돈가랩 유튜브 · ' + esc(site.youtubeHandle || '@dongalab') + '</span>' +
+            '<span class="yt-slim-go">보러 가기 <span aria-hidden="true">↗</span></span>' +
+          '</a>'
+        : '') +
 
       '<section class="widget editor-note reveal" id="editor-note" aria-labelledby="en-title">' +
         '<h2 class="widget-title" id="en-title">' + esc(en.title) + ' <span>출처 원칙</span></h2>' +
@@ -1106,6 +1116,9 @@
           (s.contactEmail
             ? '<li><a href="mailto:' + esc(s.contactEmail) + '">' + esc(s.contactEmail) + '</a></li>'
             : '<li><a href="contact.html">문의·제보</a> <span class="muted">(이메일 준비 중)</span></li>') +
+          (s.youtubeUrl
+            ? '<li><a class="footer-yt" href="' + esc(s.youtubeUrl) + '" target="_blank" rel="noopener noreferrer">유튜브 · ' + esc(s.youtubeHandle || '@dongalab') + ' <span aria-hidden="true">↗</span></a></li>'
+            : '') +
           '<li class="muted">' + esc(s.tagline) + '</li>' +
           '<li class="muted">' + esc(s.updatedLabel) + '</li>' +
         '</ul></div>' +

@@ -44,6 +44,11 @@ window.PIG_SOLUTION = {
     // 공개 연락 이메일. 이 주소를 넣고 build.py 를 실행하면 문의·개인정보처리방침 페이지와
     // 푸터·기사 읽기 뷰에 자동 반영됩니다.
     contactEmail: 'contact@dongalab.kr',
+    // 돈가랩 유튜브 채널 (2026-12-25 연결) — 사이드바 슬림 배너·푸터 '유튜브 · @dongalab' 링크에 사용.
+    // daily.html 의 '유튜브에서 쇼츠로 보기' 링크는 youtubeShortsUrl 을 씁니다.
+    youtubeUrl: 'https://www.youtube.com/@dongalab',
+    youtubeShortsUrl: 'https://www.youtube.com/@dongalab/shorts',
+    youtubeHandle: '@dongalab',
     // 정식 도메인 연결 후 'https://dongalab.kr' 처럼 입력하고 build.py 실행 →
     // sitemap.xml·robots.txt·모든 페이지의 canonical 이 자동으로 새 주소로 바뀝니다.
     // 비어 있으면 GitHub Pages 주소(https://hwengk-collab.github.io/pig-solution)를 사용합니다.

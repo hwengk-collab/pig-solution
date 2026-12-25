@@ -976,6 +976,36 @@ a.breaking-main:focus-visible { outline-offset: -3px; }
 .editor-note p + p { margin-top: 8px; }
 .editor-note a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
 
+/* ---------- 12a-2. 유튜브 슬림 배너 (사이드바 마감 시황 메일 아래 · 2026-12-25) ----------
+   신문형 1px 실선 · 직각 모서리 · 그림자 없음. 1줄(56px)만 차지해 PC 좌우 끝선 균형을 유지합니다. */
+.yt-slim {
+  grid-column: 1 / -1; /* ≤980px 2열 사이드바에서 한 줄 전체 폭 */
+  display: flex; align-items: center; gap: 8px;
+  min-height: 56px; padding: 10px 12px;
+  margin-top: -12px; /* .sidebar gap 22px → 바로 위 마감 시황 메일 카드와 10px 간격 */
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  color: var(--ink);
+  transition: border-color .15s, background .15s;
+}
+.yt-slim:hover { border-color: #CC0000; background: #FFF7F6; }
+.yt-slim-ico { flex: 0 0 auto; width: 24px; height: 24px; }
+.yt-slim-title {
+  min-width: 0; flex: 1 1 auto;
+  font-size: .84rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.35; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.yt-slim-go { flex: 0 0 auto; margin-left: auto; font-size: .72rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.yt-slim:hover .yt-slim-go { color: #CC0000; }
+@media (max-width: 1120px) {
+  /* 좁은 PC 사이드바(288px)에서도 @dongalab 까지 한 줄에 들어가게 */
+  .yt-slim { gap: 8px; padding: 10px 10px; margin-top: -18px; }
+  .yt-slim-ico { width: 22px; height: 22px; }
+  .yt-slim-title { font-size: .78rem; }
+  .yt-slim-go { font-size: .68rem; }
+}
+
 /* ---------- 12b. 속보 이력 (사이드바) ---------- */
 .breaking-history .widget-title span { color: var(--accent-deep); }
 .bh-list { display: grid; gap: 8px; }
