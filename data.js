@@ -117,8 +117,8 @@ window.PIG_SOLUTION = {
         '감정가·최저매각가·유찰 횟수·매각기일은 조사 시점 기준이며, 법원 공고에 따라 변경·취하될 수 있습니다. 입찰 전 대법원 법원경매정보에서 사건번호로 최신 공고를 확인하시기 바랍니다.',
         '각 물건의 무료 1장 요약 PDF는 공개 자료 기준입니다. 경매 변동(기일·가격·권리 변경)이 확인되면 해당 물건의 심층 리포트는 「변동 확인 · 수정 중」으로 표시되고 판매가 일시 정지되며, 수정 후에는 변경 내역을 카드에 함께 안내합니다.'
       ],
-      updatedAt: '2026-12-23T15:45:00+09:00',
-      updatedLabel: '2026년 12월 23일 15:45 조사 기준',
+      updatedAt: '2026-12-25T08:50:00+09:00',
+      updatedLabel: '2026년 12월 25일 08:50 조사 기준',
       sourceName: '대법원 법원경매정보',
       sourceUrl: 'https://www.courtauction.go.kr/'
     }
@@ -3498,6 +3498,27 @@ window.PIG_SOLUTION = {
       reportNotice: '',
       changeLog: [],
       verifiedAt: '2026-12-23'
+    },
+    {
+      id: 'hongseong-gyeolseong-pig-2025-1207',
+      sido: '충청남도', sigungu: '홍성군',
+      lat: 36.535, lng: 126.595, mapDx: -16, mapDy: 2, mapAnchor: 'end',
+      court: '대전지방법원 홍성지원', caseNo: '2025타경1207',
+      facility: '돈사·교반시설 2개 동 건물만 매각',
+      scale: '건물 600.6㎡(돈사 255㎡·교반시설 345.6㎡) · 토지 제외',
+      appraisal: 88107600,
+      minPrice: 61676000,
+      ratio: 70,
+      failedCount: 1,
+      saleDate: '2027-01-19',
+      status: '1회 유찰 · 2회차 매각기일 예정',
+      statusType: 'failed',
+      note: '공부상 동식물관련시설(돈사) 2개 동(돈사 255㎡·교반시설 345.6㎡)이며, 현황은 돼지사육장으로 이용 중입니다. 토지가 제외된 건물만 매각(공동담보)이고 제시외 비가림시설(10.5㎡)이 일괄 매각에 포함됩니다. 임차인은 없으나 토지 사용권원·법정지상권 여부는 확인이 필요합니다.',
+      teaserUrl: 'files/teaser-2025타경1207.pdf',
+      reportStatus: 'ready',
+      reportNotice: '',
+      changeLog: [],
+      verifiedAt: '2026-12-25'
     },
     {
       id: 'miryang-danjang-pig-2026-10156',

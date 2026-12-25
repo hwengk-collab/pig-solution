@@ -2249,7 +2249,30 @@
       }
       var dot = t.closest('.auc-dot');
       if (dot && dot.getAttribute('data-auction-id')) {
-        selectAuction(dot.getAttribute('data-auction-id'), { source: 'map' });
+        var dotId = dot.getAttribute('data-auction-id');
+        /* 인접 시·군 마커가 가깝게 붙어 히트 영역이 겹칠 때는 클릭 지점에서 가장 가까운 마커를 선택 */
+        var mapSvg = dot.closest('svg');
+        if (mapSvg && mapSvg.createSVGPoint && typeof e.clientX === 'number') {
+          try {
+            var mapCtm = mapSvg.getScreenCTM();
+            if (mapCtm) {
+              var cpt = mapSvg.createSVGPoint();
+              cpt.x = e.clientX; cpt.y = e.clientY;
+              var svgPt = cpt.matrixTransform(mapCtm.inverse());
+              var bestId = null, bestDist = Infinity;
+              $all('#auc-map-dots .auc-dot').forEach(function (g) {
+                var core = g.querySelector('.auc-dot-core');
+                if (!core) { return; }
+                var dx = Number(core.getAttribute('cx')) - svgPt.x;
+                var dy = Number(core.getAttribute('cy')) - svgPt.y;
+                var d2 = dx * dx + dy * dy;
+                if (d2 < bestDist) { bestDist = d2; bestId = g.getAttribute('data-auction-id'); }
+              });
+              if (bestId) { dotId = bestId; }
+            }
+          } catch (err) { /* 좌표 변환 실패 시 기본 마커 선택 유지 */ }
+        }
+        selectAuction(dotId, { source: 'map' });
         return;
       }
       var chip = t.closest('.auc-chip');
