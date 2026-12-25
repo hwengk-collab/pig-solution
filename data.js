@@ -273,9 +273,10 @@ window.PIG_SOLUTION = {
      ------------------------------------------------------------------------ */
   timeline: [
     { date: '12.15', text: '돼지고기 수입 50만 톤 돌파', state: '', cat: 'imports', articleId: 'pork-imports-500k' },
-    { date: '12.20', text: '용인 구제역 확진', state: 'now', cat: 'disease', articleId: 'yongin-fmd-disinfection-week' },
+    { date: '12.20', text: '용인 구제역 확진', state: '', cat: 'disease', articleId: 'yongin-fmd-disinfection-week' },
     { date: '12.21', text: '8개 시 일시이동중지 종료', state: '', cat: 'disease', articleId: 'yongin-fmd-disinfection-week' },
-    { date: '12.24', text: '전국 일제 집중소독 주간 종료', state: 'next', cat: 'disease', articleId: 'yongin-fmd-disinfection-week' },
+    { date: '12.25', text: '충북 청주·충주 방역지역 농장 5곳 구제역 추가 발생 (누적 32건)', state: 'now', cat: 'disease', articleId: 'chungbuk-fmd-32-cases-20261225' },
+    { date: '12.30', text: '전국 일제 집중소독 주간 종료 (12.24→연장)', state: 'next', cat: 'disease', articleId: 'chungbuk-fmd-32-cases-20261225' },
     { date: '2027.02', text: 'KREI 전망 저점 4,950~5,150원', state: 'next', cat: 'market', articleId: '2027-donga-outlook' }
   ],
 
