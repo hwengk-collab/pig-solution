@@ -1300,6 +1300,63 @@
     toast(dir === 'up' ? '글자 크기를 키웠습니다.' : '글자 크기를 줄였습니다.');
   }
 
+  /* 2026-12-25: 기사 하단 '주제별 현장 도구' 자동 매칭 — 기존 쿠팡 파트너스 9종 데이터만 재사용
+     · 질병·방역(또는 제목·태그에 구제역·ASF·방역·소독) → 방역장화 · 방호복 · 연무기
+     · 현장 가이드 · 시황·돈가 · 겨울/온습도 → 무선 온습도 데이터로거 · 아날로그 온습도계 · 핫팩
+     · 그 외(수입·재고 · 육가공·유통 · 해외 소식 등) → 데이터로거 · 돼지 몰이채 · 기모 귀마개 */
+  var ARTICLE_TOOL_SETS = {
+    disease: ['boots', 'coverall', 'sprayer'],
+    field: ['sensor', 'hygro', 'hotpack'],
+    general: ['sensor', 'paddle', 'earmuffs']
+  };
+  var ARTICLE_TOOL_DISEASE_RE = /(구제역|아프리카돼지열병|ASF|방역|소독)/i;
+  var ARTICLE_TOOL_WINTER_RE = /(겨울|온습도|환기|온도|습도)/;
+
+  function articleToolIds(a) {
+    var cat = a.category || '';
+    var hay = [a.title || '', a.kicker || '', (a.tags || []).join(' ')].join(' ');
+    if (cat === 'disease' || ARTICLE_TOOL_DISEASE_RE.test(hay)) { return ARTICLE_TOOL_SETS.disease; }
+    if (cat === 'field' || cat === 'market' || ARTICLE_TOOL_WINTER_RE.test(hay)) { return ARTICLE_TOOL_SETS.field; }
+    return ARTICLE_TOOL_SETS.general;
+  }
+
+  function articleToolsHTML(a) {
+    var list = [];
+    articleToolIds(a).forEach(function (id) {
+      var p = getProduct(id);
+      if (p && !p.placeholder && p.url) { list.push(p); }
+    });
+    if (!list.length) { return ''; }
+    var d = DATA.disclosure || {};
+    var dText = d.text || '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+    var note = DATA.productsNote || (DATA.toolsSection && DATA.toolsSection.note) || '';
+    var cards = list.map(function (p) {
+      var attrs = ' target="_blank" rel="sponsored noopener" data-product="' + esc(p.id) + '"';
+      return '<article class="at-card">' +
+        '<a class="at-media" href="' + esc(p.url) + '"' + attrs + ' aria-label="' + esc(p.name) + ' 쿠팡에서 보기">' +
+          '<img class="at-photo" src="' + esc(p.image) + '" alt="' + esc(p.alt || p.name) + '" width="880" height="550" loading="lazy" decoding="async">' +
+        '</a>' +
+        '<div class="at-body">' +
+          '<h3 class="at-name"><a href="' + esc(p.url) + '"' + attrs + '>' + esc(p.name) + '</a></h3>' +
+          '<p class="at-sum">' + esc(p.short || p.summary || '') + '</p>' +
+          '<div class="at-foot"><a class="at-cta" href="' + esc(p.url) + '"' + attrs + '>쿠팡에서 보기</a></div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    return '<aside class="at-box" aria-label="이 기사와 함께 보는 현장 도구">' +
+      '<div class="at-head">' +
+        '<div>' +
+          '<p class="at-eyebrow">현장의 도구 · 쿠팡 파트너스</p>' +
+          '<p class="at-title">이 기사와 함께 보는 현장 도구</p>' +
+        '</div>' +
+        '<span class="at-tag">광고 · 제휴</span>' +
+      '</div>' +
+      '<p class="at-disclosure">' + icon('info') + '<span>' + esc(dText) + '</span></p>' +
+      '<div class="at-grid">' + cards + '</div>' +
+      (note ? '<p class="at-note">' + esc(note) + '</p>' : '') +
+    '</aside>';
+  }
+
   function renderReader(a) {
     var art = $('#reader-article');
     if (!art) { return; }
@@ -1366,8 +1423,9 @@
       metaBar +
       cover +
       tagRow +
-      '<div class="r-body">' + (a.body || []).map(blockHTML).join('') + '</div>' +
-      adSlotHTML('articleBottom', 'ad-slot-article') +
+      /* 본문 안 수동 affiliate 블록(7개 기사)은 하단 자동 매칭 박스와 같은 상품이 겹쳐 상세 화면에서는 제외 */
+      '<div class="r-body">' + (a.body || []).filter(function (b) { return b.type !== 'affiliate'; }).map(blockHTML).join('') + '</div>' +
+      articleToolsHTML(a) +
       sourcesHTML(a) +
       readerDisclosureHTML() +
       readerNavHTML(a);

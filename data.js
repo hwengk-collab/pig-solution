@@ -3447,7 +3447,7 @@ window.PIG_SOLUTION = {
       html: ''
     },
     articleBottom: {
-      enabled: true,
+      enabled: false,      // 2026-12-25: 기사 하단은 카테고리별 '현장 도구' 자동 매칭 박스(app.js articleToolsHTML)로 대체 — 고정 쿠팡 배너는 사용하지 않음
       type: 'coupang',     // 'coupang' = 쿠팡 파트너스 추천 박스 / html을 채우면 애드센스 코드가 우선 노출됩니다.
       label: 'AD',
       title: '',
