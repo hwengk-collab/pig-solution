@@ -147,10 +147,11 @@ strong { font-weight: 700; }
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   min-height: 36px; padding-block: 6px;
 }
-.topbar-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.topbar-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(255, 255, 255, .5); }
-.topbar-links { display: flex; gap: 18px; }
-.topbar-links a { color: rgba(255, 255, 255, .82); transition: color .15s; }
+/* 2026-12-25: 좌측 메타는 남는 폭 안에서만 줄바꿈하고, 우측 안내 링크는 줄바꿈 없이 한 줄 유지 */
+.topbar-meta { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; flex: 1 1 auto; min-width: 0; }
+.topbar-meta .dot { flex: 0 0 auto; width: 3px; height: 3px; border-radius: 50%; background: rgba(255, 255, 255, .5); }
+.topbar-links { display: flex; align-items: center; gap: 16px; flex: 0 0 auto; white-space: nowrap; margin-left: auto; }
+.topbar-links a { flex: 0 0 auto; white-space: nowrap; color: rgba(255, 255, 255, .82); transition: color .15s; }
 .topbar-links a:hover { color: #fff; }
 
 /* ---------- 4. Masthead ---------- */
@@ -1850,11 +1851,20 @@ a.bh-link:hover .bh-title { color: var(--accent-deep); }
   .reader-panel { height: calc(100vh - 56px); border-radius: var(--r-lg); }
 }
 
+@media (max-width: 1259px) {
+  /* 상단 바가 빡빡해지는 폭에서는 기준 시각을 먼저 내립니다(안내 링크는 1024px 이상에서 그대로 유지) */
+  .topbar-meta .dot-updated, #topbar-updated { display: none; }
+}
+
 @media (max-width: 1120px) {
   .layout { grid-template-columns: minmax(0, 1fr) 288px; }
   .catnav-note { display: none; }
-  /* 상단 바가 빡빡해지는 폭에서는 보조 링크·기준시각을 내리고 날짜·호수·발행 안내만 남깁니다 */
-  .topbar-links, .topbar-meta .dot-updated, #topbar-updated { display: none; }
+  /* 좁은 PC 폭에서는 창간 안내를 내리고 날짜·호수·발행 안내와 안내 링크만 한 줄로 남깁니다 */
+  #topbar-launch, #topbar-launch + .dot { display: none; }
+}
+
+@media (max-width: 1023px) {
+  .topbar-links { display: none; }
 }
 
 /* 768px급 태블릿에서는 속보 제목을 2줄로 펼쳐 보여 줍니다 */
