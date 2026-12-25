@@ -1725,8 +1725,9 @@
     return '<a class="auc-link" href="' + esc(meta.sourceUrl || 'https://www.courtauction.go.kr/') + '" target="_blank" rel="noopener noreferrer">' +
       esc(meta.sourceName || '대법원 법원경매정보') + '에서 ‘' + esc(a.caseNo) + '’ 검색 ↗</a>';
   }
-  /* 리포트 상태: ready(정상·문의) / updating(변동 확인 → 수정 중·판매 일시정지) / closed(낙찰·취하 종료)
-     · teaserUrl(무료 1장 티저 PDF)만 공개. 유료 10p 리포트는 사이트에 배포하지 않음.
+  /* 리포트 상태: ready(정상·판매) / updating(변동 확인 → 수정 중·판매 일시정지) / closed(낙찰·취하 종료)
+     · teaserUrl(무료 1장 티저 PDF)만 사이트에 배포. 유료 정식 리포트 PDF는 공개 저장소에 두지 않고
+       외부 판매 페이지(reportUrl, 래피드)로 연결. reportUrl이 없으면 기존처럼 메일 문의 버튼.
      · changeLog: [{ date, summary }] → 카드 하단에 접이식 ‘변경 내역’ 노출 */
   function auctionReportHTML(a) {
     if (!a || !a.teaserUrl) { return ''; }
@@ -1744,6 +1745,10 @@
       stateTxt = notice || '낙찰·취하로 종료된 물건입니다'; 
       teaserLabel = '무료 1장 요약 PDF (종료 시점)';
       inquiry = '<span class="auc-btn auc-btn-report is-disabled" aria-disabled="true">심층 리포트 판매 종료</span>';
+    } else if (a.reportUrl) {
+      var priceTxt = a.reportPrice ? ' (' + String(a.reportPrice).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원)' : '';
+      stateTxt = notice || ('정식 심층 리포트 판매 중' + priceTxt);
+      inquiry = '<a class="auc-btn auc-btn-buy" href="' + esc(a.reportUrl) + '" target="_blank" rel="noopener noreferrer">정식 리포트 구매' + esc(priceTxt) + ' ↗</a>';
     } else {
       stateTxt = notice || '심층 리포트 초안 준비 · 문의 contact@dongalab.kr';
       inquiry = '<a class="auc-btn auc-btn-report" href="mailto:contact@dongalab.kr?subject=' + encodeURIComponent('[돈가랩] ' + a.caseNo + ' 심층 리포트 문의') + '">심층 리포트 문의</a>';
