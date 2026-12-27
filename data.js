@@ -64,7 +64,7 @@ window.PIG_SOLUTION = {
     // 비어 있으면 구독 폼이 접수할 수 없다는 안내만 표시합니다.
     newsletterEndpoint: 'https://script.google.com/macros/s/AKfycby8DRkwL4q9vRp7g17Unqm3s38F5HjibK6bIzkTnc59ze-vQdz_3dbfslMqKtUQgDwgPw/exec',
     copyright: '© 2026 돈가랩 (DongaLab)',
-    heroId: '2027-donga-outlook',
+    heroId: 'year-end-weekly-5517-january-20261228',
 
     /* ----------------------------------------------------------------------
        속보(breaking) — 상단 속보 바 + 사이드바 '속보 이력'에 표시
