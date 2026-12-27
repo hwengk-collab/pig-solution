@@ -2368,6 +2368,38 @@
         return;
       }
     });
+
+    /* GA4 다운로드 이벤트: 경매 1장 무료 요약 PDF(.auc-btn-teaser) 클릭 — 사건번호별 이벤트 이름
+       예) 2025타경42450 → dl_auc_2025_42450 (맞춤 측정기준 없이 기본 이벤트 보고서에서 파일별로 구분) */
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) { return; }
+      var teaser = t.closest('a.auc-btn-teaser');
+      if (!teaser || typeof window.gtag !== 'function') { return; }
+      var href = (teaser.getAttribute('href') || '').split(/[?#]/)[0];
+      var list = DATA.auctions || [];
+      var a = null;
+      for (var i = 0; i < list.length; i++) {
+        var tu = String(list[i].teaserUrl || '').split(/[?#]/)[0];
+        if (tu && (href === tu || href.slice(-tu.length) === tu)) { a = list[i]; break; }
+      }
+      var filePart = decodeURIComponent(href.split('/').pop() || '');
+      var caseNo = a ? (a.caseNo || '') : filePart.replace(/^teaser-/i, '').replace(/\.pdf$/i, '');
+      var evName = 'dl_auc_teaser';
+      var mm = String(caseNo).match(/(\d{4})\D*(\d+)/);
+      if (mm) {
+        evName = 'dl_auc_' + mm[1] + '_' + mm[2];
+      } else {
+        var slug = String((a && a.id) || caseNo).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 32);
+        if (slug) { evName = 'dl_auc_' + slug; }
+      }
+      window.gtag('event', evName, {
+        doc_kind: 'auction_teaser',
+        file_name: filePart,
+        auction_id: (a && a.id) || '',
+        case_no: caseNo
+      });
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' && e.key !== ' ') { return; }
       var t = e.target;

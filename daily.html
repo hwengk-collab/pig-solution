@@ -38,16 +38,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="canonical" href="https://dongalab.kr/daily.html">
-  <meta property="og:url" content="https://dongalab.kr/daily.html">
-  <!-- GA4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2C9X0PL07Y"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-2C9X0PL07Y');
-  </script>
   <style>
     /* ===== daily.html 전용 : 모바일 고시인성 아침 시황 브리핑 (styles.css 미수정, 2026-12-24) ===== */
     /* 2026-12-24 IBM Plex Sans KR 전면 적용 : 이 페이지 기본 폰트 스택 */
@@ -263,6 +253,19 @@
   </style>
   <!-- Google AdSense 사이트 확인 코드 (2026-12-24 게시자 ID 연결 · 심사 전에는 광고 슬롯 비활성 유지) -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2425338954857940" crossorigin="anonymous"></script>
+  <!-- canonical (build.py auto) start -->
+  <link rel="canonical" href="https://dongalab.kr/daily.html">
+  <meta property="og:url" content="https://dongalab.kr/daily.html">
+  <!-- canonical (build.py auto) end -->
+  <!-- GA4 (build.py auto) start -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2C9X0PL07Y"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2C9X0PL07Y');
+  </script>
+  <!-- GA4 (build.py auto) end -->
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -531,6 +534,23 @@
         try { document.execCommand('copy'); done(); } catch (e) { window.prompt('링크를 복사해 주세요', url); }
         document.body.removeChild(ta);
       }
+    })();
+  </script>
+  <!-- GA4 다운로드 이벤트: 마감 시황 카드뉴스 이미지 저장 — dl_daily_card_jpg -->
+  <script>
+    (function () {
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        if (!t || !t.closest) { return; }
+        var link = t.closest('a.dd-cn-save');
+        if (!link || typeof window.gtag !== 'function') { return; }
+        var href = (link.getAttribute('href') || '').split(/[?#]/)[0];
+        window.gtag('event', 'dl_daily_card_jpg', {
+          doc_kind: 'daily_card',
+          file_name: href.split('/').pop() || '',
+          format: 'jpg'
+        });
+      });
     })();
   </script>
 </body>
