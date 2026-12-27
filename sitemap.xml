@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dongalab.kr/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -47,6 +47,42 @@
     <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://dongalab.kr/article/year-end-weekly-5517-january-20261228.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dongalab.kr/article/pork-imports-2026-yearend-inventory-20261228.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dongalab.kr/article/meat-processing-cashflow-risk-20261228.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dongalab.kr/article/cheongju-chungju-fmd-disinfection-1230-20261228.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dongalab.kr/article/pig-farm-auction-permit-succession-checklist-20261228.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dongalab.kr/article/hungary-pig-producers-cbot-year-end-20261228.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dongalab.kr/article/chungbuk-fmd-32-cases-20261225.html</loc>

@@ -128,3 +128,16 @@
 - T1 `sensor`(무선 온습도 데이터로거): 연결한 쿠팡 파트너스 상품(상품번호 6439423644, `https://link.coupang.com/a/jJX15t1MYK`)은 쿠팡 페이지가 자동 접근을 403으로 차단해 상품 사진을 확인할 수 없었습니다. 그래서 같은 품목(무선 온습도 데이터로거)의 대표 실물 제품 컷으로 대체해 두었습니다. 실제 링크 상품의 사진을 확인하면 교체해 주세요.
 - T5 `hygro`(축사용 온습도계): 2026-12-24에 카스 디지털 온습도계 T025 사진을 판다고 DBO-502 **아날로그(원형 바늘식) 온습도계** 실물 사진으로 교체하고 카드 문구도 아날로그 기준으로 고쳤습니다.
 - OG 공유 썸네일 `images/og-dongalab-v11.jpg`(1200×630)는 확정 배너 `downloads/dongalab_banner_v11_tail_only.png`를 순백 배경에 중앙 배치해 제작했습니다.
+
+## 2026-12-28 월요 정기 발행(제16호) 신규 이미지 6장 — 이미지 생성 도구 제작
+
+이미지 생성 도구(`images`)로 만든 보도사진 스타일 이미지를 1200×750px(16:10) JPEG로 저장했습니다. 텍스트·워터마크·로고는 없으며, 기사 캡션에 `돈가랩 편집국 생성 이미지`로 표기합니다.
+
+| # | 기사 ID | 파일 | 내용 |
+|---|---------|------|------|
+| 1 | `year-end-weekly-5517-january-20261228` | `images/art-year-end-weekly-5517-january-20261228.jpg` | 겨울 아침 돈사 안의 비육돈 |
+| 2 | `pork-imports-2026-yearend-inventory-20261228` | `images/art-pork-imports-2026-yearend-inventory-20261228.jpg` | 냉동창고에 적재된 수입육 상자 |
+| 3 | `meat-processing-cashflow-risk-20261228` | `images/art-meat-processing-cashflow-risk-20261228.jpg` | 육가공 작업대에서 부위를 손질하는 작업자 |
+| 4 | `cheongju-chungju-fmd-disinfection-1230-20261228` | `images/art-cheongju-chungju-fmd-disinfection-1230-20261228.jpg` | 농장 입구 소독 작업 |
+| 5 | `pig-farm-auction-permit-succession-checklist-20261228` | `images/art-pig-farm-auction-permit-succession-checklist-20261228.jpg` | 경매 낙찰·승계 서류를 준비하는 책상 |
+| 6 | `hungary-pig-producers-cbot-year-end-20261228` | `images/art-hungary-pig-producers-cbot-year-end-20261228.jpg` | 겨울 유럽 양돈장 전경 |
