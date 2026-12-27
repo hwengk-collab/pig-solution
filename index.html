@@ -28,7 +28,7 @@
       상단 속보 바(시장 지표 바 위)와 사이드바 '속보 이력'에 바로 표시됩니다.
       active:true 가 0개이면 속보 바는 자동으로 숨겨집니다. 끄려면 active:false.
     ▶ 발행 일정
-      매주 월요일 07:00 정기 업데이트 · 긴급 방역·이동제한 이슈 수시 속보
+      월요일 07:00 주간 정기 리포트 · 평일 18:00 마감 시황·카드뉴스 메일 · 매월 10일 월간 리포트 · 긴급 방역 이슈 수시 속보
       (문구는 data.js → site.publishSchedule 한 곳에서 관리합니다)
     ▶ 배포
       이 폴더(pig-solution)를 GitHub Pages·Netlify·Vercel·Cloudflare Pages 에
@@ -63,6 +63,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" type="application/rss+xml" title="돈가랩 RSS" href="https://dongalab.kr/rss.xml">
 
   <!-- Google AdSense 사이트 확인 코드 (2026-12-24 게시자 ID 연결 · 심사 전에는 광고 슬롯 비활성 유지) -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2425338954857940" crossorigin="anonymous"></script>
@@ -93,7 +94,7 @@
         <span class="dot" aria-hidden="true"></span>
         <span id="topbar-launch">창간 2026.06.01 · 격주(2주) 호수</span>
         <span class="dot" aria-hidden="true"></span>
-        <span id="topbar-schedule">매주 월요일 07:00 정기 업데이트 · 긴급 방역·이동제한 이슈 수시 속보</span>
+        <span id="topbar-schedule">월요일 07:00 주간 정기 리포트 · 평일 18:00 마감 시황·카드뉴스 메일 · 매월 10일 월간 리포트 · 긴급 방역 이슈 수시 속보</span>
         <span class="dot dot-updated" aria-hidden="true"></span>
         <span id="topbar-updated">2026년 12월 22일 18:00 기준</span>
       </div>

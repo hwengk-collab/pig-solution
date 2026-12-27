@@ -15,7 +15,9 @@
    8) 뉴스레터 안내     → newsletter 객체
 
    [발행 일정]
-   · 정기 업데이트: 매주 월요일 07:00
+   · 주간 정기 리포트: 월요일 07:00
+   · 마감 시황·카드뉴스 메일: 평일 18:00
+   · 월간 리포트: 매월 10일
    · 속보: 긴급 방역·이동제한 이슈가 생기면 수시로 site.breaking 에 추가
    · 호수(제15호 등): launchDate(창간 2026-06-01) 기준 격주(14일) 단위로 자동 계산
 
@@ -38,7 +40,7 @@ window.PIG_SOLUTION = {
     launchDate: '2026-06-01', // 창간일 (제1호 발행일)
     issueIntervalDays: 14, // 호수 계산 단위(14일 = 격주 2주) — 주간 업데이트와 함께 호수는 2주 단위로 올라갑니다
     scheduleLabel: '창간 2026.06.01 · 격주(2주) 호수', // 상단 바 표기 (호수 계산 기준)
-    publishSchedule: '매주 월요일 07:00 정기 업데이트 · 긴급 방역·이동제한 이슈 수시 속보', // 상단 바·푸터 공통 발행 안내
+    publishSchedule: '월요일 07:00 주간 정기 리포트 · 평일 18:00 마감 시황·카드뉴스 메일 · 매월 10일 월간 리포트 · 긴급 방역 이슈 수시 속보', // 상단 바·푸터 공통 발행 안내
     publishedAt: '2026-12-22T07:00:00+09:00',
     updatedLabel: '2026년 12월 25일 18:00 기준',
     // 공개 연락 이메일. 이 주소를 넣고 build.py 를 실행하면 문의·개인정보처리방침 페이지와
@@ -51,7 +53,7 @@ window.PIG_SOLUTION = {
     youtubeHandle: '@dongalab',
     // 정식 도메인 연결 후 'https://dongalab.kr' 처럼 입력하고 build.py 실행 →
     // sitemap.xml·robots.txt·모든 페이지의 canonical 이 자동으로 새 주소로 바뀝니다.
-    // 비어 있으면 GitHub Pages 주소(https://hwengk-collab.github.io/pig-solution)를 사용합니다.
+    // 비어 있으면 기본 배포 주소(https://dongalab.kr)를 사용합니다.
     canonicalBase: 'https://dongalab.kr',
     // 정식 도메인 (가비아 구매·DNS 연결 완료 → canonicalBase 'https://dongalab.kr')
     futureDomain: 'dongalab.kr',
@@ -116,7 +118,7 @@ window.PIG_SOLUTION = {
          → 관할 법원 · 사건번호 · 지역(시·군) · 시설/면적 · 감정가 · 최저매각가(비율)
            · 유찰 횟수 · 매각기일 · 상태만 기재 + 공식 대법원 법원경매정보 링크
        · 지도: 시·군 중심 좌표(lat/lng)만 사용 — 농장 실제 위치 좌표 사용 금지
-       · 갱신: 매주 월요일 정기 발행 때 auctions 배열 수정 + updatedAt 갱신
+       · 갱신: 월요일 주간 정기 리포트 때 auctions 배열 수정 + updatedAt 갱신
        ---------------------------------------------------------------------- */
     auctions: {
       title: '시설·자산 동향',
@@ -3478,15 +3480,15 @@ window.PIG_SOLUTION = {
          응답 JSON: { ok, duplicate, message, error } (docs/newsletter-apps-script.js)
      ------------------------------------------------------------------------ */
   newsletter: {
-    title: '마감 시황 메일',
-    badge: '매일 18:00',
-    desc: '매일 저녁 18:00, 당일 경락단가와 수입·재고·방역 이슈를 한 통으로 정리해 보냅니다.',
+    title: '마감 시황·카드뉴스 메일',
+    badge: '평일 18:00',
+    desc: '평일 18:00, 당일 경락단가와 수입·재고·방역 이슈를 마감 시황 카드뉴스와 함께 한 통으로 정리해 보냅니다.',
     placeholder: '이메일 주소',
     button: '구독 신청',
     sendingMessage: '등록 중...',
     source: 'dongalab.kr 구독 폼',
-    successMessage: '구독 신청이 완료되었습니다. 매일 저녁 18:00에 마감 시황 카드뉴스를 보내드립니다.',
-    duplicateMessage: '이미 구독 신청이 완료된 이메일입니다. 매일 저녁 18:00에 마감 시황 카드뉴스를 보내드립니다.',
+    successMessage: '구독 신청이 완료되었습니다. 평일 18:00에 마감 시황·카드뉴스 메일을 보내드립니다.',
+    duplicateMessage: '이미 구독 신청이 완료된 이메일입니다. 평일 18:00에 마감 시황·카드뉴스 메일을 보내드립니다.',
     errorMessage: '이메일 주소를 확인해 주세요.',
     failureMessage: '일시적인 오류로 구독 신청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.',
     note: '신청하신 이메일은 마감 시황 카드뉴스 발송에만 사용합니다. 수신을 원하지 않으시면 contact@dongalab.kr으로 \'구독해지\'라고 회신해 주세요.'

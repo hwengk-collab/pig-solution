@@ -127,6 +127,13 @@
     }
     return -1;
   }
+  /* 정적 기사 페이지 경로 (article/<id>.html) — 카드·이전/다음·공유 링크의 기본 주소.
+     기존 #article/<id> 해시 주소도 syncFromHash 에서 계속 열립니다. */
+  function articlePath(id) { return 'article/' + encodeURIComponent(id) + '.html'; }
+  function articleUrl(id) {
+    var base = baseUrl().replace(/[^\/]*$/, '');
+    return base + articlePath(id);
+  }
   function getProduct(id) {
     for (var i = 0; i < (DATA.products || []).length; i++) {
       if (DATA.products[i].id === id) { return DATA.products[i]; }
@@ -196,7 +203,7 @@
     if (state.issue !== 'all') {
       el.textContent = '제' + state.issue + '호 · ' + issueRangeLabel(Number(state.issue)) + ' 발행';
     } else {
-      el.textContent = '창간 ' + (DATA.site.launchDate || '2026-06-01').replace(/-/g, '.') + ' · 격주(2주) 호수 · 매주 월요일 07:00 정기 업데이트 · 통권 제' + latestIssue() + '호';
+      el.textContent = '창간 ' + (DATA.site.launchDate || '2026-06-01').replace(/-/g, '.') + ' · 격주(2주) 호수 · 월요일 07:00 주간 정기 리포트 · 통권 제' + latestIssue() + '호';
     }
     var sel = $('#issue-select');
     if (sel && sel.value !== state.issue) { sel.value = state.issue; }
@@ -294,7 +301,7 @@
   function breakingHref(b) {
     if (!b.articleId) { return null; }
     var a = getArticle(b.articleId);
-    return a ? '#article/' + a.id : null;
+    return a ? articlePath(a.id) : null;
   }
 
   function renderBreakingBar() {
@@ -658,11 +665,11 @@
     if (!a) { el.innerHTML = ''; return; }
     el.innerHTML = '<div class="hero-copy reveal">' +
         '<p class="eyebrow" data-cat="' + esc(a.category) + '"><span class="eyebrow-cat">' + esc(catLabel(a.category)) + '</span><span class="sep">/</span><span>' + esc(a.kicker) + '</span><span class="sep">/</span><span>이번 호 헤드라인</span></p>' +
-        '<h1 class="hero-title"><a href="#article/' + esc(a.id) + '">' + esc(a.title) + '</a></h1>' +
+        '<h1 class="hero-title"><a href="' + esc(articlePath(a.id)) + '">' + esc(a.title) + '</a></h1>' +
         '<p class="hero-dek">' + esc(a.dek) + '</p>' +
         '<div class="meta-row">' + metaRowHTML(a) + '</div>' +
         '<div class="hero-actions">' +
-          '<a class="btn btn-primary" href="#article/' + esc(a.id) + '">기사 전체 읽기 ' + icon('arrow-right') + '</a>' +
+          '<a class="btn btn-primary" href="' + esc(articlePath(a.id)) + '">기사 전체 읽기 ' + icon('arrow-right') + '</a>' +
           '<a class="btn btn-ghost" href="#feed">이번 호 기사 목록</a>' +
         '</div>' +
       '</div>' +
@@ -807,7 +814,7 @@
     var media = hasMedia
       ? '<span class="card-media"><img src="' + esc(a.image) + '" alt="' + esc(a.imageAlt || a.title) + '" width="1344" height="756" loading="lazy" decoding="async"></span>'
       : '';
-    return '<a class="' + cls + '" href="#article/' + esc(a.id) + '">' +
+    return '<a class="' + cls + '" href="' + esc(articlePath(a.id)) + '">' +
       media +
       '<span class="card-inner">' +
       '<span class="card-top">' +
@@ -916,7 +923,7 @@
       var cls = 'timeline-item' + (t.state ? ' is-' + t.state : '');
       var cat = t.cat || '';
       var tag = cat ? '<span class="tl-cat cat-tag" data-cat="' + esc(cat) + '">' + esc(catLabel(cat)) + '</span>' : '';
-      var href = t.href || t.url || (t.articleId && getArticle(t.articleId) ? '#article/' + encodeURIComponent(t.articleId) : '');
+      var href = t.href || t.url || (t.articleId && getArticle(t.articleId) ? articlePath(t.articleId) : '');
       var ext = /^https?:/i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
       var catAttr = cat ? ' data-cat="' + esc(cat) + '"' : '';
       var inner = '<span class="timeline-date">' + esc(t.date) + '</span>' +
@@ -1104,7 +1111,7 @@
           '<p class="brand-name">' + esc(s.name) + '</p>' +
           '<p class="brand-en">' + esc(s.nameEn) + '</p>' +
           '<p>' + esc(f.about) + '</p>' +
-          '<p class="footer-schedule">' + esc(s.publishSchedule || '매주 월요일 07:00 정기 업데이트 · 긴급 방역·이동제한 이슈 수시 속보') + '</p>' +
+          '<p class="footer-schedule">' + esc(s.publishSchedule || '월요일 07:00 주간 정기 리포트 · 평일 18:00 마감 시황·카드뉴스 메일 · 매월 10일 월간 리포트 · 긴급 방역 이슈 수시 속보') + '</p>' +
         '</div>' +
         '<div class="footer-col"><p class="footer-title">섹션</p><ul>' +
           f.colSections.map(function (l) { return '<li><a href="' + esc(l.href) + '">' + esc(l.label) + '</a></li>'; }).join('') +
@@ -1264,10 +1271,10 @@
     var prev = i > 0 ? DATA.articles[i - 1] : null;
     var next = i < DATA.articles.length - 1 ? DATA.articles[i + 1] : null;
     var prevHtml = prev
-      ? '<a class="r-nav-btn" href="#article/' + esc(prev.id) + '"><span class="dir">이전 기사</span><span class="t">' + esc(prev.title) + '</span></a>'
+      ? '<a class="r-nav-btn" href="' + esc(articlePath(prev.id)) + '"><span class="dir">이전 기사</span><span class="t">' + esc(prev.title) + '</span></a>'
       : '<span class="r-nav-btn is-empty" aria-hidden="true"></span>';
     var nextHtml = next
-      ? '<a class="r-nav-btn is-next" href="#article/' + esc(next.id) + '"><span class="dir">다음 기사</span><span class="t">' + esc(next.title) + '</span></a>'
+      ? '<a class="r-nav-btn is-next" href="' + esc(articlePath(next.id)) + '"><span class="dir">다음 기사</span><span class="t">' + esc(next.title) + '</span></a>'
       : '<span class="r-nav-btn is-empty" aria-hidden="true"></span>';
     return '<nav class="r-nav" aria-label="이전·다음 기사">' + prevHtml + nextHtml + '</nav>';
   }
@@ -1373,7 +1380,7 @@
     var mailHref = contact
       ? 'mailto:' + contact +
           '?subject=' + encodeURIComponent('[돈가랩 문의] ' + a.title) +
-          '&body=' + encodeURIComponent('기사 제목: ' + a.title + '\n기사 링크: ' + baseUrl() + '#article/' + a.id + '\n\n문의 내용을 적어 주세요.\n')
+          '&body=' + encodeURIComponent('기사 제목: ' + a.title + '\n기사 링크: ' + articleUrl(a.id) + '\n\n문의 내용을 적어 주세요.\n')
       : 'contact.html';
 
     var cover = a.image
@@ -2014,7 +2021,7 @@
           (meta.updatedLabel ? '<p class="auc-updated">' + esc(meta.updatedLabel) + '</p>' : '') +
         '</header>' +
         '<div class="auc-disclaimer"><p>' + esc(meta.disclaimer || '') + '</p></div>' +
-        '<p class="auc-empty">현재 게재된 공개 공고가 없습니다. 매주 월요일 정기 발행 때 갱신합니다.</p>';
+        '<p class="auc-empty">현재 게재된 공개 공고가 없습니다. 월요일 주간 정기 리포트 때 갱신합니다.</p>';
       return;
     }
     var regions = auctionRegions();
@@ -2208,7 +2215,7 @@
       if (toolBtn) {
         var tool = toolBtn.getAttribute('data-tool');
         if (tool === 'share') {
-          var shareUrl = baseUrl() + (currentArticleId ? '#article/' + encodeURIComponent(currentArticleId) : '');
+          var shareUrl = currentArticleId ? articleUrl(currentArticleId) : baseUrl();
           copyText(shareUrl, function (ok) {
             toast(ok ? '기사 링크가 복사되었습니다.' : '링크를 복사하지 못했습니다. 주소창의 주소를 복사해 주세요.');
           });
@@ -2275,7 +2282,7 @@
     if (close) { close.addEventListener('click', closeReader); }
     if (copy) {
       copy.addEventListener('click', function () {
-        var url = baseUrl() + (currentArticleId ? '#article/' + encodeURIComponent(currentArticleId) : '');
+        var url = currentArticleId ? articleUrl(currentArticleId) : baseUrl();
         copyText(url, function (ok) {
           toast(ok ? '기사 링크가 복사되었습니다.' : '링크를 복사하지 못했습니다. 주소창의 주소를 복사해 주세요.');
         });
@@ -2461,7 +2468,7 @@
     if (topEdition) { topEdition.textContent = issueLabel(latest); }
     if (topLaunch) { topLaunch.textContent = s.scheduleLabel || ('창간 ' + (s.launchDate || '2026-06-01').replace(/-/g, '.') + ' · 격주(2주) 호수'); }
     var topSchedule = $('#topbar-schedule');
-    if (topSchedule) { topSchedule.textContent = s.publishSchedule || '매주 월요일 07:00 정기 업데이트 · 긴급 방역·이동제한 이슈 수시 속보'; }
+    if (topSchedule) { topSchedule.textContent = s.publishSchedule || '월요일 07:00 주간 정기 리포트 · 평일 18:00 마감 시황·카드뉴스 메일 · 매월 10일 월간 리포트 · 긴급 방역 이슈 수시 속보'; }
     if (topUpdated) { topUpdated.textContent = s.updatedLabel; }
     if (navNote) { navNote.textContent = '제' + latest + '호 · ' + issueRangeLabel(latest); }
 

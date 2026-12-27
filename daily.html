@@ -7,7 +7,7 @@
     돈가랩 (DongaLab) — 오늘의 돈가 시황 공유 전용 페이지 (daily.html)
     · 2026-12-24 모바일 고시인성 리뉴얼: 작은 카드뉴스 PNG 1장 대신 큰 글씨 네이티브 HTML 브리핑으로 표시.
       (카드뉴스 원본 이미지는 맨 아래 "카드뉴스 이미지 보기 / 저장" 접이식과 og:image 미리보기로 유지)
-    · 매일 아침 시황 실행 시 아래 자리를 갱신한다.
+    · 매일 18:00 마감 시황 실행 시 아래 자리를 갱신한다.
       - <title> · og:title : "오늘의 돈가 시황 | 돈가랩 (MM/DD 요일) · {가격}원/kg"
       - og:description · meta description · .daily-desc
       - og:image / twitter:image : https://dongalab.kr/images/daily-YYYY-MM-DD.jpg  (카톡 공유 미리보기 · 그대로 유지)
@@ -39,7 +39,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-    /* ===== daily.html 전용 : 모바일 고시인성 아침 시황 브리핑 (styles.css 미수정, 2026-12-24) ===== */
+    /* ===== daily.html 전용 : 모바일 고시인성 마감 시황 브리핑 (styles.css 미수정, 2026-12-24) ===== */
     /* 2026-12-24 IBM Plex Sans KR 전면 적용 : 이 페이지 기본 폰트 스택 */
     body { font-family: "IBM Plex Sans KR", var(--font-sans); }
     .daily-doc { padding-bottom: clamp(24px, 4vw, 40px); }
@@ -274,7 +274,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <div class="topbar-meta">
-        <span>돈가랩 아침 시황 · 평일 07:30</span>
+        <span>돈가랩 마감 시황 · 평일 18:00</span>
         <span class="dot" aria-hidden="true"></span>
         <span>전날 경락단가 · 방역 · 수입·재고를 한 장으로</span>
       </div>
@@ -307,7 +307,7 @@
     <div class="wrap">
       <article class="page-doc daily-doc">
 
-        <!-- DAILY_DATA:START — 매일 아침 이 블록 전체를 당일 시황 수치로 교체 -->
+        <!-- DAILY_DATA:START — 매일 18:00 이 블록 전체를 당일 시황 수치로 교체 -->
         <header class="daily-head">
           <p class="eyebrow">Daily Brief <span class="sep">·</span> 오늘의 돈가 시황</p>
           <h1 class="daily-title"><span class="daily-date">2026년 12월 25일 (금)</span> 마감 시황</h1>
@@ -427,7 +427,7 @@
               <a class="dd-cn-save" href="images/daily-2026-12-25.jpg" download="돈가랩-마감시황-2026-12-25.jpg">이미지 저장 (JPG)</a>
               <a class="dd-cn-open" href="images/daily-2026-12-25.jpg" target="_blank" rel="noopener">원본 크게 보기 ↗</a>
             </div>
-            <p class="dd-cn-caption">평일 아침마다 새 카드뉴스로 바뀝니다.</p>
+            <p class="dd-cn-caption">평일 18:00마다 새 카드뉴스로 바뀝니다.</p>
           </div>
         </details>
 
@@ -444,7 +444,7 @@
           <p class="brand-name">돈가랩</p>
           <p class="brand-en">DongaLab</p>
           <p>숫자와 현장으로 읽는 한돈 시황 · 수급 · 방역. 돈가랩은 양돈 농가와 업계 종사자를 위한 온라인 매거진입니다.</p>
-          <p class="footer-schedule">매주 월요일 07:00 정기 업데이트 · 평일 07:30 아침 시황 · 긴급 방역 이슈 수시 속보</p>
+          <p class="footer-schedule">월요일 07:00 주간 정기 리포트 · 평일 18:00 마감 시황·카드뉴스 메일 · 매월 10일 월간 리포트 · 긴급 방역 이슈 수시 속보</p>
         </div>
         <div class="footer-col">
           <p class="footer-title">섹션</p>
