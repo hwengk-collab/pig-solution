@@ -80,6 +80,14 @@ window.PIG_SOLUTION = {
        ---------------------------------------------------------------------- */
     breaking: [
       {
+        id: 'brk-20261228-chungbuk-ban',
+        active: true,
+        badge: '이동제한',
+        date: '2026-12-28 11:11',
+        title: '충북도 구제역 특별지시 1호…28일~1/1 농장 간 우제류 이동 전면 중지(도축 출하만 허용)·우시장 6곳 폐쇄·반경 10km 긴급백신',
+        articleId: 'cheongju-chungju-fmd-disinfection-1230-20261228'
+      },
+      {
         id: 'brk-20261225-cheongju-chungju-fmd',
         active: true,
         badge: '구제역',
