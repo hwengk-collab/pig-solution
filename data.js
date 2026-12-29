@@ -5079,6 +5079,7 @@ window.PIG_SOLUTION = {
       { label: '제휴·광고 안내', href: '#tools' },
       { label: '편집 원칙', href: '#editor-note' },
       { label: '구독 안내', href: '#newsletter' },
+      { label: 'BEP 계산기', href: 'bep.html' },
       { label: '소개', href: 'about.html' },
       { label: '개인정보처리방침', href: 'privacy.html' },
       { label: '문의·제보', href: 'contact.html' }

@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!--
+    돈가랩 (DongaLab) — 우리 농장 BEP 돈가 자가 계산기 (bep.html) · 로컬 샘플
+    · 단독 실행형 HTML: 외부 CSS·data.js·app.js 없이 스타일·계산 로직·근거를 이 파일 하나에 담았습니다.
+    · 기본값은 2026-12-25 기준 보수 기준(돈가랩 표준). 근거와 가정은 본문 '근거 & 논리' 섹션 참고.
+    · 공유 URL 규격: https://dongalab.kr/bep.html?sows=&msy=&entry=&exit=&dress=&feed=&fcrAuto=&fcr=&other=&fixed=&fin=&debt=&rate=
+  -->
+  <title>우리 농장 BEP 돈가 계산기 (무료) | 돈가랩</title>
+  <meta name="description" content="모돈 두수·MSY·사료단가·차입금만 넣으면 내 농장의 손익분기 돈가(BEP, 원/kg 지육)가 바로 나옵니다. 계산식 전체 공개, 공식 통계 근거와 역산 가정을 구분해 보여 주는 돈가랩 무료 도구.">
+  <meta name="theme-color" content="#0B5D3B">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="우리 농장 BEP 돈가 계산기 (무료) | 돈가랩">
+  <meta property="og:description" content="내 농장 조건으로 손익분기 돈가(원/kg)를 바로 계산. 원가 구성·전망 돈가 3열 비교·MSY 민감도와 계산식·출처를 전부 공개합니다.">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://dongalab.kr/images/og-dongalab-v11.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="돈가랩 DongaLab 우리 농장 BEP 돈가 계산기">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dongalab.kr/images/og-dongalab-v11.jpg">
+  <link rel="canonical" href="https://dongalab.kr/bep.html">
+  <meta property="og:url" content="https://dongalab.kr/bep.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://dongalab.kr/images/favicon-32.png">
+  <link rel="icon" href="https://dongalab.kr/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://dongalab.kr/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2C9X0PL07Y"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2C9X0PL07Y');
+  </script>
+  <!-- Google AdSense 사이트 확인 코드 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2425338954857940" crossorigin="anonymous"></script>
+  <style>
+    /* ===== bep.html 전용 (자체 완결 스타일 · styles.css 미사용) ===== */
+    :root {
+      --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F4F5F7; --sand: #EFF2F5;
+      --ink: #111827; --ink-2: #374151; --ink-3: #4B5563;
+      --line: #D1D5DB; --line-strong: #94A3B8;
+      --brand: #0B5D3B; --brand-deep: #063B25; --brand-mid: #0F7A4E;
+      --brand-tint: #E4F3EB; --brand-tint-2: #F0F8F4;
+      --accent: #C83E2B; --accent-deep: #9F2B1C; --accent-tint: #FCEAE7;
+      --gold: #B45309;
+      --font: "IBM Plex Sans KR", "Helvetica Neue", Helvetica, "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
+      --wrap: 1080px; --gutter: clamp(16px, 3.2vw, 32px);
+      --r-sm: 4px; --r-md: 6px; --r-lg: 8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font);
+      font-size: 16px; line-height: 1.65; letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      word-break: keep-all; overflow-wrap: anywhere;
+    }
+    h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+    button { cursor: pointer; border: 0; background: none; padding: 0; }
+    img { display: block; max-width: 100%; }
+    table { border-collapse: collapse; width: 100%; }
+    strong { font-weight: 700; }
+    em { font-style: normal; }
+    [hidden] { display: none !important; }
+    ::selection { background: var(--brand); color: #fff; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+    .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .skip-link {
+      position: absolute; top: 8px; left: 8px; z-index: 500; padding: 10px 16px;
+      background: var(--brand); color: #fff; border-radius: var(--r-sm);
+      font-size: .875rem; font-weight: 600; transform: translateY(-200%); transition: transform .15s;
+    }
+    .skip-link:focus { transform: none; }
+
+    /* ---------- 상단 바 ---------- */
+    .topbar { background: var(--brand); color: #E5E7EB; font-size: .78rem; letter-spacing: .01em; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 36px; padding-block: 6px; }
+    .topbar-meta { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; flex: 1 1 auto; min-width: 0; }
+    .topbar-meta .dot { flex: 0 0 auto; width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,.5); }
+    .topbar-links { display: flex; align-items: center; gap: 16px; flex: 0 0 auto; white-space: nowrap; margin-left: auto; }
+    .topbar-links a { color: rgba(255,255,255,.84); transition: color .15s; }
+    .topbar-links a:hover { color: #fff; }
+
+    /* ---------- 제호 ---------- */
+    .masthead { background: #fff; }
+    .mast-banner { display: block; line-height: 0; padding-block: 8px 0; overflow: hidden; }
+    .brand-logo { display: block; width: auto; max-width: min(100%, 1180px); height: auto; max-height: 64px; margin: 0 auto; object-fit: contain; }
+    .mast-row { display: flex; justify-content: flex-end; align-items: center; padding-block: 6px 8px; border-bottom: 1px solid var(--line); }
+    .page-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .page-nav a {
+      display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px;
+      border: 1px solid transparent; border-radius: 4px; font-size: .84rem; font-weight: 600; color: var(--ink-2);
+      transition: background .15s, color .15s;
+    }
+    .page-nav a:hover { background: var(--surface-2); color: var(--ink); }
+    .page-nav a[aria-current="page"] { border-color: var(--line-strong); color: var(--ink); }
+
+    /* ---------- 본문 공통 ---------- */
+    .page-main { padding-top: clamp(18px, 3vw, 28px); padding-bottom: 8px; }
+    .doc { max-width: 1000px; margin-inline: auto; }
+
+    .doc-head { padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+    .eyebrow { display: flex; align-items: center; gap: 8px; font-size: .76rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+    .eyebrow::before { content: ""; width: 14px; height: 2px; background: var(--accent); }
+    .eyebrow .sep { color: var(--line-strong); font-weight: 400; }
+    .doc-title { margin-top: 8px; font-size: clamp(25px, 5.4vw, 38px); font-weight: 700; line-height: 1.24; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+    .doc-title em { color: var(--brand); }
+    .doc-lead { margin-top: 10px; font-size: 15.5px; line-height: 1.7; font-weight: 500; color: var(--ink-2); max-width: 60em; }
+    .doc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag-chip { display: inline-flex; align-items: center; padding: 2px 8px; border: 1px solid var(--line); border-radius: 2px; font-size: 12px; font-weight: 600; color: var(--ink-2); background: #fff; }
+
+    /* ---------- 히어로 대시보드 ---------- */
+    .hero { margin-top: 16px; padding: 20px 16px 18px; background: var(--brand-deep); color: #fff; border-radius: var(--r-lg); }
+    .hero-top { display: flex; flex-direction: column; gap: 12px; }
+    .hero-label { font-size: 14px; font-weight: 600; color: #CFE8DA; letter-spacing: .01em; }
+    .hero-bep { display: flex; align-items: baseline; gap: 6px; line-height: 1; margin-top: 4px; }
+    .hero-bep-num { font-size: clamp(44px, 12vw, 72px); font-weight: 700; letter-spacing: -0.03em; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .hero-unit { font-size: 19px; font-weight: 600; color: #D7EDE1; letter-spacing: -0.01em; }
+    .hero-sub { margin-top: 10px; font-size: 14px; line-height: 1.6; font-weight: 500; color: rgba(255,255,255,.9); }
+    .hero-sub strong { color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .hero-sub .sep { color: rgba(255,255,255,.45); margin: 0 4px; }
+    .hero-low { padding: 10px 12px; background: rgba(255,255,255,.08); border-left: 3px solid #F08B7B; border-radius: 2px; display: flex; flex-direction: column; gap: 2px; }
+    .hero-low.is-plus { border-left-color: #7FE0B0; }
+    .hero-low-tag { font-size: 12px; font-weight: 600; color: rgba(255,255,255,.72); letter-spacing: .01em; }
+    .hero-low-val { font-size: 15.5px; font-weight: 700; color: #FFC0B4; font-variant-numeric: tabular-nums; line-height: 1.45; }
+    .hero-low.is-plus .hero-low-val { color: #A8EDCB; }
+
+    .costbar-wrap { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.16); }
+    .costbar-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.85); }
+    .costbar-title span { font-size: 15px; font-weight: 700; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .costbar { display: flex; margin-top: 8px; height: 22px; border-radius: 3px; overflow: hidden; background: rgba(255,255,255,.16); }
+    .seg { display: block; height: 100%; transition: width .18s ease; }
+    .seg + .seg { border-left: 2px solid var(--brand-deep); }
+    .seg-feed { background: #8EDCB9; }
+    .seg-other { background: #F3CE73; }
+    .seg-fixed { background: #93B8EE; }
+    .seg-int { background: #F08B7B; }
+    .costlegend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; margin-top: 12px; }
+    .costlegend li { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+    .sw { flex: none; width: 10px; height: 10px; margin-top: 4px; border-radius: 2px; }
+    .sw-feed { background: #8EDCB9; }
+    .sw-other { background: #F3CE73; }
+    .sw-fixed { background: #93B8EE; }
+    .sw-int { background: #F08B7B; }
+    .cl-copy { display: flex; flex-direction: column; min-width: 0; }
+    .cl-name { font-size: 12px; font-weight: 600; color: rgba(255,255,255,.72); line-height: 1.4; }
+    .cl-val { font-size: 14px; font-weight: 700; color: #FFFFFF; line-height: 1.4; font-variant-numeric: tabular-nums; }
+    .cl-val em { font-weight: 600; font-size: 12px; color: rgba(255,255,255,.72); margin-left: 4px; }
+
+    /* ---------- 프리셋 ---------- */
+    .presets-wrap { margin-top: 14px; }
+    .presets-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; font-size: 13px; color: var(--ink-3); font-weight: 500; }
+    .presets-head strong { color: var(--ink); font-weight: 700; }
+    .presets { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+    .preset {
+      display: flex; flex-direction: column; gap: 2px; text-align: left;
+      padding: 11px 13px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: #fff;
+      transition: border-color .15s, background .15s;
+    }
+    .preset strong { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.4; letter-spacing: -0.015em; }
+    .preset small { font-size: 12px; font-weight: 500; color: var(--ink-3); line-height: 1.45; }
+    .preset:hover { border-color: var(--brand); background: var(--brand-tint-2); }
+    .preset[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-tint-2); box-shadow: inset 3px 0 0 var(--brand); }
+    .preset[aria-pressed="true"] strong { color: var(--brand-deep); }
+
+    /* ---------- 섹션 ---------- */
+    .sec { margin-top: 34px; padding-top: 14px; border-top: 2px solid var(--ink); }
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
+    .sec-title { display: flex; align-items: baseline; gap: 8px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); line-height: 1.35; }
+    .sec-no { font-size: 13px; font-weight: 700; color: var(--brand); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+    .sec-note { font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
+    .sec-lead { margin-top: 8px; font-size: 14.5px; line-height: 1.7; color: var(--ink-2); font-weight: 500; }
+
+    /* ---------- 입력 ---------- */
+    .in-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; align-items: start; }
+    .in-group { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 14px 12px; background: #fff; min-width: 0; }
+    .in-group.is-off { background: var(--surface-2); }
+    .in-group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-bottom: 4px; }
+    .in-group-head h3 { display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); line-height: 1.4; }
+    .gno { display: inline-grid; place-items: center; min-width: 22px; height: 20px; padding: 0 5px; border-radius: 2px; background: var(--brand); color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
+    .in-group-tag { font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .field { padding: 11px 0 9px; border-top: 1px solid #E5E7EB; }
+    .in-group-head + .field, .in-group-head + .frow { border-top: 0; }
+    .fhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .flabel { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; min-width: 0; }
+    .flabel .unit { font-size: 12px; font-weight: 500; color: var(--ink-3); margin-left: 2px; }
+    .fval { display: flex; align-items: center; gap: 5px; flex: none; }
+    .numin {
+      width: 104px; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: 4px;
+      text-align: right; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums;
+      background: #fff; color: var(--ink); line-height: 1.4;
+    }
+    .numin:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+    #n-debt { width: 122px; }
+    .numin:disabled { background: var(--surface-2); border-color: var(--line); color: var(--ink-3); }
+    .fval .unit { font-size: 12px; font-weight: 600; color: var(--ink-3); min-width: 20px; }
+    .range { display: block; width: 100%; height: 26px; margin-top: 4px; accent-color: var(--brand); cursor: pointer; }
+    .range:disabled { opacity: .4; cursor: default; }
+    .fhint { margin-top: 2px; font-size: 12px; line-height: 1.55; color: var(--ink-3); }
+    .fhint strong { color: var(--ink-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .frow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0 9px; border-top: 1px solid #E5E7EB; }
+    .toggle-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .toggle-copy b { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+    .toggle-copy small { font-size: 12px; font-weight: 500; color: var(--ink-3); line-height: 1.5; }
+    .switch { position: relative; flex: none; width: 46px; height: 26px; }
+    .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+    .switch i { display: block; width: 100%; height: 100%; background: var(--line-strong); border-radius: 3px; transition: background .15s; }
+    .switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: #fff; border-radius: 2px; transition: transform .15s; }
+    .switch input:checked + i { background: var(--brand); }
+    .switch input:checked + i::after { transform: translateX(20px); }
+    .switch input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .badge { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 2px; font-size: 11px; font-weight: 600; letter-spacing: .01em; line-height: 1.5; white-space: nowrap; vertical-align: 1px; }
+    .badge-off { background: var(--brand-tint); color: var(--brand-deep); border: 1px solid #9FD4BB; }
+    .badge-est { background: #FEF3C7; color: #92400E; border: 1px solid #F0D48A; }
+
+    .derived { margin-top: 8px; padding: 8px 10px; background: var(--surface-2); border-radius: 4px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+    .in-group.is-off .derived { background: #fff; }
+    .derived strong { color: var(--brand-deep); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .derived .derived-off { color: var(--ink-3); }
+
+    /* ---------- 전망 비교 카드 ---------- */
+    .pros { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+    .pro { border: 1px solid var(--line); border-top: 3px solid var(--brand); border-radius: var(--r-lg); padding: 14px 14px 12px; background: #fff; min-width: 0; }
+    .pro.is-stress { border-top-color: var(--accent); }
+    .pro-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pro-label { font-size: 13px; font-weight: 700; color: var(--ink-2); letter-spacing: -0.01em; line-height: 1.4; }
+    .pro-badge { display: inline-flex; align-items: center; flex: none; padding: 2px 8px; border-radius: 2px; font-size: 12px; font-weight: 700; line-height: 1.5; }
+    .pro.is-plus .pro-badge { background: var(--brand-tint); color: var(--brand-deep); }
+    .pro.is-minus .pro-badge { background: var(--accent-tint); color: var(--accent-deep); }
+    .pro-price { margin-top: 6px; font-size: 26px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .pro-price em { font-size: 14px; font-weight: 600; color: var(--ink-3); margin-left: 3px; letter-spacing: 0; }
+    .pro-sub { margin-top: 3px; font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+    .pro-metrics { margin-top: 10px; border-top: 1px solid #E5E7EB; padding-top: 2px; }
+    .pro-metrics > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0 0; }
+    .pro-metrics dt { font-size: 12.5px; font-weight: 600; color: var(--ink-3); flex: none; }
+    .pro-metrics dd { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; line-height: 1.4; }
+    .pro.is-plus dd { color: var(--brand-deep); }
+    .pro.is-minus dd { color: var(--accent-deep); }
+    .pro-note { margin-top: 8px; font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
+
+    /* ---------- 민감도 표 ---------- */
+    .tbl-scroll { margin-top: 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .sens { width: 100%; border-top: 1px solid var(--line-strong); }
+    .sens thead th { padding: 8px 6px; border-bottom: 2px solid var(--ink); font-size: 12px; font-weight: 600; color: var(--ink-3); text-align: right; white-space: nowrap; line-height: 1.4; }
+    .sens thead th:first-child { text-align: left; }
+    .sens tbody th, .sens tbody td { padding: 10px 6px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; color: var(--ink-2); }
+    .sens tbody th { text-align: left; font-weight: 700; color: var(--ink); font-size: 14.5px; }
+    .sens .sens-bep { font-weight: 700; color: var(--ink); }
+    .sens tr.is-current { background: var(--brand-tint-2); }
+    .sens tr.is-current th { box-shadow: inset 3px 0 0 var(--brand); }
+    .cur-tag { display: inline-block; margin-left: 3px; padding: 0 4px; border-radius: 2px; background: var(--brand); color: #fff; font-size: 10.5px; font-weight: 700; vertical-align: 1px; }
+    .sens td.diff-plus { color: var(--brand-deep); background: var(--brand-tint); font-weight: 700; }
+    .sens td.diff-minus { color: var(--accent-deep); background: var(--accent-tint); font-weight: 700; }
+    .sens-foot { margin-top: 8px; font-size: 12px; line-height: 1.65; color: var(--ink-3); }
+
+    /* ---------- 근거 & 논리 ---------- */
+    .formula { margin-top: 12px; padding: 14px; background: var(--brand-tint-2); border: 1px solid #BFE0CF; border-left: 4px solid var(--brand); border-radius: var(--r-md); }
+    .formula-main { font-size: 14.5px; font-weight: 700; line-height: 1.8; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .formula-main b { color: var(--brand-deep); }
+    .formula-note { margin-top: 6px; font-size: 12px; color: var(--ink-3); line-height: 1.6; }
+    .subf { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+    .subf > div { display: flex; flex-wrap: wrap; gap: 2px 10px; padding: 9px 12px; border-top: 1px solid #E5E7EB; font-size: 13.5px; line-height: 1.6; }
+    .subf > div:first-child { border-top: 0; }
+    .subf dt { flex: none; min-width: 118px; font-weight: 700; color: var(--ink); }
+    .subf dd { flex: 1 1 200px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .worked { margin-top: 12px; padding: 11px 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); font-size: 13.5px; line-height: 1.8; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .worked strong { color: var(--brand-deep); }
+    .worked-tag { display: inline-block; margin-right: 6px; padding: 0 5px; border-radius: 2px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 600; vertical-align: 1px; }
+
+    .ev-block-title { margin-top: 18px; font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: -0.015em; }
+    .ev-table { margin-top: 8px; border-top: 1px solid var(--line-strong); }
+    .ev-table thead th { padding: 8px; border-bottom: 2px solid var(--ink); font-size: 12px; font-weight: 600; color: var(--ink-3); text-align: left; white-space: nowrap; }
+    .ev-table thead th:last-child { text-align: right; }
+    .ev-table tbody td { padding: 11px 8px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+    .ev-table td.ev-src { width: 27%; font-weight: 700; color: var(--ink); }
+    .ev-table td.ev-src small { display: block; font-weight: 500; color: var(--ink-3); font-size: 12px; margin-top: 2px; }
+    .ev-table td.ev-kind { width: 15%; text-align: right; white-space: nowrap; }
+    .ev-table td.ev-vals .ev-line { display: block; }
+    .ev-table td.ev-vals strong { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .cross { margin-top: 12px; padding: 12px 14px; border: 1px solid #9FD4BB; border-left: 4px solid var(--brand); border-radius: var(--r-md); background: var(--brand-tint-2); font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+    .cross b { display: block; font-size: 14px; font-weight: 700; color: var(--brand-deep); margin-bottom: 2px; }
+    .cross strong { color: var(--brand-deep); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .warn { margin-top: 12px; padding: 13px 14px; border: 1px solid #F0B4A9; border-left: 4px solid var(--accent); border-radius: var(--r-md); background: #FFF7F5; }
+    .warn b { display: block; font-size: 14px; font-weight: 700; color: #7F1D12; margin-bottom: 4px; }
+    .warn li { position: relative; padding-left: 12px; font-size: 13px; line-height: 1.68; color: #3F1D17; margin-top: 4px; }
+    .warn li::before { content: ""; position: absolute; left: 1px; top: 8px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+    .warn strong { color: #7F1D12; }
+    .stamp { margin-top: 10px; font-size: 12px; color: var(--ink-3); }
+
+    /* ---------- CTA ---------- */
+    .cta-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+    .cta-card { display: flex; flex-direction: column; gap: 2px; padding: 14px 15px; border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: #fff; text-align: left; transition: border-color .15s, background .15s; }
+    .cta-card:hover { border-color: var(--brand); background: var(--brand-tint-2); }
+    .cta-k { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: var(--brand); text-transform: uppercase; }
+    .cta-card strong { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.4; letter-spacing: -0.015em; }
+    .cta-d { font-size: 12.5px; color: var(--ink-3); line-height: 1.55; }
+    .cta-arrow { margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--brand); }
+    .cta-share { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .cta-share:hover { background: var(--brand-deep); border-color: var(--brand-deep); }
+    .cta-share .cta-k { color: #BFE5D2; }
+    .cta-share strong { color: #fff; }
+    .cta-share .cta-d { color: rgba(255,255,255,.84); }
+    .cta-share .cta-arrow { color: #fff; }
+    .cta-share.is-done { background: var(--brand-deep); border-color: var(--brand-deep); }
+
+    .noscript-note { margin-top: 12px; padding: 10px 12px; border: 1px solid #F0D48A; background: #FEF3C7; color: #78350F; border-radius: var(--r-md); font-size: 13px; }
+
+    /* ---------- 푸터 ---------- */
+    .footer { margin-top: 44px; background: var(--brand-deep); color: rgba(255,255,255,.84); }
+    .footer-inner { padding-block: 34px 22px; }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    .footer-brand .brand-name { color: #FFFFFF; font-family: var(--font); font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; }
+    .footer-brand .brand-en { color: rgba(255,255,255,.68); font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; margin-top: 2px; }
+    .footer-brand p { margin-top: 10px; font-size: .8rem; line-height: 1.7; color: rgba(255,255,255,.74); max-width: 30em; }
+    .footer-brand .footer-schedule { margin-top: 10px; padding-left: 10px; border-left: 3px solid #E8604C; color: rgba(255,255,255,.94); font-weight: 600; font-size: .78rem; line-height: 1.6; }
+    .footer-title { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.68); margin-bottom: 10px; }
+    .footer-col li { font-size: .8rem; line-height: 1.6; margin-bottom: 6px; }
+    .footer-col a { color: rgba(255,255,255,.9); transition: color .15s; }
+    .footer-col a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .footer-col .muted { color: rgba(255,255,255,.66); font-size: .75rem; }
+    .footer-bottom { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 26px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); font-size: .7rem; color: rgba(255,255,255,.66); line-height: 1.6; }
+    .footer-legal { max-width: 58em; }
+
+    /* ---------- 미디어 ---------- */
+    @media (min-width: 640px) {
+      .presets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .pros { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero { padding: 24px 22px 20px; }
+      .sec-title { font-size: 22px; }
+      .pro { padding: 16px 16px 14px; }
+      .pro-price { font-size: 28px; }
+    }
+    @media (min-width: 760px) {
+      .brand-logo { max-height: 80px; }
+      .hero-top { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 20px; }
+      .hero-low { flex: none; width: 272px; }
+      .costlegend { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .in-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .footer-grid { grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, .8fr)); gap: 28px; }
+      .footer-brand .brand-name { font-size: 1.6rem; }
+      .footer-inner { padding-block: 44px 22px; }
+    }
+    @media (max-width: 759px) {
+      .topbar-links { display: none; }
+      .topbar-inner { justify-content: center; }
+      .topbar-meta { justify-content: center; }
+      .topbar-meta .dot { display: none; }
+      .mast-row { justify-content: center; }
+      .col-detail { display: none; }
+      .sens thead th, .sens tbody td, .sens tbody th { padding: 9px 4px; font-size: 13px; }
+      .sens thead th { font-size: 11px; }
+      .sens tbody th { font-size: 13.5px; }
+      .ev-table thead { display: none; }
+      .ev-table { border-top: 0; }
+      .ev-table, .ev-table tbody, .ev-table tr, .ev-table td { display: block; width: 100%; }
+      .ev-table tr { position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px 13px 11px; margin-top: 10px; background: #fff; }
+      .ev-table tbody td { border: 0; padding: 0; }
+      .ev-table td.ev-src { width: auto; padding-right: 84px; font-size: 14px; line-height: 1.45; }
+      .ev-table td.ev-kind { position: absolute; top: 12px; right: 12px; width: auto; padding: 0; text-align: right; }
+      .ev-table td.ev-vals { margin-top: 6px; }
+    }
+    @media (max-width: 400px) {
+      .page-nav a { padding: 0 7px; font-size: .8rem; }
+      .costlegend { gap: 8px 8px; }
+      .cl-val { font-size: 13px; }
+      #n-debt { width: 114px; }
+      .numin { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <!-- 상단 바 -->
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="topbar-meta">
+        <span>돈가랩 무료 도구</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>우리 농장 BEP 자가 계산기 · 계산식·근거 전체 공개</span>
+      </div>
+      <nav class="topbar-links" aria-label="안내 링크">
+        <a href="https://dongalab.kr/">홈</a>
+        <a href="https://dongalab.kr/about.html">소개</a>
+        <a href="https://dongalab.kr/contact.html">문의</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 제호 -->
+  <header class="masthead">
+    <div class="wrap">
+      <a class="mast-banner" href="https://dongalab.kr/" aria-label="돈가랩 홈">
+        <img class="brand-logo" src="https://dongalab.kr/images/banner-dongalab-v12.png" alt="돈가랩 DongaLab" width="1198" height="334" decoding="async" fetchpriority="high">
+      </a>
+      <div class="mast-row">
+        <nav class="page-nav" aria-label="사이트 안내">
+          <a href="https://dongalab.kr/index.html">최신 기사</a>
+          <a href="https://dongalab.kr/daily.html">오늘의 돈가 시황</a>
+          <a href="https://dongalab.kr/monthly.html">월간 리포트</a>
+          <a href="https://dongalab.kr/bep.html" aria-current="page">BEP 계산기</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <div class="wrap">
+      <article class="doc">
+
+        <!-- 문서 헤더 -->
+        <header class="doc-head">
+          <p class="eyebrow">Farm Tools <span class="sep">·</span> 우리 농장 BEP 자가 계산기</p>
+          <h1 class="doc-title">우리 농장 <em>BEP 돈가</em> 계산기</h1>
+          <p class="doc-lead">모돈 두수·MSY·사료단가·차입금만 넣으면 내 농장의 손익분기 돈가(BEP, 원/kg 지육)가 바로 나옵니다. 어떤 숫자가 어디서 왔는지 이해할 수 있도록 <strong>계산식 전체와 근거 자료를 그대로 공개</strong>합니다.</p>
+          <div class="doc-tags" aria-label="도구 특성">
+            <span class="tag-chip">무료 · 로그인 없음</span>
+            <span class="tag-chip">실시간 계산</span>
+            <span class="tag-chip">공식 통계 · 역산 가정 구분 표기</span>
+            <span class="tag-chip">모바일·PC 대응</span>
+          </div>
+        </header>
+
+        <!-- 히어로: 실시간 결과 대시보드 -->
+        <section class="hero" id="calc-top" aria-labelledby="hero-h">
+          <div class="hero-top">
+            <div>
+              <p class="hero-label" id="hero-h">우리 농장 손익분기 돈가 (BEP)</p>
+              <p class="hero-bep"><span class="hero-bep-num" id="h-bep">5,199</span><span class="hero-unit">원/kg</span></p>
+              <p class="hero-sub">지육 1kg 정산 기준 <span class="sep">·</span> 두당 총원가 <strong id="h-total">442,473원</strong> <span class="sep">·</span> 연간 출하 <strong id="h-heads">2,700두</strong> <span class="sep">·</span> 지육 <strong id="h-carcass">85.1kg/두</strong></p>
+            </div>
+            <div class="hero-low" id="hero-low">
+              <p class="hero-low-tag">2027년 2월 저점 5,050원 대비</p>
+              <p class="hero-low-val" id="h-low">−149원/kg · 두당 −12,718원</p>
+            </div>
+          </div>
+
+          <div class="costbar-wrap">
+            <p class="costbar-title">두당 원가 구성 <span id="h-total2">442,473원</span></p>
+            <div class="costbar" role="img" id="costbar" aria-label="두당 원가 구성 비율 막대">
+              <span class="seg seg-feed" id="seg-feed" style="width:63.88%"></span>
+              <span class="seg seg-other" id="seg-other" style="width:20.34%"></span>
+              <span class="seg seg-fixed" id="seg-fixed" style="width:12.56%"></span>
+              <span class="seg seg-int" id="seg-int" style="width:3.22%"></span>
+            </div>
+            <ul class="costlegend">
+              <li>
+                <span class="sw sw-feed" aria-hidden="true"></span>
+                <span class="cl-copy"><span class="cl-name">사료비</span><span class="cl-val"><span id="l-feed">282,658원</span><em id="l-feed-p">63.9%</em></span></span>
+              </li>
+              <li>
+                <span class="sw sw-other" aria-hidden="true"></span>
+                <span class="cl-copy"><span class="cl-name">기타 변동비</span><span class="cl-val"><span id="l-other">90,000원</span><em id="l-other-p">20.3%</em></span></span>
+              </li>
+              <li>
+                <span class="sw sw-fixed" aria-hidden="true"></span>
+                <span class="cl-copy"><span class="cl-name">고정비</span><span class="cl-val"><span id="l-fixed">55,556원</span><em id="l-fixed-p">12.6%</em></span></span>
+              </li>
+              <li>
+                <span class="sw sw-int" aria-hidden="true"></span>
+                <span class="cl-copy"><span class="cl-name">대출이자</span><span class="cl-val"><span id="l-int">14,259원</span><em id="l-int-p">3.2%</em></span></span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <noscript>
+          <p class="noscript-note">이 계산기는 자바스크립트로 입력값을 실시간 계산합니다. 자바스크립트를 켜고 다시 열어 주세요.</p>
+        </noscript>
+
+        <!-- 계산 프리셋 -->
+        <div class="presets-wrap">
+          <p class="presets-head"><strong>계산 프리셋</strong><span>누르면 아래 입력값이 한 번에 바뀝니다.</span></p>
+          <div class="presets" role="group" aria-label="계산 프리셋">
+            <button type="button" class="preset" data-preset="base" aria-pressed="true">
+              <strong>보수 기준(금융 포함)</strong>
+              <small>MSY 18두 · 차입 7억·5.5% · 돈가랩 표준 기본값</small>
+            </button>
+            <button type="button" class="preset" data-preset="self" aria-pressed="false">
+              <strong>자가 농장(무차입)</strong>
+              <small>차입·금융비용 제외 → 이자 0원</small>
+            </button>
+            <button type="button" class="preset" data-preset="high" aria-pressed="false">
+              <strong>고성적(MSY 24두)</strong>
+              <small>MSY 24두 · 무차입 기준</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- 01 입력 -->
+        <section class="sec" aria-labelledby="sec-in-h">
+          <div class="sec-head">
+            <h2 class="sec-title" id="sec-in-h"><span class="sec-no">01</span>내 농장 조건 입력</h2>
+            <span class="sec-note">슬라이더 또는 숫자를 바꾸면 위 결과가 바로 갱신됩니다</span>
+          </div>
+
+          <div class="in-grid">
+            <!-- 사육·출하 -->
+            <div class="in-group">
+              <div class="in-group-head">
+                <h3><span class="gno">A</span>사육·출하</h3>
+                <span class="in-group-tag">번식·비육 조건</span>
+              </div>
+
+              <div class="field">
+                <div class="fhead">
+                  <label class="flabel" for="n-sows">모돈 두수</label>
+                  <span class="fval"><input class="numin" type="text" id="n-sows" inputmode="numeric" autocomplete="off" value="150"><span class="unit">두</span></span>
+                </div>
+                <input class="range" type="range" id="r-sows" min="10" max="2000" step="10" value="150" aria-label="모돈 두수 슬라이더 (10~2,000두)">
+                <p class="fhint">범위 10~2,000두 · 기본 150두</p>
+              </div>
+
+              <div class="field">
+                <div class="fhead">
+                  <label class="flabel" for="n-msy">MSY <span class="unit">연간 모돈 1두당 출하두수</span></label>
+                  <span class="fval"><input class="numin" type="number" id="n-msy" inputmode="decimal" min="12" max="30" step="0.5" value="18"><span class="unit">두</span></span>
+                </div>
+                <input class="range" type="range" id="r-msy" min="12" max="30" step="0.5" value="18" aria-label="MSY 슬라이더 (12~30두, 0.5 단위)">
+                <p class="fhint">범위 12~30두 · 기본 <strong>18.0두</strong>(보수 기준)</p>
+              </div>
+
+              <div class="field">
+                <div class="fhead">
+                  <label class="flabel" for="n-entry">입식체중</label>
+                  <span class="fval"><input class="numin" type="number" id="n-entry" inputmode="decimal" min="3" max="15" step="0.5" value="7"><span class="unit">kg</span></span>
+                </div>
+                <input class="range" type="range" id="r-entry" min="3" max="15" step="0.5" value="7" aria-label="입식체중 슬라이더 (3~15kg)">
+              </div>
+
+              <div class="field">
+                <div class="fhead">
+                  <label class="flabel" for="n-exit">출하체중</label>
+                  <span class="fval"><input class="numin" type="text" id="n-exit" inputmode="numeric" autocomplete="off" value="115"><span class="unit">kg</span></span>
+                </div>
+                <input class="range" type="range" id="r-exit" min="90" max="140" step="1" value="115" aria-label="출하체중 슬라이더 (90~140kg)">
+              </div>
+
+              <div class="field">
+                <div class="fhead">
+                  <label class="flabel" for="n-dress">실지급률 <span class="unit">지육 환산</span></label>
+                  <span class="fval"><input class="numin" type="number" id="n-dress" inputmode="decimal" min="60" max="85" step="0.5" value="74"><span class="unit">%</span></span>
+                </div>
+                <input class="range" type="range" id="r-dress" min="60" max="85" step="0.5" value="74" aria-label="실지급률 슬라이더 (60~85%)">
+                <p class="fhint">출하체중 × 실지급률 = 지육중량 · 기본 <strong>74.0%</strong> → 85.1kg/두</p>
+              </div>
+
+              <div class="derived" id="d-breed" aria-live="off">
+                <span>증체량 <strong id="d-gain">108</strong> kg</span>
+                <span>지육중량 <strong id="d-carcass">85.1</strong> kg/두</span>
+                <span>연간 출하 <strong id="d-heads">2,700</strong> 두</span>
+              </div>
+            </div>
+
+            <!-- 사료비 -->
+            <div class="in-group">
+              <div class="in-group-head">
+                <h3><span class="gno">B</span>사료비 <span class="badge badge-off">공식 통계</span></h3>
+                <span class="in-group-tag">원가의 약 60~65%</span>
+              </div>
+
+              <div class="field">
+                <div class="fhead">
+                  <label class="flabel" for="n-feed">배합사료 평균 단가</label>
+                  <span class="fval"><input class="numin" type="text" id="n-feed" inputmode="numeric" autocomplete="off" value="727"><span class="unit">원/kg</span></span>
+                </div>
+                <input class="range" type="range" id="r-feed" min="500" max="1100" step="1" value="727" aria-label="배합사료 평균 단가 슬라이더 (500~1,100원/kg)">
+                <p class="fhint">국가데이터처 2025년 축산물생산비조사 · 양돈 배합사료 평균 <strong>727원/kg</strong> <span class="badge badge-off">공식 통계</span></p>
+              </div>
+
+              <div class="frow">
+                <span class="toggle-copy">
+                  <b>FCR MSY 연동 자동</b>
+                  <small>켜면 MSY에 맞춰 사료요구율이 자동으로 바뀝니다. 끄면 직접 입력값을 씁니다.</small>
+                </span>
+                <label class="switch" aria-label="FCR MSY 연동 자동 켜기/끄기">
+                  <input type="checkbox" id="t-fcr" checked>
+                  <i aria-hidden="true"></i>
+                </label>
+              </div>
+
+              <div class="field">
+                <div class="fhead">
+                  <label class="flabel" for="n-fcr">FCR <span class="unit">농장 사료요구율</span></label>
+                  <span class="fval"><input class="numin" type="number" id="n-fcr" inputmode="decimal" min="2.8" max="4.5" step="0.01" value="3.60" disabled><span class="unit">kg/kg</span></span>
+                </div>
+                <input class="range" type="range" id="r-fcr" min="2.8" max="4.5" step="0.01" value="3.60" aria-label="FCR 슬라이더 (2.80~4.50)" disabled>
+                <p class="fhint" id="d-fcr-mode">MSY 18두 자동 연동 · 식: clamp(3.60 − (MSY − 18) × 0.05, 3.00, 4.10)</p>
+              </div>
+
+              <div class="derived">
+                <span>FCR <strong id="d-fcr">3.60</strong></span>
+                <span>사료비 <strong id="d-feed">282,658</strong> 원/두</span>
+              </div>
+            </div>
+
+            <!-- 기타 변동비 · 고정비 -->
+            <div class="in-group">
+              <div class="in-group-head">
+                <h3><span class="gno">C</span>기타 변동비 · 고정비 <span class="badge badge-est">역산 가정치</span></h3>
+                <span class="in-group-tag">장부값이 있으면 덮어쓰세요</span>
+              </div>
+
+              <div class="field">
+                <div class="fhead">
+                  <label class="flabel" for="n-other">기타 변동비</label>
+                  <span class="fval"><input class="numin" type="text" id="n-other" inputmode="numeric" autocomplete="off" value="90,000"><span class="unit">원/두</span></span>
+                </div>
+                <input class="range" type="range" id="r-other" min="30000" max="250000" step="1000" value="90000" aria-label="기타 변동비 슬라이더 (3만~25만원/두)">
+                <p class="fhint">전기·수도·가스·분뇨·약품·백신·정액·후보돈 교체 등 · 기본 <strong>90,000원/두</strong></p>
+              </div>
+
+              <div class="field">
+                <div class="fhead">
+                  <label class="flabel" for="n-fixed">모돈 고정비</label>
+                  <span class="fval"><input class="numin" type="text" id="n-fixed" inputmode="numeric" autocomplete="off" value="1,000,000"><span class="unit">원/두·년</span></span>
+                </div>
+                <input class="range" type="range" id="r-fixed" min="300000" max="3000000" step="10000" value="1000000" aria-label="모돈 고정비 슬라이더 (30만~300만원/두·년)">
+                <p class="fhint">인건비·감가상각·수리·보험·세금 등 · 기본 <strong>1,000,000원/두·년</strong></p>
+              </div>
+
+              <div class="derived">
+                <span>두당 고정비 = 모돈 고정비 ÷ MSY <strong id="d-fixed">55,556</strong> 원/두</span>
+              </div>
+            </div>
+
+            <!-- 금융비용 -->
+            <div class="in-group" id="grp-fin">
+              <div class="in-group-head">
+                <h3><span class="gno">D</span>금융비용 <span class="in-group-tag">선택</span></h3>
+                <span class="in-group-tag">경매·신규 인수 기준</span>
+              </div>
+
+              <div class="frow">
+                <span class="toggle-copy">
+                  <b>금융비용 포함 (대출이자)</b>
+                  <small>끄면 차입금·금리를 빼고 자가·무차입 기준으로 계산합니다.</small>
+                </span>
+                <label class="switch" aria-label="금융비용 포함 켜기/끄기">
+                  <input type="checkbox" id="t-fin" checked>
+                  <i aria-hidden="true"></i>
+                </label>
+              </div>
+
+              <div class="field">
+                <div class="fhead">
+                  <label class="flabel" for="n-debt">차입금 <span class="unit">매입·시설 자금</span></label>
+                  <span class="fval"><input class="numin" type="text" id="n-debt" inputmode="numeric" autocomplete="off" value="700,000,000"><span class="unit">원</span></span>
+                </div>
+                <input class="range" type="range" id="r-debt" min="0" max="3000000000" step="10000000" value="700000000" aria-label="차입금 슬라이더 (0~30억원)">
+                <p class="fhint">현재 <strong id="d-debt-hint">7억 원</strong> · 예: 농장 매입·시설 자금</p>
+              </div>
+
+              <div class="field">
+                <div class="fhead">
+                  <label class="flabel" for="n-rate">연 금리</label>
+                  <span class="fval"><input class="numin" type="number" id="n-rate" inputmode="decimal" min="0" max="12" step="0.1" value="5.5" disabled><span class="unit">%</span></span>
+                </div>
+                <input class="range" type="range" id="r-rate" min="0" max="12" step="0.1" value="5.5" aria-label="연 금리 슬라이더 (0~12%)">
+                <p class="fhint">연 이자 총액 <strong id="d-annual-int">3,850만원</strong> · 두당 대출이자 = (차입금 × 연 금리) ÷ 연간 출하두수</p>
+              </div>
+
+              <div class="derived">
+                <span>두당 대출이자 <strong id="d-interest">14,259</strong> 원/두</span>
+                <span class="derived-off" id="d-fin-note">금융비용 포함 기준</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 전망 비교 -->
+        <section class="sec" aria-labelledby="sec-pro-h">
+          <div class="sec-head">
+            <h2 class="sec-title" id="sec-pro-h"><span class="sec-no">02</span>전망 돈가 3가지 시나리오</h2>
+            <span class="sec-note">지금 입력한 원가 조건 그대로 적용</span>
+          </div>
+          <p class="sec-lead">현재 입력한 두당 원가를 그대로 두고, KREI 전망 돈가 세 가지로 두당·연간 손익을 계산합니다. 맨 오른쪽은 2027년 2월 저점을 가정한 스트레스 테스트입니다.</p>
+          <div class="pros" id="prospects">
+            <article class="pro is-plus">
+              <div class="pro-head"><p class="pro-label">2026년 추정 평균</p><span class="pro-badge">흑자</span></div>
+              <p class="pro-price">5,900<em>원/kg</em></p>
+              <p class="pro-sub">KREI 추정 · 중간값</p>
+              <dl class="pro-metrics">
+                <div><dt>두당 예상 손익</dt><dd>+59,617원</dd></div>
+                <div><dt>연간 예상 손익</dt><dd>+1억 6,097만원</dd></div>
+              </dl>
+            </article>
+            <article class="pro is-plus">
+              <div class="pro-head"><p class="pro-label">2027년 KREI 평균</p><span class="pro-badge">흑자</span></div>
+              <p class="pro-price">5,850<em>원/kg</em></p>
+              <p class="pro-sub">5,750~5,950원 범위 중간값</p>
+              <dl class="pro-metrics">
+                <div><dt>두당 예상 손익</dt><dd>+55,362원</dd></div>
+                <div><dt>연간 예상 손익</dt><dd>+1억 4,948만원</dd></div>
+              </dl>
+            </article>
+            <article class="pro is-minus is-stress">
+              <div class="pro-head"><p class="pro-label">2027년 2월 저점</p><span class="pro-badge">적자</span></div>
+              <p class="pro-price">5,050<em>원/kg</em></p>
+              <p class="pro-sub">4,950~5,150원 범위 중간값 · 스트레스 테스트</p>
+              <dl class="pro-metrics">
+                <div><dt>두당 예상 손익</dt><dd>−12,718원</dd></div>
+                <div><dt>연간 예상 손익</dt><dd>−3,434만원</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+        <!-- 03 민감도 -->
+        <section class="sec" aria-labelledby="sec-sens-h">
+          <div class="sec-head">
+            <h2 class="sec-title" id="sec-sens-h"><span class="sec-no">03</span>MSY별 BEP 민감도</h2>
+            <span class="sec-note">2027년 2월 저점 5,050원/kg 대비</span>
+          </div>
+          <p class="sec-lead">사료단가·변동비·고정비·차입 조건은 지금 입력값 그대로 두고, MSY만 16·18·21·24·26두로 바꿨을 때의 BEP입니다. FCR 자동 연동이 켜져 있으면 FCR도 각 MSY에 맞춰 함께 변합니다.</p>
+          <div class="tbl-scroll">
+            <table class="sens" aria-label="MSY별 BEP 민감도 표">
+              <thead>
+                <tr>
+                  <th scope="col">MSY</th>
+                  <th scope="col" class="col-detail">FCR</th>
+                  <th scope="col" class="col-detail">사료비(원/두)</th>
+                  <th scope="col" class="col-detail">고정비(원/두)</th>
+                  <th scope="col" class="col-detail">대출이자(원/두)</th>
+                  <th scope="col">BEP(원/kg)</th>
+                  <th scope="col">5,050 대비(원/kg)</th>
+                  <th scope="col">두당 손익(5,050 기준)</th>
+                </tr>
+              </thead>
+              <tbody id="sens-body">
+                <tr><th scope="row">16두</th><td class="col-detail">3.70</td><td class="col-detail">290,509</td><td class="col-detail">62,500</td><td class="col-detail">16,042</td><td class="sens-bep">5,394</td><td class="diff-minus">−344</td><td class="diff-minus">−29,296원</td></tr>
+                <tr class="is-current"><th scope="row">18두 <span class="cur-tag">현재</span></th><td class="col-detail">3.60</td><td class="col-detail">282,658</td><td class="col-detail">55,556</td><td class="col-detail">14,259</td><td class="sens-bep">5,199</td><td class="diff-minus">−149</td><td class="diff-minus">−12,718원</td></tr>
+                <tr><th scope="row">21두</th><td class="col-detail">3.45</td><td class="col-detail">270,880</td><td class="col-detail">47,619</td><td class="col-detail">12,222</td><td class="sens-bep">4,944</td><td class="diff-plus">+106</td><td class="diff-plus">+9,034원</td></tr>
+                <tr><th scope="row">24두</th><td class="col-detail">3.30</td><td class="col-detail">259,103</td><td class="col-detail">41,667</td><td class="col-detail">10,694</td><td class="sens-bep">4,718</td><td class="diff-plus">+332</td><td class="diff-plus">+28,291원</td></tr>
+                <tr><th scope="row">26두</th><td class="col-detail">3.20</td><td class="col-detail">251,251</td><td class="col-detail">38,462</td><td class="col-detail">9,872</td><td class="sens-bep">4,578</td><td class="diff-plus">+472</td><td class="diff-plus">+40,170원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sens-foot">‘5,050 대비’는 2027년 2월 저점 5,050원/kg에서 계산된 BEP를 뺀 폭입니다. (+)면 저점에서도 여유, (−)면 그만큼 적자가 납니다. 두당 손익은 5,050원 × 현재 지육중량 − 현재 두당 총원가로 계산했습니다.</p>
+        </section>
+
+        <!-- 04 근거 & 논리 -->
+        <section class="sec" aria-labelledby="sec-ev-h">
+          <div class="sec-head">
+            <h2 class="sec-title" id="sec-ev-h"><span class="sec-no">04</span>근거 &amp; 논리</h2>
+            <span class="sec-note">계산식 전체 공개 · 공식 통계와 역산 가정 분리</span>
+          </div>
+
+          <p class="ev-block-title">① 한 줄 계산식</p>
+          <div class="formula">
+            <p class="formula-main"><b>BEP(원/kg 지육)</b> = [ (증체량 × FCR × 사료단가) + 기타 변동비 + (모돈 고정비 ÷ MSY) + (차입금 × 연 금리 ÷ 연간 출하두수) ] ÷ (출하체중 × 실지급률)</p>
+            <p class="formula-note">지육 1kg을 팔아 받는 돈(돈가)이 이 값을 넘어야 두당 손익이 0원이 됩니다. 모든 원가 항목은 ‘두당’으로 환산한 뒤 지육중량(kg/두)으로 나눴습니다.</p>
+          </div>
+
+          <p class="ev-block-title">② 항목별 세부 수식</p>
+          <dl class="subf">
+            <div><dt>증체량</dt><dd>출하체중 − 입식체중 (기본 115 − 7 = 108kg)</dd></div>
+            <div><dt>지육중량 (kg/두)</dt><dd>출하체중 × 실지급률 (기본 115 × 0.74 = 85.1kg/두)</dd></div>
+            <div><dt>연간 출하두수</dt><dd>모돈 두수 × MSY (기본 150 × 18 = 2,700두)</dd></div>
+            <div><dt>FCR (자동 연동)</dt><dd>clamp(3.60 − (MSY − 18) × 0.05, 3.00, 4.10) → MSY 18두 3.60 · 21두 3.45 · 24두 3.30</dd></div>
+            <div><dt>두당 사료비</dt><dd>증체량 × FCR × 사료단가 (기본 108 × 3.60 × 727 = 282,658원/두)</dd></div>
+            <div><dt>두당 고정비</dt><dd>모돈 고정비(원/두·년) ÷ MSY (기본 1,000,000 ÷ 18 = 55,556원/두)</dd></div>
+            <div><dt>두당 대출이자</dt><dd>(차입금 × 연 금리) ÷ (모돈 두수 × MSY) (기본 38,500,000 ÷ 2,700 = 14,259원/두)</dd></div>
+            <div><dt>두당 총원가</dt><dd>사료비 + 기타 변동비 + 두당 고정비 + 두당 대출이자</dd></div>
+            <div><dt>두당 예상 손익</dt><dd>(전망 돈가 × 지육중량) − 두당 총원가 · 연간 손익 = 두당 손익 × 연간 출하두수</dd></div>
+          </dl>
+
+          <p class="worked" id="worked" aria-live="off"><span class="worked-tag">현재 입력값</span>기본값 대입 → [사료비 282,658 + 기타 변동비 90,000 + 고정비 55,556 + 대출이자 14,259] ÷ 지육 85.1kg = <strong>442,473 ÷ 85.1 = 5,199원/kg</strong></p>
+
+          <p class="ev-block-title">③ 근거 자료 교차 검증 표</p>
+          <table class="ev-table" aria-label="근거 자료 교차 검증 표">
+            <thead>
+              <tr>
+                <th scope="col">자료</th>
+                <th scope="col">핵심 수치 · 활용</th>
+                <th scope="col">유형</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ev-src">국가데이터처 · 2025년 축산물생산비조사<small>양돈 생산비 공식 통계</small></td>
+                <td class="ev-vals">
+                  <span class="ev-line">양돈 배합사료 평균 <strong>727원/kg</strong></span>
+                  <span class="ev-line">비육돈 생체 100kg당 생산비 <strong>359,000원</strong></span>
+                  <span class="ev-line">생산비 중 사료비 비중 <strong>51.0%</strong></span>
+                </td>
+                <td class="ev-kind"><span class="badge badge-off">공식 통계</span></td>
+              </tr>
+              <tr>
+                <td class="ev-src">한돈연구소 · 2025년 양돈경영지표<small>손익분기 돈가 공표치</small></td>
+                <td class="ev-vals">
+                  <span class="ev-line">평균 손익분기 돈가 <strong>5,062원/kg</strong> (자가·일반 운영 기준)</span>
+                  <span class="ev-line">‘자가 농장(무차입)’ 프리셋 결과(5,032원/kg)와 30원 이내에서 만나는지 교차 확인용</span>
+                </td>
+                <td class="ev-kind"><span class="badge badge-off">공식 통계</span></td>
+              </tr>
+              <tr>
+                <td class="ev-src">도드람양돈농협 · 2025년 경영분석<small>장부 기준 경영분석</small></td>
+                <td class="ev-vals">
+                  <span class="ev-line">장부 평균 <strong>4,504원/kg</strong></span>
+                  <span class="ev-line">우량농가 편향 보정 시 체감 약 <strong>5,075원/kg</strong></span>
+                </td>
+                <td class="ev-kind"><span class="badge badge-off">공식 통계</span></td>
+              </tr>
+              <tr>
+                <td class="ev-src">한국농촌경제연구원(KREI) · 돈가 전망<small>전망 시나리오 3종</small></td>
+                <td class="ev-vals">
+                  <span class="ev-line">2026년 추정 평균 <strong>5,900원/kg</strong></span>
+                  <span class="ev-line">2027년 평균 <strong>5,850원/kg</strong> (5,750~5,950)</span>
+                  <span class="ev-line">2027년 2월 저점 <strong>5,050원/kg</strong> (4,950~5,150)</span>
+                </td>
+                <td class="ev-kind"><span class="badge badge-off">공식 통계</span></td>
+              </tr>
+              <tr>
+                <td class="ev-src">돈가랩 역산 가정<small>기본값 산출</small></td>
+                <td class="ev-vals">
+                  <span class="ev-line">기타 변동비 <strong>90,000원/두</strong> · 모돈 고정비 <strong>1,000,000원/두·년</strong></span>
+                  <span class="ev-line">단일 공식 통계표 숫자가 아니라, 위 3개 자료의 총생산비에서 사료비를 뺀 나머지를 교차 검증해 보수적으로 역산한 기본값입니다. 농장별 실제 장부값 입력을 권장합니다.</span>
+                </td>
+                <td class="ev-kind"><span class="badge badge-est">역산 가정치</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="cross">
+            <b>공식 통계와 교차 확인</b>
+            기본값에서 금융비용을 끄면(자가·무차입 기준) BEP는 <strong>5,032원/kg</strong>입니다. 한돈연구소가 공표한 평균 손익분기 돈가 5,062원/kg과 30원 이내에서 만나므로, 계산식과 기본 가정이 공식 통계와 어긋나지 않는다는 뜻입니다.
+          </div>
+
+          <div class="warn">
+            <b>꼭 읽어 주세요 — 이 계산에 들어가지 않은 것</b>
+            <ul>
+              <li><strong>노후돈사 개보수(CapEx)·인력 추가·보험료·임차료는 별도</strong>입니다. 이 원가에 포함되지 않았으므로 해당 비용이 있는 농장은 모돈 고정비 또는 기타 변동비에 직접 더해 넣으세요.</li>
+              <li>FCR 자동 연동은 “MSY가 높은 농장은 사료요구율도 낮다”는 경험적 상관을 단순화한 가정입니다(MSY +1두마다 FCR −0.05, 3.00~4.10 범위). 실제 농장 기록이 있으면 자동 연동을 끄고 <strong>실측 FCR</strong>을 넣으세요.</li>
+              <li>차입금·금리는 농장마다 다릅니다. 기본 7억 원·5.5%는 예시이므로 <strong>실제 대출 잔액과 금리</strong>로 바꿔 주세요.</li>
+              <li>전망 돈가는 KREI 전망 범위의 중간값이며, 평균 경락단가 흐름을 기준으로 한 것입니다. 실제 정산 단가는 등급·도체중·농가별 계약 조건에 따라 달라집니다.</li>
+              <li>기타 변동비·모돈 고정비 기본값은 <strong>역산 가정치</strong>입니다. 농장별 실제 장부값이 가장 정확합니다.</li>
+            </ul>
+          </div>
+          <p class="stamp">기본값·근거 갱신: 2026년 12월 25일 · 돈가랩(DongaLab) · 이 계산기는 참고용 도구이며 투자·출하 결정의 최종 책임은 농장에 있습니다.</p>
+        </section>
+
+        <!-- CTA -->
+        <section class="sec" aria-labelledby="sec-cta-h">
+          <div class="sec-head">
+            <h2 class="sec-title" id="sec-cta-h"><span class="sec-no">05</span>이어 보기 · 공유</h2>
+            <span class="sec-note">지금 입력한 조건을 링크로 그대로 공유</span>
+          </div>
+          <div class="cta-grid">
+            <a class="cta-card" href="https://dongalab.kr/daily.html">
+              <span class="cta-k">오늘의 시황</span>
+              <strong>📊 오늘의 돈가 시황 보기</strong>
+              <span class="cta-d">전날 평균 경락단가·방역 속보·환율을 한 장으로</span>
+              <span class="cta-arrow" aria-hidden="true">daily.html →</span>
+            </a>
+            <a class="cta-card" href="https://dongalab.kr/#auctions">
+              <span class="cta-k">시설·자산 동향</span>
+              <strong>⚖️ 경매 12p 심층 리포트 보기</strong>
+              <span class="cta-d">전국 양돈장 경매 물건과 시설·자산 동향 코너</span>
+              <span class="cta-arrow" aria-hidden="true">경매 코너 →</span>
+            </a>
+            <button class="cta-card cta-share" id="share-btn" type="button">
+              <span class="cta-k">공유</span>
+              <strong id="share-title">📩 결과 URL 복사</strong>
+              <span class="cta-d" id="share-note">지금 입력한 조건을 링크로 그대로 공유합니다.</span>
+              <span class="cta-arrow" aria-hidden="true">dongalab.kr/bep.html</span>
+            </button>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="footer" id="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="brand-name">돈가랩</p>
+          <p class="brand-en">DongaLab</p>
+          <p>숫자와 현장으로 읽는 한돈 시황 · 수급 · 방역. 돈가랩은 양돈 농가와 업계 종사자를 위한 온라인 매거진입니다.</p>
+          <p class="footer-schedule">매주 월요일 07:00 정기 업데이트 · 평일 18:00 마감 시황 · 긴급 방역 이슈 수시 속보</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">섹션</p>
+          <ul>
+            <li><a href="https://dongalab.kr/index.html#feed?cat=market">시황·돈가</a></li>
+            <li><a href="https://dongalab.kr/index.html#feed?cat=imports">수입·재고</a></li>
+            <li><a href="https://dongalab.kr/index.html#feed?cat=processing">육가공·유통</a></li>
+            <li><a href="https://dongalab.kr/index.html#feed?cat=disease">질병·방역</a></li>
+            <li><a href="https://dongalab.kr/index.html#feed?cat=field">현장 가이드</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">안내</p>
+          <ul>
+            <li><a href="https://dongalab.kr/index.html#newsletter">구독 안내</a></li>
+            <li><a href="https://dongalab.kr/brag.html">전국 돼지 자랑</a></li>
+            <li><a href="https://dongalab.kr/about.html">소개</a></li>
+            <li><a href="https://dongalab.kr/privacy.html">개인정보처리방침</a></li>
+            <li><a href="https://dongalab.kr/contact.html">문의·제보</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">편집국</p>
+          <ul>
+            <li><a href="mailto:contact@dongalab.kr">contact@dongalab.kr</a></li>
+            <li><a class="footer-yt" href="https://www.youtube.com/@dongalab" target="_blank" rel="noopener noreferrer">유튜브 · @dongalab <span aria-hidden="true">↗</span></a></li>
+            <li class="muted">숫자와 현장으로 읽는 한돈 시황 · 수급 · 방역</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 돈가랩 (DongaLab)</span>
+        <span class="footer-legal">본 사이트의 기사는 공개 통계와 기관 발표를 토대로 편집국이 작성한 편집물입니다. 수치는 발표 시점의 잠정치일 수 있으며, 투자·출하·경영 판단의 최종 책임은 독자에게 있습니다.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- 기본값 (2026-12-25 보수 기준 · 돈가랩 표준) ---------- */
+      var BASE = {
+        sows: 150, msy: 18, entry: 7, exit: 115, dress: 74,
+        feed: 727, fcrAuto: true, fcr: 3.60,
+        other: 90000, fixed: 1000000,
+        fin: true, debt: 700000000, rate: 5.5
+      };
+      function merge(a, b) {
+        var o = {}, k;
+        for (k in a) { if (Object.prototype.hasOwnProperty.call(a, k)) o[k] = a[k]; }
+        for (k in b) { if (Object.prototype.hasOwnProperty.call(b, k)) o[k] = b[k]; }
+        return o;
+      }
+      var PRESETS = {
+        base: merge(BASE, {}),
+        self: merge(BASE, { fin: false }),
+        high: merge(BASE, { msy: 24, fin: false })
+      };
+      var PROSPECTS = [
+        { key: 'p26', label: '2026년 추정 평균', sub: 'KREI 추정 · 중간값', price: 5900 },
+        { key: 'p27', label: '2027년 KREI 평균', sub: '5,750~5,950원 범위 중간값', price: 5850 },
+        { key: 'p27low', label: '2027년 2월 저점', sub: '4,950~5,150원 범위 중간값 · 스트레스 테스트', price: 5050 }
+      ];
+      var SENS_MSY = [16, 18, 21, 24, 26];
+      var LOW_PRICE = 5050;
+
+      var FIELDS = [
+        { key: 'sows',  r: 'r-sows',  n: 'n-sows',  min: 10,   max: 2000,       dec: 0, comma: true },
+        { key: 'msy',   r: 'r-msy',   n: 'n-msy',   min: 12,   max: 30,         dec: 1 },
+        { key: 'entry', r: 'r-entry', n: 'n-entry', min: 3,    max: 15,         dec: 1 },
+        { key: 'exit',  r: 'r-exit',  n: 'n-exit',  min: 90,   max: 140,        dec: 0, comma: true },
+        { key: 'dress', r: 'r-dress', n: 'n-dress', min: 60,   max: 85,         dec: 1 },
+        { key: 'feed',  r: 'r-feed',  n: 'n-feed',  min: 500,  max: 1100,       dec: 0, comma: true },
+        { key: 'other', r: 'r-other', n: 'n-other', min: 30000, max: 250000,    dec: 0, comma: true },
+        { key: 'fixed', r: 'r-fixed', n: 'n-fixed', min: 300000, max: 3000000,  dec: 0, comma: true },
+        { key: 'debt',  r: 'r-debt',  n: 'n-debt',  min: 0,    max: 3000000000, dec: 0, comma: true },
+        { key: 'rate',  r: 'r-rate',  n: 'n-rate',  min: 0,    max: 12,         dec: 1 },
+        { key: 'fcr',   r: 'r-fcr',   n: 'n-fcr',   min: 2.8,  max: 4.5,        dec: 2 }
+      ];
+
+      var state = merge(BASE, {});
+      var $ = function (id) { return document.getElementById(id); };
+
+      /* ---------- 숫자 도우미 ---------- */
+      function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+      function roundDec(v, dec) { var p = Math.pow(10, dec); return Math.round(v * p) / p; }
+      function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+      function fmt2(n) { return (Math.round(n * 100) / 100).toFixed(2); }
+      function trim1(n) { return String(Math.round(n * 10) / 10); }
+      function won(n) { return fmt(n) + '원'; }
+      function signedWon(n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n)) + '원'; }
+      function signedNum(n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n)); }
+      function compactWon(n) {
+        var a = Math.abs(n), sign = n > 0 ? '+' : n < 0 ? '−' : '';
+        if (a >= 100000000) {
+          var eok = Math.floor(a / 100000000);
+          var man = Math.round((a - eok * 100000000) / 10000);
+          if (man >= 10000) { eok += 1; man = 0; }
+          return sign + eok + '억' + (man ? ' ' + fmt(man) + '만' : '') + '원';
+        }
+        if (a >= 10000) {
+          var m = Math.round(a / 10000);
+          if (m >= 10000) { return sign + '1억원'; }
+          return sign + fmt(m) + '만원';
+        }
+        return sign + fmt(a) + '원';
+      }
+      function fmtDebt(v) {
+        if (!v) { return '0원'; }
+        if (v >= 100000000) {
+          var eok = Math.floor(v / 100000000);
+          var man = Math.round((v - eok * 100000000) / 10000);
+          return eok + '억' + (man ? ' ' + fmt(man) + '만' : '') + ' 원';
+        }
+        if (v >= 10000) { return fmt(Math.round(v / 10000)) + '만 원'; }
+        return fmt(v) + '원';
+      }
+      function readNum(el) {
+        var raw = String(el.value || '').replace(/,/g, '');
+        return parseFloat(raw);
+      }
+      function disp(v, dec, fixed, comma) {
+        if (dec === 0) { return comma ? fmt(v) : String(Math.round(v)); }
+        if (fixed) { return Number(v).toFixed(dec); }
+        var s = Number(v).toFixed(dec);
+        return s.replace(/\.?0+$/, '') || '0';
+      }
+
+      /* ---------- 계산 핵심 ---------- */
+      function fcrFor(msy, s) {
+        if (s.fcrAuto) { return roundDec(clamp(3.60 - (msy - 18) * 0.05, 3.00, 4.10), 2); }
+        return roundDec(s.fcr, 2);
+      }
+      function calc(s, msyOverride) {
+        var msy = (msyOverride != null) ? msyOverride : s.msy;
+        var gain = Math.max(0, s.exit - s.entry);
+        var carcass = s.exit * s.dress / 100;
+        var fcr = fcrFor(msy, s);
+        var feed = Math.round(gain * fcr * s.feed);
+        var other = Math.round(s.other);
+        var fixed = Math.round(s.fixed / msy);
+        var heads = s.sows * msy;
+        var annualInterest = s.fin ? (s.debt * s.rate / 100) : 0;
+        var interest = s.fin ? Math.round(annualInterest / heads) : 0;
+        var total = feed + other + fixed + interest;
+        var bepRaw = total / carcass;
+        return {
+          msy: msy, gain: gain, carcass: carcass, fcr: fcr,
+          feed: feed, other: other, fixed: fixed, interest: interest,
+          total: total, bep: Math.round(bepRaw), bepRaw: bepRaw, heads: heads,
+          annualInterest: Math.round(annualInterest)
+        };
+      }
+
+      /* ---------- 컨트롤 동기화 ---------- */
+      function syncControls(c, skip) {
+        FIELDS.forEach(function (f) {
+          var r = $(f.r), n = $(f.n);
+          var v = (f.key === 'fcr') ? c.fcr : state[f.key];
+          if (r) { r.value = v; }
+          if (n && n !== skip) { n.value = disp(v, f.dec, f.key === 'fcr', f.comma); }
+        });
+        $('t-fcr').checked = state.fcrAuto;
+        $('t-fin').checked = state.fin;
+        $('r-fcr').disabled = $('n-fcr').disabled = state.fcrAuto;
+        $('r-debt').disabled = $('n-debt').disabled = !state.fin;
+        $('r-rate').disabled = $('n-rate').disabled = !state.fin;
+        $('grp-fin').classList.toggle('is-off', !state.fin);
+      }
+
+      /* ---------- 렌더: 결과 대시보드 ---------- */
+      function render(c) {
+        $('h-bep').textContent = fmt(c.bep);
+        $('h-total').textContent = won(c.total);
+        $('h-total2').textContent = won(c.total);
+        $('h-heads').textContent = fmt(Math.round(c.heads)) + '두';
+        $('h-carcass').textContent = trim1(c.carcass) + 'kg/두';
+
+        /* 2027년 2월 저점 대비 */
+        var lowPerHead = Math.round(LOW_PRICE * c.carcass) - c.total;
+        var lowDiff = Math.round(LOW_PRICE - c.bepRaw);
+        var lowBox = $('hero-low');
+        lowBox.classList.toggle('is-plus', lowPerHead >= 0);
+        $('h-low').textContent = signedNum(lowDiff) + '원/kg · 두당 ' + signedWon(lowPerHead);
+
+        /* 원가 구성 막대 */
+        var parts = [
+          { k: 'feed', v: c.feed },
+          { k: 'other', v: c.other },
+          { k: 'fixed', v: c.fixed },
+          { k: 'int', v: c.interest }
+        ];
+        parts.forEach(function (p) {
+          var pct = c.total > 0 ? (p.v / c.total * 100) : 0;
+          var seg = $('seg-' + p.k);
+          seg.style.width = pct.toFixed(2) + '%';
+          seg.style.display = pct > 0 ? 'block' : 'none';
+          $('l-' + p.k).textContent = won(p.v);
+          $('l-' + p.k + '-p').textContent = pct.toFixed(1) + '%';
+        });
+        $('costbar').setAttribute('aria-label', '두당 원가 구성: 사료비 ' + Math.round(c.feed / c.total * 100) + '%, 기타 변동비 ' + Math.round(c.other / c.total * 100) + '%, 고정비 ' + Math.round(c.fixed / c.total * 100) + '%, 대출이자 ' + Math.round(c.interest / c.total * 100) + '%');
+
+        /* 입력 그룹 파생값 */
+        $('d-gain').textContent = trim1(c.gain);
+        $('d-carcass').textContent = trim1(c.carcass);
+        $('d-heads').textContent = fmt(Math.round(c.heads));
+        $('d-fcr').textContent = fmt2(c.fcr);
+        $('d-feed').textContent = fmt(c.feed);
+        $('d-fixed').textContent = fmt(c.fixed);
+        $('d-interest').textContent = state.fin ? fmt(c.interest) : '0';
+        $('d-annual-int').textContent = compactWon(c.annualInterest).replace(/^\+/, '');
+        $('d-debt-hint').textContent = fmtDebt(state.debt);
+        $('d-fcr-mode').textContent = state.fcrAuto
+          ? ('MSY ' + trim1(state.msy) + '두 자동 연동 · 식: clamp(3.60 − (MSY − 18) × 0.05, 3.00, 4.10)')
+          : '수동 입력 FCR 사용 중 (자동 연동 꺼짐)';
+        $('d-fin-note').textContent = state.fin ? '금융비용 포함 기준' : '무차입(자가) 기준 — 이자 제외';
+
+        /* 전망 돈가 3열 비교 */
+        var html = '';
+        PROSPECTS.forEach(function (p) {
+          var perHead = Math.round(p.price * c.carcass) - c.total;
+          var annual = Math.round(perHead * c.heads);
+          var ok = perHead >= 0;
+          html += '<article class="pro ' + (ok ? 'is-plus' : 'is-minus') + (p.key === 'p27low' ? ' is-stress' : '') + '">' +
+            '<div class="pro-head"><p class="pro-label">' + p.label + '</p><span class="pro-badge">' + (ok ? '흑자' : '적자') + '</span></div>' +
+            '<p class="pro-price">' + fmt(p.price) + '<em>원/kg</em></p>' +
+            '<p class="pro-sub">' + p.sub + '</p>' +
+            '<dl class="pro-metrics">' +
+              '<div><dt>두당 예상 손익</dt><dd>' + signedWon(perHead) + '</dd></div>' +
+              '<div><dt>연간 예상 손익</dt><dd>' + compactWon(annual) + '</dd></div>' +
+            '</dl>' +
+            '<p class="pro-note">출하 ' + fmt(Math.round(c.heads)) + '두 기준 · 지육 ' + trim1(c.carcass) + 'kg/두 · BEP ' + fmt(c.bep) + '원/kg</p>' +
+          '</article>';
+        });
+        $('prospects').innerHTML = html;
+
+        /* MSY 민감도 표 */
+        var rows = '';
+        SENS_MSY.forEach(function (m) {
+          var s = calc(state, m);
+          var profit = Math.round(LOW_PRICE * s.carcass) - s.total;
+          var diff = Math.round(LOW_PRICE - s.total / s.carcass);
+          var cur = Math.abs(m - state.msy) < 0.001;
+          rows += '<tr' + (cur ? ' class="is-current"' : '') + '>' +
+            '<th scope="row">' + m + '두' + (cur ? ' <span class="cur-tag">현재</span>' : '') + '</th>' +
+            '<td class="col-detail">' + fmt2(s.fcr) + '</td>' +
+            '<td class="col-detail">' + fmt(s.feed) + '</td>' +
+            '<td class="col-detail">' + fmt(s.fixed) + '</td>' +
+            '<td class="col-detail">' + fmt(s.interest) + '</td>' +
+            '<td class="sens-bep">' + fmt(s.bep) + '</td>' +
+            '<td class="' + (diff >= 0 ? 'diff-plus' : 'diff-minus') + '">' + signedNum(diff) + '</td>' +
+            '<td class="' + (profit >= 0 ? 'diff-plus' : 'diff-minus') + '">' + signedWon(profit) + '</td>' +
+          '</tr>';
+        });
+        $('sens-body').innerHTML = rows;
+
+        /* 현재 입력값 대입 예시 */
+        $('worked').innerHTML = '<span class="worked-tag">현재 입력값</span>' +
+          '대입 → [사료비 ' + fmt(c.feed) + ' + 기타 변동비 ' + fmt(c.other) + ' + 고정비 ' + fmt(c.fixed) + ' + 대출이자 ' + fmt(c.interest) + ']' +
+          ' ÷ 지육 ' + trim1(c.carcass) + 'kg = <strong>' + fmt(c.total) + ' ÷ ' + trim1(c.carcass) + ' = ' + fmt(c.bep) + '원/kg</strong>';
+      }
+
+      /* ---------- 프리셋 활성 표시 ---------- */
+      function sameState(a, b) {
+        var keys = ['sows', 'msy', 'entry', 'exit', 'dress', 'feed', 'other', 'fixed'];
+        var i, k;
+        for (i = 0; i < keys.length; i++) {
+          k = keys[i];
+          if (Math.abs(a[k] - b[k]) > 0.0001) { return false; }
+        }
+        if (a.fcrAuto !== b.fcrAuto) { return false; }
+        if (!a.fcrAuto && Math.abs(a.fcr - b.fcr) > 0.0001) { return false; }
+        if (a.fin !== b.fin) { return false; }
+        if (a.fin) {
+          if (Math.abs(a.debt - b.debt) > 0.5) { return false; }
+          if (Math.abs(a.rate - b.rate) > 0.0001) { return false; }
+        }
+        return true;
+      }
+      function updatePresetState() {
+        var btns = document.querySelectorAll('.preset');
+        var active = '';
+        for (var key in PRESETS) {
+          if (Object.prototype.hasOwnProperty.call(PRESETS, key) && sameState(state, PRESETS[key])) { active = key; break; }
+        }
+        Array.prototype.forEach.call(btns, function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-preset') === active ? 'true' : 'false');
+        });
+      }
+
+      /* ---------- 업데이트 ---------- */
+      function update(skip) {
+        var c = calc(state);
+        syncControls(c, skip);
+        render(c);
+        updatePresetState();
+      }
+
+      /* ---------- 이벤트 ---------- */
+      FIELDS.forEach(function (f) {
+        var r = $(f.r), n = $(f.n);
+        r.addEventListener('input', function () {
+          var v = parseFloat(r.value);
+          if (isNaN(v)) { return; }
+          state[f.key] = f.dec ? roundDec(v, f.dec) : Math.round(v);
+          update(false);
+        });
+        n.addEventListener('input', function () {
+          if (f.comma) {
+            var cleaned = n.value.replace(/[^\d,]/g, '');
+            if (cleaned !== n.value) { n.value = cleaned; }
+          }
+          if (n.value === '' || n.value === '-' || n.value === ',') { return; }
+          var v = readNum(n);
+          if (isNaN(v)) { return; }
+          v = clamp(v, f.min, f.max);
+          state[f.key] = f.dec ? roundDec(v, f.dec) : Math.round(v);
+          update(n);
+        });
+        n.addEventListener('blur', function () {
+          var v = readNum(n);
+          if (isNaN(v)) { v = state[f.key]; }
+          v = clamp(v, f.min, f.max);
+          state[f.key] = f.dec ? roundDec(v, f.dec) : Math.round(v);
+          update(false);
+        });
+      });
+
+      $('t-fcr').addEventListener('change', function () {
+        var auto = this.checked;
+        if (!auto && state.fcrAuto) { state.fcr = calc(state).fcr; }
+        state.fcrAuto = auto;
+        update(false);
+      });
+      $('t-fin').addEventListener('change', function () {
+        state.fin = this.checked;
+        update(false);
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll('.preset'), function (btn) {
+        btn.addEventListener('click', function () {
+          var p = PRESETS[btn.getAttribute('data-preset')];
+          if (!p) { return; }
+          state = merge(p, {});
+          update(false);
+        });
+      });
+
+      /* ---------- URL 파라미터 / 공유 ---------- */
+      function readParams() {
+        var q;
+        try { q = new URLSearchParams(window.location.search); } catch (e) { return; }
+        if (!q || !q.toString()) { return; }
+        FIELDS.forEach(function (f) {
+          if (!q.has(f.key)) { return; }
+          var v = parseFloat(q.get(f.key));
+          if (isNaN(v)) { return; }
+          v = clamp(v, f.min, f.max);
+          state[f.key] = f.dec ? roundDec(v, f.dec) : Math.round(v);
+        });
+        if (q.has('fcrAuto')) { state.fcrAuto = q.get('fcrAuto') !== '0'; }
+        if (q.has('fin')) { state.fin = q.get('fin') !== '0'; }
+      }
+      function buildShareUrl() {
+        var p = [];
+        function add(k, v) { p.push(k + '=' + encodeURIComponent(v)); }
+        add('sows', state.sows); add('msy', state.msy); add('entry', state.entry); add('exit', state.exit); add('dress', state.dress);
+        add('feed', state.feed); add('fcrAuto', state.fcrAuto ? '1' : '0'); add('fcr', state.fcr);
+        add('other', state.other); add('fixed', state.fixed); add('fin', state.fin ? '1' : '0');
+        add('debt', state.debt); add('rate', state.rate);
+        return 'https://dongalab.kr/bep.html?' + p.join('&');
+      }
+      var shareBtn = $('share-btn');
+      shareBtn.addEventListener('click', function () {
+        var url = buildShareUrl();
+        var note = $('share-note');
+        var title = $('share-title');
+        var oldNote = note.textContent;
+        function done() {
+          shareBtn.classList.add('is-done');
+          title.textContent = '✅ 결과 URL 복사됨';
+          note.textContent = url;
+          setTimeout(function () {
+            shareBtn.classList.remove('is-done');
+            title.textContent = '📩 결과 URL 복사';
+            note.textContent = oldNote;
+          }, 6000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done, function () { fallback(url); });
+        } else {
+          fallback(url);
+        }
+        function fallback(u) {
+          var ta = document.createElement('textarea');
+          ta.value = u; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) { window.prompt('링크를 복사해 주세요', u); }
+          document.body.removeChild(ta);
+        }
+      });
+
+      /* ---------- 초기화 ---------- */
+      readParams();
+      update(false);
+      updatePresetState();
+    })();
+  </script>
+</body>
+</html>
