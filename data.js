@@ -141,7 +141,7 @@ window.PIG_SOLUTION = {
         '각 물건의 무료 1장 요약 PDF는 공개 자료 기준이며, 정식 심층 리포트(A4 12페이지)는 카드의 「정식 리포트 구매」 버튼으로 래피드에서 33,000원에 구매할 수 있습니다. 경매 변동(기일·가격·권리 변경)이 확인되면 해당 물건의 심층 리포트는 「변동 확인 · 수정 중」으로 표시되고 판매가 일시 정지되며, 수정 후에는 변경 내역을 카드에 함께 안내합니다.'
       ],
       updatedAt: '2026-12-31T08:35:00+09:00',
-      updatedLabel: '2026년 12월 31일 08:35 조사 기준 (포천 2023타경77623 기일 변경 · 수정 중)',
+      updatedLabel: '2026년 12월 31일 08:35 조사 기준 (포천 2023타경77623 기일 변경 반영 · 나머지 5건 변동 없음)',
       sourceName: '대법원 법원경매정보',
       sourceUrl: 'https://www.courtauction.go.kr/'
     }
@@ -4963,9 +4963,11 @@ window.PIG_SOLUTION = {
       teaserUrl: 'files/teaser-2023타경77623.pdf',
       reportUrl: 'https://www.latpeed.com/products/sklpY',
       reportPrice: 33000,
-      reportStatus: 'updating',
-      reportNotice: '변동 사항 확인으로 수정 중 · 일시 판매 정지',
-      changeLog: [],
+      reportStatus: 'ready',
+      reportNotice: '',
+      changeLog: [
+        { date: '2026-12-31', summary: '이전 값(2027-01-06 진행 예정) → 변경 값(기일 변경 · 새 매각기일 미공고) · 2026-12-31 08:35 확인 · 문건: 12/24 연기신청·12/28 기일변경신청' }
+      ],
       verifiedAt: '2026-12-31'
     },
     {
