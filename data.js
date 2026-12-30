@@ -42,7 +42,7 @@ window.PIG_SOLUTION = {
     scheduleLabel: '창간 2026.06.01 · 격주(2주) 호수', // 상단 바 표기 (호수 계산 기준)
     publishSchedule: '월요일 07:00 주간 정기 리포트 · 평일 18:00 마감 시황·카드뉴스 메일 · 매월 10일 월간 리포트 · 긴급 방역 이슈 수시 속보', // 상단 바·푸터 공통 발행 안내
     publishedAt: '2026-12-28T07:00:00+09:00',
-    updatedLabel: '2026년 12월 29일 18:00 기준',
+    updatedLabel: '2026년 12월 30일 18:00 기준',
     // 공개 연락 이메일. 이 주소를 넣고 build.py 를 실행하면 문의·개인정보처리방침 페이지와
     // 푸터·기사 읽기 뷰에 자동 반영됩니다.
     contactEmail: 'contact@dongalab.kr',
@@ -166,14 +166,14 @@ window.PIG_SOLUTION = {
      ------------------------------------------------------------------------ */
   ticker: {
     label: '시장 지표',
-    dateLabel: '12.22 — 12.29 기준',
+    dateLabel: '12.23 — 12.30 기준',
     items: [
       {
         label: '전국 돼지 평균 경락단가',
-        value: '5,494원/kg',
-        delta: '▲ 20 (+0.4%)',
-        dir: 'up',
-        sub: '12/29 잠정 · 탕박 · 전주 동요일(12/22) -141원'
+        value: '5,436원/kg',
+        delta: '▼ 58 (-1.1%)',
+        dir: 'down',
+        sub: '12/30 잠정 · 탕박 · 전주 동요일(12/23) -64원'
       },
       {
         label: '2027년 연평균 전망 (KREI)',
@@ -201,7 +201,7 @@ window.PIG_SOLUTION = {
         value: '충북 이동중지 ~1/1',
         delta: '올해 32건',
         dir: 'flat',
-        sub: '충북 특별지시 1호 · 우시장 6곳 폐쇄 · 집중소독 ~12/30'
+        sub: '충북 특별지시 1호 · 충주 농가 모임 금지 · 집중소독 ~12/30'
       }
     ]
   },
@@ -212,11 +212,11 @@ window.PIG_SOLUTION = {
   snapshot: [
     {
       label: '전국 평균 경락단가',
-      value: '5,494원/kg',
-      sub: '12월 29일 잠정 · 탕박, 등외·제주 제외. 전일 대비 <span class="up">+20원 (+0.4%)</span>, 전주 동요일(12/22) -141원',
+      value: '5,436원/kg',
+      sub: '12월 30일 잠정 · 탕박, 등외·제주 제외. 전일 대비 <span class="down">-58원 (-1.1%)</span>, 전주 동요일(12/23) -64원',
       shortLabel: '경락단가',
-      shortValue: '5,494',
-      shortSub: '원/kg (+20)',
+      shortValue: '5,436',
+      shortSub: '원/kg (-58)',
       accent: true
     },
     {
