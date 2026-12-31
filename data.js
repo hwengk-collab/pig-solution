@@ -170,10 +170,10 @@ window.PIG_SOLUTION = {
     items: [
       {
         label: '전국 돼지 평균 경락단가',
-        value: '5,426원/kg',
-        delta: '▼ 10 (-0.2%)',
+        value: '4,977원/kg',
+        delta: '▼ 459 (-8.4%)',
         dir: 'down',
-        sub: '12/31 잠정 · 탕박 · 전주 동요일(12/24) +132원'
+        sub: '12/31 잠정 · 탕박 · 전주 동요일(12/24) -317원'
       },
       {
         label: '2027년 연평균 전망 (KREI)',
@@ -212,11 +212,11 @@ window.PIG_SOLUTION = {
   snapshot: [
     {
       label: '전국 평균 경락단가',
-      value: '5,426원/kg',
-      sub: '12월 31일 잠정 · 탕박, 등외·제주 제외. 전일 대비 <span class="down">-10원 (-0.2%)</span>, 전주 동요일(12/24) +132원',
+      value: '4,977원/kg',
+      sub: '12월 31일 잠정 · 탕박, 등외·제주 제외. 전일 대비 <span class="down">-459원 (-8.4%)</span>, 전주 동요일(12/24) -317원',
       shortLabel: '경락단가',
-      shortValue: '5,426',
-      shortSub: '원/kg (-10)',
+      shortValue: '4,977',
+      shortSub: '원/kg (-459)',
       accent: true
     },
     {
