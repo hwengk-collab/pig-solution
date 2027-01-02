@@ -141,3 +141,14 @@
 | 4 | `cheongju-chungju-fmd-disinfection-1230-20261228` | `images/art-cheongju-chungju-fmd-disinfection-1230-20261228.jpg` | 농장 입구 소독 작업 |
 | 5 | `pig-farm-auction-permit-succession-checklist-20261228` | `images/art-pig-farm-auction-permit-succession-checklist-20261228.jpg` | 경매 낙찰·승계 서류를 준비하는 책상 |
 | 6 | `hungary-pig-producers-cbot-year-end-20261228` | `images/art-hungary-pig-producers-cbot-year-end-20261228.jpg` | 겨울 유럽 양돈장 전경 |
+
+## 2027-01-02 애드센스 재심사 보강 — 고유 해설 기사 4편 (기존 검증 Pexels 자산 재사용)
+
+신규 에버그린 해설 기사 4편(`article/wholesale-pig-price-reading-guide.html` · `article/bep-donga-calculation-principles.html` · `article/fmd-asf-standstill-price-mechanism.html` · `article/pork-supply-2027-official-statistics.html`)의 대표 이미지는 새로 생성하지 않고, 이미 Pexels License에 따라 검증·수집해 둔 아래 사진을 기사 전용 파일명으로 복사해 사용했습니다. 캡션에 촬영자·출처를 표기합니다.
+
+| # | 기사 ID | 파일 | 원본 파일 | 사진 내용 | 촬영자 | 원본 페이지 |
+|---|---------|------|-----------|-----------|--------|-------------|
+| 1 | `wholesale-pig-price-reading-guide` | `images/art-wholesale-pig-price-reading-guide.jpg` | `art-june-average-6343.jpg` | 시장의 돼지 우리 | Quang Nguyen Vinh | https://www.pexels.com/photo/people-standing-on-a-brown-soil-and-pigs-in-cages-14011295/ |
+| 2 | `bep-donga-calculation-principles` | `images/art-bep-donga-calculation-principles.jpg` | `art-winter-farm-checklist.jpg` | 돈사 사료통으로 몰려든 새끼돼지들 | Giulia Botan | https://www.pexels.com/photo/piglets-nursing-on-sow-in-farm-enclosure-29738145/ |
+| 3 | `fmd-asf-standstill-price-mechanism` | `images/art-fmd-asf-standstill-price-mechanism.jpg` | `art-yongin-fmd-disinfection-week.jpg` | 분무기로 차량 타이어를 소독하는 방역 작업 | Garda Pest | https://www.pexels.com/photo/16851694/ |
+| 4 | `pork-supply-2027-official-statistics` | `images/art-pork-supply-2027-official-statistics.jpg` | `art-pork-imports-500k.jpg` | 항만 컨테이너 터미널 | Bilal Ahmed | https://www.pexels.com/photo/cargo-containers-in-harbor-14020705/ |

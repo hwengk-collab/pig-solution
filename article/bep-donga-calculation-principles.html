@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 돈가랩 (DongaLab) 정적 기사 페이지 — data.js 에서 자동 생성 (직접 수정 대신 data.js 수정 후 빌드) -->
+  <title>양돈장 손익분기 돈가(BEP) 계산 원리…FCR·MSY·출하체중·환율이 만드는 숫자 | 돈가랩</title>
+  <meta name="description" content="손익분기 돈가는 두당 총원가를 지육 1kg당으로 나눈 값이다. 사료효율(FCR)과 모돈 MSY, 출하체중, 환율이 이 숫자를 어떻게 움직이는지 구조로 풀고, 계산식과 근거 자료를 모두 공개한 돈가랩 BEP 계산기와 연결했다.">
+  <meta name="theme-color" content="#0B5D3B">
+  <link rel="canonical" href="https://dongalab.kr/article/bep-donga-calculation-principles.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="돈가랩 (DongaLab)">
+  <meta property="og:title" content="양돈장 손익분기 돈가(BEP) 계산 원리…FCR·MSY·출하체중·환율이 만드는 숫자 | 돈가랩">
+  <meta property="og:description" content="손익분기 돈가는 두당 총원가를 지육 1kg당으로 나눈 값이다. 사료효율(FCR)과 모돈 MSY, 출하체중, 환율이 이 숫자를 어떻게 움직이는지 구조로 풀고, 계산식과 근거 자료를 모두 공개한 돈가랩 BEP 계산기와 연결했다.">
+  <meta property="og:url" content="https://dongalab.kr/article/bep-donga-calculation-principles.html">
+  <meta property="og:image" content="https://dongalab.kr/images/art-bep-donga-calculation-principles.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="돈사 사료통으로 몰려든 새끼돼지들">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2027-01-02T08:30:00+09:00">
+  <meta property="article:modified_time" content="2027-01-02T08:30:00+09:00">
+  <meta property="article:section" content="현장 가이드">
+  <meta property="article:tag" content="BEP">
+  <meta property="article:tag" content="손익분기">
+  <meta property="article:tag" content="FCR">
+  <meta property="article:tag" content="MSY">
+  <meta property="article:tag" content="사료효율">
+  <meta property="article:tag" content="출하체중">
+  <meta property="article:tag" content="환율">
+  <meta property="article:tag" content="생산비">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="양돈장 손익분기 돈가(BEP) 계산 원리…FCR·MSY·출하체중·환율이 만드는 숫자 | 돈가랩">
+  <meta name="twitter:description" content="손익분기 돈가는 두당 총원가를 지육 1kg당으로 나눈 값이다. 사료효율(FCR)과 모돈 MSY, 출하체중, 환율이 이 숫자를 어떻게 움직이는지 구조로 풀고, 계산식과 근거 자료를 모두 공개한 돈가랩 BEP 계산기와 연결했다.">
+  <meta name="twitter:image" content="https://dongalab.kr/images/art-bep-donga-calculation-principles.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="돈가랩 RSS" href="https://dongalab.kr/rss.xml">
+  <style>
+    /* 정적 기사 페이지 전용 — styles.css 의 읽기 뷰(.r-*) 서체·여백을 그대로 쓴다 */
+    .article-doc { max-width: 792px; margin-inline: auto; }
+    .article-doc .r-meta-bar { border-bottom: 1px solid var(--line); }
+    .article-subscribe { margin-top: 34px; }
+    .article-related { margin-top: 38px; padding-top: 18px; border-top: 2px solid var(--ink); }
+    .article-related-title { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+    .article-related-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .article-related-card { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); text-decoration: none; }
+    .article-related-card:hover { border-color: var(--brand); }
+    .article-related-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-sm); background: var(--surface-2); }
+    .article-related-name { display: block; margin-top: 6px; font-family: var(--font-serif); font-size: .9rem; font-weight: 600; line-height: 1.45; letter-spacing: -.02em; color: var(--ink); }
+    .article-related-meta .cat-tag { font-size: .7rem; }
+    .article-related-date { display: block; margin-top: 5px; font-size: .72rem; color: var(--ink-3); }
+    .article-bottom-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .article-bottom-nav a { display: inline-block; padding: 8px 13px; border: 1px solid var(--line); border-radius: 3px; font-size: .84rem; font-weight: 600; color: var(--ink-2); text-decoration: none; }
+    .article-bottom-nav a:hover { border-color: var(--brand); color: var(--brand); }
+    @media (max-width: 720px) { .article-related-list { grid-template-columns: minmax(0, 1fr); } }
+    @media print { .article-related, .article-bottom-nav, .article-subscribe { display: none !important; } }
+  </style>
+  <!-- Google AdSense 사이트 확인 코드 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2425338954857940" crossorigin="anonymous"></script>
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2C9X0PL07Y"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2C9X0PL07Y');
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "양돈장 손익분기 돈가(BEP) 계산 원리…FCR·MSY·출하체중·환율이 만드는 숫자",
+  "description": "손익분기 돈가는 두당 총원가를 지육 1kg당으로 나눈 값이다. 사료효율(FCR)과 모돈 MSY, 출하체중, 환율이 이 숫자를 어떻게 움직이는지 구조로 풀고, 계산식과 근거 자료를 모두 공개한 돈가랩 BEP 계산기와 연결했다.",
+  "datePublished": "2027-01-02T08:30:00+09:00",
+  "dateModified": "2027-01-02T08:30:00+09:00",
+  "author": {
+    "@type": "Organization",
+    "name": "돈가랩 (DongaLab)",
+    "url": "https://dongalab.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "돈가랩 (DongaLab)",
+    "url": "https://dongalab.kr/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dongalab.kr/images/logo-dongalab.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://dongalab.kr/article/bep-donga-calculation-principles.html"
+  },
+  "url": "https://dongalab.kr/article/bep-donga-calculation-principles.html",
+  "image": [
+    "https://dongalab.kr/images/art-bep-donga-calculation-principles.jpg"
+  ],
+  "articleSection": "현장 가이드",
+  "keywords": "BEP, 손익분기, FCR, MSY, 사료효율, 출하체중, 환율, 생산비",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <!-- 상단 바 -->
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="topbar-meta">
+        <span>창간 2026.06.01 · 격주(2주) 호수</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>월요일 07:00 주간 정기 리포트 · 평일 18:00 마감 시황·카드뉴스 메일 · 매월 10일 월간 리포트 · 긴급 방역 이슈 수시 속보</span>
+      </div>
+      <nav class="topbar-links" aria-label="안내 링크">
+        <a href="../index.html">홈</a>
+        <a href="../about.html">소개</a>
+        <a href="../terms.html">이용약관</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 제호 -->
+  <header class="masthead">
+    <a class="brand mast-banner" href="../index.html" aria-label="돈가랩 홈">
+      <img class="brand-logo" src="../images/banner-dongalab-v12.png" alt="돈가랩 DongaLab" width="1198" height="334" decoding="async" fetchpriority="high">
+    </a>
+    <div class="wrap masthead-inner">
+      <div class="mast-tools">
+        <nav class="page-nav" aria-label="사이트 안내">
+          <a href="../index.html">홈</a>
+          <a href="../daily.html">마감 시황</a>
+          <a href="../monthly.html">월간 리포트</a>
+          <a href="../bep.html">BEP 계산기</a>
+          <a href="../about.html">소개</a>
+          <a href="../terms.html">이용약관</a>
+          <a href="../contact.html">문의</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <div class="wrap">
+      <article class="reader-article article-doc" data-cat="field">
+        <div class="r-cat-row"><span class="r-cat cat-tag" data-cat="field">현장 가이드</span><span class="r-kicker">현장 가이드</span></div>
+        <h1 class="r-title">양돈장 손익분기 돈가(BEP) 계산 원리…FCR·MSY·출하체중·환율이 만드는 숫자</h1>
+        <p class="r-dek">손익분기 돈가는 두당 총원가를 지육 1kg당으로 나눈 값이다. 사료효율(FCR)과 모돈 MSY, 출하체중, 환율이 이 숫자를 어떻게 움직이는지 구조로 풀고, 계산식과 근거 자료를 모두 공개한 돈가랩 BEP 계산기와 연결했다.</p>
+        
+        <div class="r-meta-bar">
+          <div class="r-meta-info">
+            <span class="r-meta-group">
+              <span class="r-author">돈가랩 편집국</span>
+              <a class="r-email" href="mailto:contact@dongalab.kr">contact@dongalab.kr</a>
+            </span>
+            <span class="r-sep" aria-hidden="true">|</span>
+            <span class="r-meta-group">
+              <span class="r-date">등록 2027.01.02 08:30</span>
+              <span class="r-sep" aria-hidden="true">|</span>
+              <span class="r-issue">제16호</span>
+              <span class="r-sep" aria-hidden="true">|</span><span>현장 데스크</span>
+            </span>
+          </div>
+        </div>
+        <figure class="r-cover"><img src="../images/art-bep-donga-calculation-principles.jpg" alt="돈사 사료통으로 몰려든 새끼돼지들" width="1200" height="750" decoding="async" fetchpriority="high"><figcaption>사진: Giulia Botan / Pexels — 돈사 사료통으로 몰려든 새끼돼지들</figcaption></figure>
+        <p class="r-tags"><span class="r-tag">#BEP</span><span class="r-tag">#손익분기</span><span class="r-tag">#FCR</span><span class="r-tag">#MSY</span><span class="r-tag">#사료효율</span><span class="r-tag">#출하체중</span><span class="r-tag">#환율</span><span class="r-tag">#생산비</span></p>
+        <div class="r-body"><p>양돈 경영에서 가장 자주 나오고 가장 자주 틀리는 질문은 “우리 농장 손익분기 돈가는 얼마인가”다. 같은 5,500원/kg 시장에서도 손익분기 돈가(BEP)가 그보다 낮은 농장은 버티고 높은 농장은 적자를 낸다. BEP는 시장이 정해 주는 값이 아니라 내 농장의 원가 구조가 만드는 값이다. 원리는 단순하다. 네 덩어리의 원가를 두당으로 모으고, 지육 1kg당으로 나누면 된다.</p><h2 class="r-h2">① 한 줄 계산식 — 총원가를 지육중량으로 나눈다</h2><p><strong>BEP(원/kg 지육) = [ (증체량 × FCR × 사료단가) + 기타 변동비 + (모돈 고정비 ÷ MSY) + 두당 금융비용 ] ÷ (출하체중 × 실지급률)</strong>. 지육 1kg을 팔아 받는 돈이 이 값을 넘어야 두당 손익이 0원이 된다. 이 계산식과 근거 자료는 <a href="https://dongalab.kr/bep.html">돈가랩 BEP 계산기</a>에 그대로 공개돼 있다.</p><p>각 항목은 모두 두당 원가로 환산한다. 사료비는 증체량 × FCR × 사료단가, 두당 고정비는 모돈 1두당 연간 고정비를 MSY로 나눈 값, 금융비용은 (차입금 × 연 금리) ÷ 연간 출하두수다. 분모의 지육중량은 출하체중에 실지급률(정육·지육 환산 비율)을 곱해 구한다. 증체량은 출하체중에서 입식체중을 뺀 값이다.</p><h2 class="r-h2">② FCR — 가장 큰 항목이 가장 크게 흔든다</h2><p>공식 통계에서 비육돈 생산비의 절반가량이 사료비다. 국가데이터처의 2025년 축산물생산비조사에서 비육돈 생체 100kg당 생산비는 359,000원(전년 대비 1.9% 감소)이었고, 생산비에서 사료비가 차지하는 비중은 51.0%였다. 양돈용 배합사료 단가는 kg당 727원으로 2024년(732원)보다 0.7% 내렸다.</p><p><strong>FCR(사료요구율)</strong>은 증체 1kg을 만드는 데 든 사료의 kg이다. 증체 108kg에 사료 388.8kg을 먹였다면 FCR은 3.6이다. FCR이 0.1 나빠지면 같은 증체에도 사료가 10kg 넘게 더 들어간다. 사료비가 원가의 절반가량이므로 사료효율이 조금만 달라져도 BEP는 같은 방향으로 크게 움직인다. 실제 농장 기록이 있으면 계산기의 자동 연동을 끄고 실측 FCR을 넣는 편이 정확하다.</p><h2 class="r-h2">③ MSY — 고정비를 나눠 주는 분모</h2><p><strong>MSY</strong>는 모돈 1두가 1년에 출하하는 마릿수다. 모돈 고정비를 두당으로 나누는 분모라서, MSY가 오르면 같은 고정비 총액이 두당으로는 적게 나뉜다. 예를 들어 모돈 1두당 연간 고정비가 100만 원이라면 MSY 18두에서는 두당 55,556원, 21두에서는 47,619원, 24두에서는 41,667원이 된다. 고정비 총액이 그대로여도 두당 부담이 이렇게 달라진다.</p><p>MSY는 출하두수 기준이므로 폐사·도태로 사라진 개체까지 계산에 들어가야 한다. MSY가 높은 농장은 사료효율도 좋은 경향이 있어 두 효과가 겹치지만, 이는 경험적 상관이지 자동으로 성립하는 법칙이 아니다. 모돈 두수와 함께 실제 출하 성적을 대조해 넣어야 한다.</p><h2 class="r-h2">④ 출하체중과 실지급률 — 중량이 바꾸는 값</h2><p>BEP를 kg당으로 나눌 때 분모는 지육중량 = 출하체중 × 실지급률이다. 같은 총원가라면 지육중량이 클수록 kg당 BEP는 내려간다. 그러나 출하체중을 무리하게 올리면 등급 기준을 벗어난다. 탕박 1+ 등급의 기본 구간은 도체중 83~93kg과 등지방두께 17~25mm다(세부기준 별표7). 2026년 12월 31일 1+ 등급 경락단가 5,308원/kg과 2등급 4,653원/kg의 차이는 655원이다. kg당 BEP가 그보다 낮게 계산됐더라도 등급이 내려가면 손익이 뒤집힌다. 출하체중은 원가와 등급을 동시에 건드리는 변수다.</p><h2 class="r-h2">⑤ 환율 — 사료단가로 들어오는 외부 변수</h2><p>배합사료의 주 원료인 옥수수와 대두박은 대부분 수입에 의존한다. 국제 곡물 가격과 원/달러 환율이 사료단가로 전가되는 구조다. 2026년 12월 31일 종가 기준 CBOT 3월물 옥수수는 4.42달러, 대두박은 342.80달러였고 원/달러 환율은 1,325.9원이었다. 정부는 2027년 정기 탄력관세 운용안에서 사료용 옥수수 1,100만 톤, 채유·탈지대두박용 대두 100만 톤 등에 0% 세율을 제시했다(입법예고 단계). 관세 부담이 낮아져도 환율과 국제 곡물선물이 오르면 사료단가는 올라간다.</p><p>영향의 크기는 산수로 확인할 수 있다. 사료단가가 1% 오르면 사료비도 1% 오른다. 사료비가 원가의 절반가량이므로 BEP는 약 0.5% 오르고, 반대로 사료단가가 1% 내리면 BEP도 같은 폭으로 내려간다. 환율을 볼 때는 국내 사료단가가 국제 곡물 가격과 환율을 어떤 시차로 반영하는지까지 함께 본다.</p><h2 class="r-h2">⑥ 공표된 집계값과 내 농장 값의 거리</h2><p>참고할 공표치도 있다. 한돈연구소의 2025년 양돈경영지표는 평균 손익분기 돈가를 5,062원/kg(자가·일반 운영 기준)으로 제시했고, 도드람양돈농협의 2025년 경영분석은 장부 평균 4,504원/kg, 우량농가 편향을 보정한 체감치를 약 5,075원/kg으로 봤다. KREI는 2026년 평균을 5,900원/kg, 2027년을 5,750~5,950원/kg으로 전망한다(탕박, 제주·등외 제외). 그러나 이 값들은 평균이다. 차입금과 금리, 고정비, 임차료, 개보수비는 농장마다 다르다.</p><p>그래서 순서는 이렇게 잡는다. 공식 생산비 통계로 전체 구조를 확인하고, 내 농장 장부의 사료단가·FCR·MSY·고정비·대출 잔액으로 바꿔 넣는다. <a href="https://dongalab.kr/bep.html">돈가랩 BEP 계산기</a>는 모돈 두수·MSY·사료단가·차입금을 넣으면 BEP와 전망 돈가 3가지 시나리오, MSY별 민감도를 함께 보여 준다. 계산식과 공식 통계·역산 가정을 구분해 표기하므로, 어떤 숫자가 공표 통계이고 어떤 숫자가 가정인지 확인하면서 자기 농장 값으로 바꿔 쓰면 된다.</p><aside class="r-callout"><span class="r-callout-label">계산에 들어가지 않은 것</span><p class="r-callout-title">이 식 밖의 비용은 직접 더해야 한다</p><p class="r-callout-text">노후 돈사 개보수(CapEx), 추가 인력, 보험료, 임차료는 기본 계산에 포함되지 않는다. 해당 비용이 있는 농장은 모돈 고정비나 기타 변동비에 직접 더해 넣어야 한다. 기타 변동비와 모돈 고정비의 기본값은 공식 통계에서 역산한 가정치이므로 농장별 실제 장부값이 가장 정확하다. 이 기사는 투자·출하 권유가 아니며 최종 판단의 책임은 농장에 있다. 함께 읽기: <a href="https://dongalab.kr/article/wholesale-pig-price-reading-guide.html">전국 돼지 경락단가 읽는 법</a> · <a href="https://dongalab.kr/article/pork-supply-2027-official-statistics.html">2026~2027년 수급과 공식 통계 5곳</a></p></aside></div>
+        <aside class="page-callout article-subscribe" aria-label="이메일 구독 안내"><p class="page-callout-title">평일 18:00 마감 시황·카드뉴스 메일</p><p>당일 경락단가와 수입·재고·방역 이슈를 마감 시황 카드뉴스와 함께 한 통으로 정리해 평일 18:00에 보내드립니다. <a href="../index.html#newsletter">이메일 구독 신청</a> · <a href="mailto:contact@dongalab.kr">contact@dongalab.kr</a></p></aside>
+        <section class="r-sources" aria-label="출처 및 참고자료"><h3 class="r-sources-title">출처 및 참고자료</h3><ol class="r-sources-list"><li><span class="r-source-name">돈가랩 — 우리 농장 BEP 돈가 계산기 (계산식·근거 자료 공개)</span><a class="r-source-link" href="https://dongalab.kr/bep.html" target="_blank" rel="noopener noreferrer">https://dongalab.kr/bep.html</a></li><li><span class="r-source-name">국가데이터처 — 2025년 축산물생산비조사 결과 (2026.5.15)</span><a class="r-source-link" href="https://mods.go.kr/board.es?act=view&amp;bid=227&amp;list_no=445127&amp;mid=a10301010000" target="_blank" rel="noopener noreferrer">https://mods.go.kr/board.es?act=view&amp;bid=227&amp;list_no=445127&amp;mid=a10301010000</a></li><li><span class="r-source-name">정책브리핑 — 2025년 축산물생산비조사 결과 (2026.5.15)</span><a class="r-source-link" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156761835" target="_blank" rel="noopener noreferrer">https://www.korea.kr/briefing/pressReleaseView.do?newsId=156761835</a></li><li><span class="r-source-name">한돈뉴스 — 지난해 비육돈 생산비 큰폭 개선…올해는? (2026.5.26)</span><a class="r-source-link" href="http://www.pignpork.com/news/articleView.html?idxno=18565" target="_blank" rel="noopener noreferrer">http://www.pignpork.com/news/articleView.html?idxno=18565</a></li><li><span class="r-source-name">국가법령정보센터 — 축산물 등급판정 세부기준 (별표7 돼지도체 1차 등급판정 기준)</span><a class="r-source-link" href="https://law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000273190" target="_blank" rel="noopener noreferrer">https://law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000273190</a></li><li><span class="r-source-name">한국농촌경제연구원 농업관측센터 — 돼지 2026년 12월호</span><a class="r-source-link" href="https://aglook.krei.re.kr/main/uObserveMonth/OVR0000000017" target="_blank" rel="noopener noreferrer">https://aglook.krei.re.kr/main/uObserveMonth/OVR0000000017</a></li></ol></section>
+        <div class="r-disclosure"><p>이 기사는 공개 통계와 기관 발표를 토대로 작성했으며, 투자 권유가 아닙니다. 수치는 발표 시점의 잠정치일 수 있습니다.</p><p>잘못된 정보를 발견하시면 <a href="mailto:contact@dongalab.kr">contact@dongalab.kr</a>로 알려 주십시오.</p></div>
+        <nav class="r-nav" aria-label="이전·다음 기사"><a class="r-nav-btn" href="wholesale-pig-price-reading-guide.html"><span class="dir">이전 기사</span><span class="t">전국 돼지 경락단가 읽는 법…탕박·등외·제주 제외 기준과 등급·권역 격차 구조</span></a><a class="r-nav-btn is-next" href="fmd-asf-standstill-price-mechanism.html"><span class="dir">다음 기사</span><span class="t">구제역·ASF 일시이동중지(Standstill)와 방역 조치가 도매시장 가격에 반영되는 구조</span></a></nav>
+        <section class="article-related" aria-labelledby="related-title"><h2 class="article-related-title" id="related-title">관련 기사</h2><ul class="article-related-list"><li><a class="article-related-card" href="pork-supply-2027-official-statistics.html"><img src="../images/art-pork-supply-2027-official-statistics.jpg" alt="항만 컨테이너 터미널" width="320" height="180" loading="lazy" decoding="async"><span class="article-related-meta"><span class="cat-tag" data-cat="field">현장 가이드</span></span><span class="article-related-name">2026~2027년 국내 돼지고기 수급·수입 동향과 양돈 경영자가 매일 확인할 공식 통계 5곳</span><span class="article-related-date">2027.01.02</span></a></li><li><a class="article-related-card" href="fmd-asf-standstill-price-mechanism.html"><img src="../images/art-fmd-asf-standstill-price-mechanism.jpg" alt="분무기로 차량 타이어를 소독하는 방역 작업" width="320" height="180" loading="lazy" decoding="async"><span class="article-related-meta"><span class="cat-tag" data-cat="field">현장 가이드</span></span><span class="article-related-name">구제역·ASF 일시이동중지(Standstill)와 방역 조치가 도매시장 가격에 반영되는 구조</span><span class="article-related-date">2027.01.02</span></a></li><li><a class="article-related-card" href="wholesale-pig-price-reading-guide.html"><img src="../images/art-wholesale-pig-price-reading-guide.jpg" alt="시장 우리 안의 돼지들" width="320" height="180" loading="lazy" decoding="async"><span class="article-related-meta"><span class="cat-tag" data-cat="field">현장 가이드</span></span><span class="article-related-name">전국 돼지 경락단가 읽는 법…탕박·등외·제주 제외 기준과 등급·권역 격차 구조</span><span class="article-related-date">2027.01.02</span></a></li></ul></section>
+        <nav class="article-bottom-nav" aria-label="사이트 안내"><a href="../index.html">홈</a><a href="../daily.html">마감 시황</a><a href="../monthly.html">월간 리포트</a><a href="../bep.html">BEP 계산기</a><a href="../index.html#auctions">시설·자산 동향</a><a href="../about.html">소개</a><a href="../terms.html">이용약관</a><a href="../privacy.html">개인정보처리방침</a></nav>
+      </article>
+    </div>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="footer" id="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="brand-name">돈가랩</p>
+          <p class="brand-en">DongaLab</p>
+          <p>숫자와 현장으로 읽는 한돈 시황 · 수급 · 방역. 돈가랩은 양돈 농가와 업계 종사자를 위한 온라인 매거진입니다.</p>
+          <p class="footer-schedule">월요일 07:00 주간 정기 리포트 · 평일 18:00 마감 시황·카드뉴스 메일 · 매월 10일 월간 리포트 · 긴급 방역 이슈 수시 속보</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">섹션</p>
+          <ul>
+            <li><a href="../index.html#feed?cat=market">시황·돈가</a></li>
+            <li><a href="../index.html#feed?cat=imports">수입·재고</a></li>
+            <li><a href="../index.html#feed?cat=processing">육가공·유통</a></li>
+            <li><a href="../index.html#feed?cat=disease">질병·방역</a></li>
+            <li><a href="../index.html#feed?cat=field">현장 가이드</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">안내</p>
+          <ul>
+            <li><a href="../index.html#newsletter">구독 안내</a></li>
+            <li><a href="../daily.html">마감 시황</a></li>
+            <li><a href="../monthly.html">월간 리포트</a></li>
+            <li><a href="../index.html#auctions">시설·자산 동향</a></li>
+            <li><a href="../bep.html">BEP 계산기</a></li>
+            <li><a href="../about.html">소개</a></li>
+            <li><a href="../terms.html">이용약관·면책 고지</a></li>
+            <li><a href="../privacy.html">개인정보처리방침</a></li>
+            <li><a href="../contact.html">문의·제보</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">편집국</p>
+          <ul>
+            <li><a href="mailto:contact@dongalab.kr">contact@dongalab.kr</a></li>
+            <li><a class="footer-yt" href="https://www.youtube.com/@dongalab" target="_blank" rel="noopener noreferrer">유튜브 · @dongalab <span aria-hidden="true">↗</span></a></li>
+            <li class="muted">숫자와 현장으로 읽는 한돈 시황 · 수급 · 방역</li>
+            <li class="muted">제 16 호 · 2027년 1월 2일 09:00 기준</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 돈가랩 (DongaLab) · 제 16 호 · 2027년 1월 2일 09:00 기준</span>
+        <span class="footer-legal">본 사이트의 기사는 공개 통계와 기관 발표를 토대로 편집국이 작성한 편집물입니다. 수치는 발표 시점의 잠정치일 수 있으며, 투자·출하·경영 판단의 최종 책임은 독자에게 있습니다. 기사의 무단 전재·재배포를 금합니다.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

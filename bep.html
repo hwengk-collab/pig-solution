@@ -384,6 +384,27 @@
       #n-debt { width: 114px; }
       .numin { font-size: 14.5px; }
     }
+
+    /* ===== 정적 가이드: 자주 묻는 질문 · 해설 기사 링크 (2027-01-02) ===== */
+    .bguide-faq { margin-top: 10px; border-top: 1px solid var(--line); }
+    .bguide-faq details { border-bottom: 1px solid var(--line); }
+    .bguide-faq summary { position: relative; list-style: none; cursor: pointer; padding: 11px 26px 11px 0; font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--ink); word-break: keep-all; }
+    .bguide-faq summary::-webkit-details-marker { display: none; }
+    .bguide-faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-weight: 400; color: var(--ink-3); }
+    .bguide-faq details[open] summary::after { content: "−"; }
+    .bguide-faq details p { margin: 0 0 12px; font-size: 14px; line-height: 1.8; color: var(--ink-2); word-break: keep-all; }
+    .bguide-faq details a, .bguide-lead a { color: var(--brand); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .bguide-lead { margin-top: 8px; font-size: 14px; line-height: 1.8; color: var(--ink-2); word-break: keep-all; }
+    .bguide-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .bguide-card { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); text-decoration: none; }
+    .bguide-card:hover { border-color: var(--brand); }
+    .bguide-k { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--brand); }
+    .bguide-t { font-size: 14.5px; font-weight: 600; line-height: 1.45; color: var(--ink); word-break: keep-all; }
+    .bguide-d { font-size: 12.5px; line-height: 1.6; color: var(--ink-3); word-break: keep-all; }
+    .bguide-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .bguide-nav a { display: inline-block; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-decoration: none; }
+    .bguide-nav a:hover { border-color: var(--brand); color: var(--brand); }
+    @media (max-width: 640px) { .bguide-cards { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -417,6 +438,9 @@
           <a href="https://dongalab.kr/daily.html">오늘의 돈가 시황</a>
           <a href="https://dongalab.kr/monthly.html">월간 리포트</a>
           <a href="https://dongalab.kr/bep.html" aria-current="page">BEP 계산기</a>
+          <a href="https://dongalab.kr/about.html">소개</a>
+          <a href="https://dongalab.kr/terms.html">이용약관</a>
+          <a href="https://dongalab.kr/contact.html">문의</a>
         </nav>
       </div>
     </div>
@@ -858,10 +882,72 @@
           <p class="stamp">기본값·근거 갱신: 2026년 12월 25일 · 돈가랩(DongaLab) · 이 계산기는 참고용 도구이며 투자·출하 결정의 최종 책임은 농장에 있습니다.</p>
         </section>
 
+        <!-- 정적 가이드: 자주 묻는 질문 · 해설 기사 (JS 없이도 본문으로 전달 · 2027-01-02) -->
+        <section class="sec bguide" aria-labelledby="sec-faq-h">
+          <div class="sec-head">
+            <h2 class="sec-title" id="sec-faq-h"><span class="sec-no">05</span>자주 묻는 질문 · 해설 기사</h2>
+            <span class="sec-note">계산기를 쓰기 전에 확인하면 좋은 내용</span>
+          </div>
+          <p class="bguide-lead">이 계산기는 모돈 두수·MSY·사료단가·차입금을 넣으면 손익분기 돈가(BEP, 원/kg 지육)를 계산합니다. 계산식과 공식 통계·역산 가정은 위 ‘근거 &amp; 논리’ 섹션에 모두 공개돼 있습니다. 자주 묻는 질문과 더 깊은 해설은 아래에 있습니다.</p>
+          <div class="bguide-faq">
+            <details>
+              <summary>계산기 결과를 그대로 경영 판단에 쓸 수 있나요?</summary>
+              <p>결과는 입력한 값과 공개 통계에서 역산한 가정치로 계산한 추정치입니다. 기타 변동비(90,000원/두)·모돈 고정비(1,000,000원/두·년) 기본값은 단일 공식 통계표 숫자가 아니라 역산한 가정치이므로, 가능하면 우리 농장 장부의 실측값(사료단가·FCR·MSY·고정비·대출 잔액)을 넣어 주세요.</p>
+            </details>
+            <details>
+              <summary>FCR 자동 연동은 무엇인가요?</summary>
+              <p>MSY가 높은 농장은 사료요구율도 낮다는 경험적 상관을 단순화한 가정입니다(MSY +1두마다 FCR −0.05, 3.00~4.10 범위). 실제 농장 기록이 있으면 자동 연동을 끄고 실측 FCR을 넣는 편이 정확합니다.</p>
+            </details>
+            <details>
+              <summary>노후돈사 개보수비·임차료·인건비도 들어가나요?</summary>
+              <p>기본 계산에 포함되지 않습니다. 노후돈사 개보수(CapEx), 추가 인력, 보험료, 임차료가 있는 농장은 모돈 고정비나 기타 변동비에 직접 더해 넣어야 합니다.</p>
+            </details>
+            <details>
+              <summary>전망 돈가와 공식 생산비 숫자는 어디서 왔나요?</summary>
+              <p>전망 돈가는 한국농촌경제연구원(KREI) 돼지 2026년 12월호의 2027년 전망(연평균 5,750~5,950원/kg, 2월 저점 4,950~5,150원, 9월 고점 6,700~6,900원 · 탕박·제주·등외 제외)입니다. 국가데이터처 2025년 축산물생산비조사에서 비육돈 생체 100kg당 생산비는 359,000원, 사료비 비중은 51.0%, 양돈용 배합사료 단가는 kg당 727원이었고, 한돈연구소 2025년 양돈경영지표의 평균 손익분기 돈가는 5,062원/kg입니다.</p>
+            </details>
+            <details>
+              <summary>계산기가 입력값을 서버로 보내나요?</summary>
+              <p>보내지 않습니다. 계산은 이용자의 브라우저 안에서만 이뤄지며, 입력한 조건을 링크로 공유할 때만 주소에 값이 담깁니다.</p>
+            </details>
+          </div>
+
+          <ul class="bguide-cards">
+            <li><a class="bguide-card" href="https://dongalab.kr/article/bep-donga-calculation-principles.html">
+              <span class="bguide-k">가이드</span>
+              <span class="bguide-t">양돈장 손익분기 돈가(BEP) 계산 원리 — FCR·MSY·출하체중·환율</span>
+              <span class="bguide-d">총원가를 지육중량으로 나누는 식과 사료효율·MSY·환율이 BEP를 움직이는 구조.</span>
+            </a></li>
+            <li><a class="bguide-card" href="https://dongalab.kr/article/wholesale-pig-price-reading-guide.html">
+              <span class="bguide-k">가이드</span>
+              <span class="bguide-t">전국 돼지 경락단가 읽는 법 — 탕박·등외·제주 제외와 등급·권역 격차</span>
+              <span class="bguide-d">4,977원/kg이 어떤 돼지를 어떻게 평균한 숫자인지 공시 수치로 풀었다.</span>
+            </a></li>
+            <li><a class="bguide-card" href="https://dongalab.kr/article/fmd-asf-standstill-price-mechanism.html">
+              <span class="bguide-k">가이드</span>
+              <span class="bguide-t">구제역·ASF 일시이동중지(Standstill)가 도매시장 가격에 반영되는 구조</span>
+              <span class="bguide-d">48시간+48시간의 법적 한도와 2026년 실제 방역 조치, 가격에 닿는 경로.</span>
+            </a></li>
+            <li><a class="bguide-card" href="https://dongalab.kr/article/pork-supply-2027-official-statistics.html">
+              <span class="bguide-k">가이드</span>
+              <span class="bguide-t">2026~2027년 수급·수입 동향과 양돈 경영자가 매일 확인할 공식 통계 5곳</span>
+              <span class="bguide-d">50만 톤 수입, 43,600톤 재고, 2027년 전망과 다봄·KREI·KAHIS·KOSIS·농식품부.</span>
+            </a></li>
+          </ul>
+
+          <nav class="bguide-nav" aria-label="안내 페이지">
+            <a href="https://dongalab.kr/about.html">소개</a>
+            <a href="https://dongalab.kr/daily.html">오늘의 돈가 시황</a>
+            <a href="https://dongalab.kr/terms.html">이용약관·면책 고지</a>
+            <a href="https://dongalab.kr/privacy.html">개인정보처리방침</a>
+            <a href="https://dongalab.kr/contact.html">문의·제보</a>
+          </nav>
+        </section>
+
         <!-- CTA -->
         <section class="sec" aria-labelledby="sec-cta-h">
           <div class="sec-head">
-            <h2 class="sec-title" id="sec-cta-h"><span class="sec-no">05</span>이어 보기 · 공유</h2>
+            <h2 class="sec-title" id="sec-cta-h"><span class="sec-no">06</span>이어 보기 · 공유</h2>
             <span class="sec-note">지금 입력한 조건을 링크로 그대로 공유</span>
           </div>
           <div class="cta-grid">
@@ -916,6 +1002,7 @@
             <li><a href="https://dongalab.kr/index.html#newsletter">구독 안내</a></li>
             <li><a href="https://dongalab.kr/brag.html">전국 돼지 자랑</a></li>
             <li><a href="https://dongalab.kr/about.html">소개</a></li>
+            <li><a href="https://dongalab.kr/terms.html">이용약관·면책 고지</a></li>
             <li><a href="https://dongalab.kr/privacy.html">개인정보처리방침</a></li>
             <li><a href="https://dongalab.kr/contact.html">문의·제보</a></li>
           </ul>

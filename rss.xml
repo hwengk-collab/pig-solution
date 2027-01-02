@@ -6,8 +6,44 @@
     <atom:link href="https://dongalab.kr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>돈가랩은 돼지 경락단가, 수입·재고, 육가공·유통, 질병·방역, 현장 점검 정보를 숫자와 출처 중심으로 정리하는 양돈 전문 웹 매거진입니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Mon, 28 Dec 2026 07:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 09:00:00 +0900</lastBuildDate>
     <generator>돈가랩 정적 빌드</generator>
+    <item>
+      <title>2026~2027년 국내 돼지고기 수급·수입 동향과 양돈 경영자가 매일 확인할 공식 통계 5곳</title>
+      <link>https://dongalab.kr/article/pork-supply-2027-official-statistics.html</link>
+      <guid isPermaLink="true">https://dongalab.kr/article/pork-supply-2027-official-statistics.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>현장 가이드</category>
+      <dc:creator>돈가랩 편집국</dc:creator>
+      <description>2026년 수입은 12월 15일 50만 톤을 넘어섰고, 10월 국내산 재고는 43,600톤으로 전월보다 19.6% 늘었다. KREI는 2027년 연평균 도매가격을 5,750~5,950원으로 봤다. 숫자를 직접 확인할 공식 통계 5곳과 읽는 순서를 정리했다.</description>
+    </item>
+    <item>
+      <title>구제역·ASF 일시이동중지(Standstill)와 방역 조치가 도매시장 가격에 반영되는 구조</title>
+      <link>https://dongalab.kr/article/fmd-asf-standstill-price-mechanism.html</link>
+      <guid isPermaLink="true">https://dongalab.kr/article/fmd-asf-standstill-price-mechanism.html</guid>
+      <pubDate>Sat, 02 Jan 2027 08:50:00 +0900</pubDate>
+      <category>현장 가이드</category>
+      <dc:creator>돈가랩 편집국</dc:creator>
+      <description>일시이동중지는 법으로 48시간을 넘길 수 없고 1회 48시간만 연장할 수 있다. 2026년 구제역 32건, ASF 농장 24건이 지나간 해의 방역 조치가 도축·출하 물량과 경락단가에 닿는 경로를 정리했다.</description>
+    </item>
+    <item>
+      <title>양돈장 손익분기 돈가(BEP) 계산 원리…FCR·MSY·출하체중·환율이 만드는 숫자</title>
+      <link>https://dongalab.kr/article/bep-donga-calculation-principles.html</link>
+      <guid isPermaLink="true">https://dongalab.kr/article/bep-donga-calculation-principles.html</guid>
+      <pubDate>Sat, 02 Jan 2027 08:30:00 +0900</pubDate>
+      <category>현장 가이드</category>
+      <dc:creator>돈가랩 편집국</dc:creator>
+      <description>손익분기 돈가는 두당 총원가를 지육 1kg당으로 나눈 값이다. 사료효율(FCR)과 모돈 MSY, 출하체중, 환율이 이 숫자를 어떻게 움직이는지 구조로 풀고, 계산식과 근거 자료를 모두 공개한 돈가랩 BEP 계산기와 연결했다.</description>
+    </item>
+    <item>
+      <title>전국 돼지 경락단가 읽는 법…탕박·등외·제주 제외 기준과 등급·권역 격차 구조</title>
+      <link>https://dongalab.kr/article/wholesale-pig-price-reading-guide.html</link>
+      <guid isPermaLink="true">https://dongalab.kr/article/wholesale-pig-price-reading-guide.html</guid>
+      <pubDate>Sat, 02 Jan 2027 08:10:00 +0900</pubDate>
+      <category>현장 가이드</category>
+      <dc:creator>돈가랩 편집국</dc:creator>
+      <description>뉴스에 매일 나오는 ‘전국 평균 경락단가 4,977원/kg’은 어떤 돼지를 어떻게 평균한 숫자일까. 탕박 기준, 등외와 제주 제외, 도체중량 가중평균이라는 세 가지 규칙과 2026년 12월 31일 등급별·권역별 공시 수치로 격차 구조를 풀었다.</description>
+    </item>
     <item>
       <title>연말 마지막 주 돈가 5,517원/kg…12/24 5,294원, 1월 초 3시나리오</title>
       <link>https://dongalab.kr/article/year-end-weekly-5517-january-20261228.html</link>
@@ -241,42 +277,6 @@
       <category>시황·돈가</category>
       <dc:creator>돈가랩 편집국</dc:creator>
       <description>한때 7,000원을 넘었던 돼지 도매가격이 추석 연휴 뒤 5천원대로 내려앉았다. 9월 28~29일 평균은 kg당 5,886원으로 3주 연속 하락했고, 지난해 같은 기간보다도 179원 낮았다. 9월 30일 도매시장 출하 지원사업 종료도 10월의 변수로 꼽혔다.</description>
-    </item>
-    <item>
-      <title>8월 말 누적 수입 36.5만톤…역대 최대 행진, ‘50만톤 시대’ 눈앞</title>
-      <link>https://dongalab.kr/article/imports-365k-august.html</link>
-      <guid isPermaLink="true">https://dongalab.kr/article/imports-365k-august.html</guid>
-      <pubDate>Tue, 08 Sep 2026 15:00:00 +0900</pubDate>
-      <category>수입·재고</category>
-      <dc:creator>돈가랩 편집국</dc:creator>
-      <description>8월 말 기준 올해 돼지고기 누적 수입량이 36만5천톤으로 전년 동기보다 14.5% 늘며 동기간 최고 기록을 세웠다. 한 달 평균 4만5천톤꼴로 들어왔다. 스페인산은 3개월 연속 월간 1위를 차지했고, 브라질산은 40% 가까이 급증했다.</description>
-    </item>
-    <item>
-      <title>KREI 9월 관측: 추석 지나면 돈가 꺾인다…10월 5,600~5,800원, 11월 5,400~5,600원</title>
-      <link>https://dongalab.kr/article/krei-september-outlook.html</link>
-      <guid isPermaLink="true">https://dongalab.kr/article/krei-september-outlook.html</guid>
-      <pubDate>Thu, 03 Sep 2026 09:00:00 +0900</pubDate>
-      <category>시황·돈가</category>
-      <dc:creator>돈가랩 편집국</dc:creator>
-      <description>한국농촌경제연구원은 9월 돼지 도매가격을 kg당 6,400~6,600원으로 보면서도, 추석 이후 출하가 늘어 10월 5,600~5,800원, 11월 5,400~5,600원으로 내려갈 것으로 전망했다. 6월 말 재고는 24만1천톤으로 전년보다 22.3% 많았다.</description>
-    </item>
-    <item>
-      <title>돼지고기 수입 7개월 만에 33만톤…삼겹살 수입 40.2% 급증, 스페인산 60%↑</title>
-      <link>https://dongalab.kr/article/imports-330k-july.html</link>
-      <guid isPermaLink="true">https://dongalab.kr/article/imports-330k-july.html</guid>
-      <pubDate>Fri, 14 Aug 2026 09:00:00 +0900</pubDate>
-      <category>수입·재고</category>
-      <dc:creator>돈가랩 편집국</dc:creator>
-      <description>올해 1~7월 돼지고기 수입량이 33만543톤으로 전년 동기보다 14.3% 늘며 역대 최다를 기록했다. 삼겹살 수입만 40.2% 급증했고, 스페인산은 60% 늘어 미국산과의 격차를 좁혔다. 국제 수입 오퍼가 하락이 물량 증가를 이끌었다.</description>
-    </item>
-    <item>
-      <title>성수기에도 3주 연속 맥 못 추는 돈가…7월 평균 6,250원, 전망 하한선에도 미달</title>
-      <link>https://dongalab.kr/article/july-weak-summer.html</link>
-      <guid isPermaLink="true">https://dongalab.kr/article/july-weak-summer.html</guid>
-      <pubDate>Tue, 28 Jul 2026 22:30:00 +0900</pubDate>
-      <category>시황·돈가</category>
-      <dc:creator>돈가랩 편집국</dc:creator>
-      <description>7월 넷째 주 들어 돼지 도매가격은 3주 연속 지난해 같은 기간을 밑돌았다. 28일까지 7월 평균은 kg당 6,250원으로 전년보다 1.8% 낮고, 협회 전망 하한선 6,300원에도 닿지 못했다. 구이 성수기여도 소비 부진과 수입육 공급을 이기지 못했다.</description>
     </item>
   </channel>
 </rss>

@@ -29,7 +29,7 @@
 | `daily.html` | 평일 18:00 마감 시황 — 당일 경락단가와 방역·수급 요약, 카드뉴스 이미지 |
 | `monthly.html` | 매월 10일 월간 시장 리포트 — 5장 PDF · PPTX 다운로드 및 미리보기 |
 | `brag.html` | 전국 돼지 자랑 — 양돈인 사진 참여 게시판 |
-| `about.html` · `privacy.html` · `contact.html` | 소개 · 개인정보처리방침 · 문의·제보 |
+| `about.html` · `privacy.html` · `terms.html` · `contact.html` | 소개 · 개인정보처리방침 · 이용약관·면책 고지 · 문의·제보 |
 | `rss.xml` | 최신 기사 RSS 2.0 피드 (최대 30건) |
 | `sitemap.xml` · `robots.txt` | 검색엔진용 사이트맵과 크롤링 안내 |
 | `ads.txt` | 광고 판매처 인증 파일 |
@@ -43,7 +43,7 @@
 ├── daily.html          평일 18:00 마감 시황
 ├── monthly.html        월간 시장 리포트
 ├── brag.html           전국 돼지 자랑
-├── about.html · privacy.html · contact.html
+├── about.html · privacy.html · terms.html · contact.html
 ├── styles.css          공통 스타일 (신문형 레이아웃 · 반응형 · 인쇄)
 ├── data.js             모든 콘텐츠와 설정
 ├── app.js              홈 렌더링 · 검색 · 필터 · 기사 읽기 뷰
@@ -92,7 +92,7 @@
 
 - `article/<id>.html` — 기사별 정적 페이지 (`<title>`, `meta description`, `canonical`, Open Graph, `NewsArticle` JSON-LD, GA4, AdSense)
 - `rss.xml` — 최신 기사 최대 30건의 RSS 2.0 피드
-- `sitemap.xml` — 정적 페이지 8개 + 기사별 정적 URL
+- `sitemap.xml` — 정적 페이지 10개 + 기사별 정적 URL
 - `robots.txt` — `Sitemap:` 줄 포함
 - 각 페이지 `<head>` 의 `canonical` / `og:url` / GA4 스니펫과 공개 연락 이메일 자리
 
